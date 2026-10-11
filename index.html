@@ -336,7 +336,7 @@
             <li>✓ Access to Community Pet Health Knowledgebase</li>
           </ul>
 
-          <a href="#scanner" class="btn btn-glass btn-block">Get Started Free</a>
+          <button class="btn btn-glass btn-block" onclick="openPlanModal('Pet Parent Starter')">Get Started Free</button>
         </div>
 
         <!-- Tier 2: Pro Tier (Featured) -->
@@ -358,7 +358,7 @@
             <li>✓ <strong>Priority Tele-Triage Routing</strong> to emergency centers</li>
           </ul>
 
-          <a href="#scanner" class="btn btn-primary btn-block shadow-glow">Start Premium Trial</a>
+          <button class="btn btn-primary btn-block shadow-glow" onclick="openPlanModal('Pet Guardian Premium')">Start Premium Trial</button>
         </div>
 
         <!-- Tier 3: Clinic Enterprise -->
@@ -379,11 +379,72 @@
             <li>✓ <strong>HIPAA & Veterinary Confidentiality Compliant</strong></li>
           </ul>
 
-          <a href="mailto:founder@aiforpet.click?subject=Clinic%20Partnership%20Inquiry" class="btn btn-glass btn-block">Contact Enterprise Team</a>
+          <button class="btn btn-glass btn-block" onclick="openPlanModal('Clinic & Hospital Suite')">Request Clinic Access</button>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- PLAN REGISTRATION MODAL FORM -->
+  <div class="modal-overlay" id="planModal" onclick="closeModalOnOutsideClick(event)">
+    <div class="modal-card">
+      <button class="modal-close-btn" onclick="closePlanModal()">&times;</button>
+      
+      <div class="modal-header">
+        <span class="badge-pill" id="modalPlanBadge">Selected Plan</span>
+        <h3 class="modal-title" id="modalPlanTitle">Complete Your Registration</h3>
+        <p class="modal-subtitle">Join the early-access beta and secure priority onboarding.</p>
+      </div>
+
+      <form id="planForm" onsubmit="event.preventDefault(); submitPlanForm();">
+        <input type="hidden" id="formPlanName" value="">
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" id="custName" placeholder="Nguyen Van A" required>
+          </div>
+          <div class="form-group">
+            <label>Phone / WhatsApp *</label>
+            <input type="tel" id="custPhone" placeholder="+84 912 345 678" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input type="email" id="custEmail" placeholder="yourname@gmail.com" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Pet Species</label>
+            <select id="custPetType">
+              <option value="Dog / Canine">Dog (Canine)</option>
+              <option value="Cat / Feline">Cat (Feline)</option>
+              <option value="Both">Both (Multiple Pets)</option>
+              <option value="Vet Clinic">Veterinary Hospital / Clinic</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Pet Name & Breed</label>
+            <input type="text" id="custPetBreed" placeholder="e.g. Corgi, Mochi">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Notes / Specific Health Concerns (Optional)</label>
+          <textarea id="custNotes" rows="2" placeholder="Tell us about any chronic allergies, symptoms, or clinic requirements..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block shadow-glow" id="modalSubmitBtn">
+          Confirm Plan Registration
+        </button>
+
+        <p class="modal-feedback" id="modalFeedback"></p>
+        <p class="modal-note">🔒 We respect your privacy. Medical records are encrypted and protected.</p>
+      </form>
+    </div>
+  </div>
 
   <!-- SECTION 4: FOR VETERINARY CLINICS & PARTNERSHIPS (V2) -->
   <section class="clinics-section" id="clinics">

@@ -132,3 +132,65 @@ function displayResults(concernType) {
   const actionsList = document.getElementById('resActions');
   actionsList.innerHTML = data.actions.map(a => `<li>${a}</li>`).join('');
 }
+
+// Plan Registration Modal Interactions
+function openPlanModal(planName) {
+  const modal = document.getElementById('planModal');
+  const badge = document.getElementById('modalPlanBadge');
+  const title = document.getElementById('modalPlanTitle');
+  const hiddenInput = document.getElementById('formPlanName');
+  const feedback = document.getElementById('modalFeedback');
+
+  hiddenInput.value = planName;
+  badge.innerText = `Selected: ${planName}`;
+  title.innerText = `Get Started with ${planName}`;
+  feedback.innerText = "";
+  feedback.className = "modal-feedback";
+
+  modal.classList.add('active');
+  document.body.style.overflow = 'hidden'; // Prevent background scrolling
+}
+
+function closePlanModal() {
+  const modal = document.getElementById('planModal');
+  modal.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function closeModalOnOutsideClick(event) {
+  if (event.target.id === 'planModal') {
+    closePlanModal();
+  }
+}
+
+function submitPlanForm() {
+  const planName = document.getElementById('formPlanName').value;
+  const name = document.getElementById('custName').value;
+  const email = document.getElementById('custEmail').value;
+  const phone = document.getElementById('custPhone').value;
+  const btn = document.getElementById('modalSubmitBtn');
+  const feedback = document.getElementById('modalFeedback');
+
+  btn.disabled = true;
+  btn.innerText = "Securing Your Spot...";
+
+  setTimeout(() => {
+    btn.disabled = false;
+    btn.innerText = "Registration Confirmed!";
+    btn.style.background = "#10b981";
+    feedback.className = "modal-feedback success";
+    feedback.innerHTML = `🎉 Thank you, <strong>${name}</strong>! Your registration for <strong>${planName}</strong> has been received. Our onboarding specialist will reach out via <strong>${email}</strong> / <strong>${phone}</strong> shortly.`;
+
+    // Clear form
+    document.getElementById('planForm').reset();
+
+    // Auto-close after 3 seconds
+    setTimeout(() => {
+      closePlanModal();
+      btn.innerText = "Confirm Plan Registration";
+      btn.style.background = "";
+      feedback.innerText = "";
+    }, 3500);
+  }, 900);
+}
+
