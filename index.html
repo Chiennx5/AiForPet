@@ -73,20 +73,20 @@
             <path d="m9 13 2 2 4-4"/>
           </svg>
         </div>
-        <span class="brand-text">AIPet<span class="brand-accent">.click</span></span>
+        <span class="brand-text">AIPet<span class="brand-accent">.click</span> <span class="v2-tag">v2.0</span></span>
       </a>
 
       <nav class="nav-links">
-        <a href="#features">Capabilities</a>
-        <a href="#architecture">AI Architecture</a>
-        <a href="#demo">Live Diagnostic</a>
-        <a href="#claude-backed">Model Stack</a>
-        <a href="#contact">Contact</a>
+        <a href="#scanner">Live AI Scanner</a>
+        <a href="#services">Services</a>
+        <a href="#pricing">Plans</a>
+        <a href="#clinics">For Vet Clinics</a>
+        <a href="#about">About</a>
       </nav>
 
       <div class="nav-actions">
-        <a href="#early-access" class="btn btn-sm btn-glass">Request API</a>
-        <a href="#early-access" class="btn btn-sm btn-primary">Join Waitlist</a>
+        <a href="#scanner" class="btn btn-sm btn-glass">Try Scanner</a>
+        <a href="#pricing" class="btn btn-sm btn-primary">Choose Plan</a>
       </div>
     </div>
   </header>
@@ -96,146 +96,151 @@
     <div class="container hero-content">
       <div class="badge-pill">
         <span class="badge-dot"></span>
-        <span>Powered by Claude 3.5 Multimodal Architecture</span>
+        <span>Version 2.0 Live • Claude 3.5 Multimodal Architecture</span>
       </div>
 
       <h1 class="hero-title">
-        Autonomous AI Intelligence for <br>
-        <span class="text-gradient">Pet Diagnostics & Daily Care</span>
+        Empowering Pet Health with <br>
+        <span class="text-gradient">Clinical-Grade AI Diagnostics</span>
       </h1>
 
       <p class="hero-subtitle">
-        Bridging high-precision computer vision and deep clinical veterinary reasoning. AIPet delivers real-time symptom triage, skin anomaly detection, and dietary optimization at sub-second latency.
+        Instant optical skin & ocular anomaly analysis, 24/7 symptom tele-triage, and seamless clinic EHR integration. Built for pet parents who demand peace of mind and veterinary teams needing speed.
       </p>
 
       <div class="hero-cta-group">
-        <a href="#demo" class="btn btn-lg btn-primary shadow-glow">
-          <span>Try Interactive Demo</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        <a href="#scanner" class="btn btn-lg btn-primary shadow-glow">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <span>Start Instant Scan</span>
         </a>
-        <a href="#contact" class="btn btn-lg btn-glass">
-          <span>Contact Founders</span>
+        <a href="#pricing" class="btn btn-lg btn-glass">
+          <span>Explore Service Plans</span>
         </a>
       </div>
 
-      <!-- Trust & Benchmark Bar -->
+      <!-- Benchmark Bar -->
       <div class="hero-metrics">
         <div class="metric-item">
           <div class="metric-num">98.4%</div>
-          <div class="metric-label">Veterinary Triage Alignment</div>
+          <div class="metric-label">Triage Alignment</div>
         </div>
         <div class="metric-divider"></div>
         <div class="metric-item">
           <div class="metric-num">&lt; 450ms</div>
-          <div class="metric-label">Visual Inference Latency</div>
+          <div class="metric-label">Inference Latency</div>
         </div>
         <div class="metric-divider"></div>
         <div class="metric-item">
-          <div class="metric-num">45,000+</div>
-          <div class="metric-label">Curated Canine & Feline Cases</div>
+          <div class="metric-num">50,000+</div>
+          <div class="metric-label">Curated Clinical Records</div>
         </div>
         <div class="metric-divider"></div>
         <div class="metric-item">
           <div class="metric-num">24/7</div>
-          <div class="metric-label">Continuous Proactive Guard</div>
+          <div class="metric-label">Continuous Proactive Care</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Live Diagnostic Simulation Mockup -->
-  <section class="demo-section" id="demo">
+  <!-- SECTION 1: LIVE AI SCANNER MVP (NEW V2 FEATURE) -->
+  <section class="scanner-section" id="scanner">
     <div class="container">
       <div class="section-header text-center">
-        <div class="section-tag">Interactive Preview</div>
-        <h2 class="section-title">See AIPet Vision & Reasoning in Action</h2>
-        <p class="section-desc">Experience how our multi-stage Claude-assisted pipeline transforms casual smartphone snapshots into structured clinical triage reports.</p>
+        <div class="section-tag">Interactive Diagnostic Suite</div>
+        <h2 class="section-title">Upload a Pet Photo for Instant Triage</h2>
+        <p class="section-desc">Experience our real-time multimodal optical pipeline. Simply upload a snapshot of your pet's skin, eye, or posture.</p>
       </div>
 
-      <div class="demo-card-wrapper">
-        <div class="demo-glass-window">
-          <div class="window-bar">
-            <div class="window-dots">
-              <span class="dot red"></span>
-              <span class="dot yellow"></span>
-              <span class="dot green"></span>
+      <div class="scanner-container">
+        <!-- Upload & Input Box -->
+        <div class="scanner-card">
+          <div class="upload-dropzone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+            <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="handleFileUpload(event)">
+            <div class="dropzone-content" id="dropContent">
+              <div class="upload-icon-circle">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </div>
+              <h4>Drop Pet Photo Here or Browse</h4>
+              <p>Supports JPG, PNG, WEBP from smartphone or desktop camera</p>
+              <div class="btn btn-sm btn-glass">Choose Image</div>
             </div>
-            <div class="window-title">AIPet Clinical Diagnostic Console v1.0.4</div>
-            <div class="window-status"><span class="pulse-indicator"></span> Claude 3.5 Sonnet Engine Active</div>
+            <!-- Image Preview Box -->
+            <div class="image-preview-container" id="previewContainer" style="display:none;">
+              <img id="previewImage" src="" alt="Pet Preview">
+              <div class="scanner-line" id="scannerLine"></div>
+            </div>
           </div>
 
-          <div class="demo-grid">
-            <!-- Left: Visual Input & Analysis View -->
-            <div class="demo-viewport">
-              <div class="preview-pet-box">
-                <div class="bounding-box box-eye">
-                  <span class="box-tag">Conjunctival Erythema (88%)</span>
-                </div>
-                <div class="bounding-box box-skin">
-                  <span class="box-tag">Alopecia / Contact Dermatitis (94%)</span>
-                </div>
-                
-                <div class="scanner-laser"></div>
-                <div class="viewport-overlay-data">
-                  <div>Subject: <strong>Golden Retriever (3.5y)</strong></div>
-                  <div>Input: <strong>4K Macro Optical Sensor</strong></div>
-                </div>
-              </div>
+          <!-- Pet Metadata Inputs -->
+          <div class="pet-meta-grid">
+            <div class="meta-field">
+              <label>Pet Species</label>
+              <select id="petType">
+                <option value="canine">Canine (Dog / Chó)</option>
+                <option value="feline">Feline (Cat / Mèo)</option>
+              </select>
+            </div>
+            <div class="meta-field">
+              <label>Target Concern Area</label>
+              <select id="concernArea">
+                <option value="skin">Skin Lesion / Rash / Itching</option>
+                <option value="eye">Ocular / Clouding / Discharge</option>
+                <option value="ear">Ear Flap / Wax / Odor</option>
+                <option value="mobility">Gait / Limping / Posture</option>
+              </select>
+            </div>
+          </div>
 
-              <div class="sample-picker">
-                <span class="picker-label">Simulate Sample:</span>
-                <button class="sample-btn active" onclick="switchSample('derm')">Skin Lesion / Rash</button>
-                <button class="sample-btn" onclick="switchSample('eye')">Corneal Clouding</button>
-                <button class="sample-btn" onclick="switchSample('gait')">Limping / Gait Analysis</button>
+          <button class="btn btn-primary btn-block" id="runAnalyzeBtn" onclick="runAnalysis()">
+            <span id="btnText">Analyze with Claude AI Engine</span>
+            <div class="spinner" id="btnSpinner" style="display:none;"></div>
+          </button>
+        </div>
+
+        <!-- Output Result Panel -->
+        <div class="results-card" id="resultsCard">
+          <div class="results-header">
+            <span class="status-badge" id="resBadge">Ready for Ingestion</span>
+            <span class="diag-time" id="resTimestamp">Awaiting Input</span>
+          </div>
+
+          <div class="result-placeholder" id="placeholderView">
+            <div class="placeholder-icon">🐾</div>
+            <h4>No Scan Initiated Yet</h4>
+            <p>Upload a photo on the left or select a sample case below to simulate the differential triage output.</p>
+            <div class="sample-pills">
+              <span>Quick Samples:</span>
+              <button class="pill-btn" onclick="loadSample('derm')">Allergic Dermatitis</button>
+              <button class="pill-btn" onclick="loadSample('eye')">Corneal Edema</button>
+            </div>
+          </div>
+
+          <div class="result-detail" id="detailView" style="display:none;">
+            <h3 class="finding-title" id="resTitle">Primary Finding Analysis</h3>
+            <p class="finding-desc" id="resDesc">Diagnostic explanation generated from multimodal vision tokens.</p>
+
+            <div class="triage-metrics">
+              <div class="t-metric">
+                <span class="t-label">Confidence Score</span>
+                <span class="t-val" id="resConfidence">96.2%</span>
+              </div>
+              <div class="t-metric">
+                <span class="t-label">Triage Urgency</span>
+                <span class="t-val" id="resUrgency">Non-Emergent</span>
               </div>
             </div>
 
-            <!-- Right: Clinical Reasoning Terminal -->
-            <div class="demo-console">
-              <div class="console-tab-header">
-                <span class="tab active">Claude Multimodal Triage</span>
-                <span class="tab">Raw Structured JSON</span>
-              </div>
+            <div class="action-box">
+              <h5>Recommended Clinical Action Plan:</h5>
+              <ul id="resActions">
+                <li>Immediate symptomatic relief measures</li>
+              </ul>
+            </div>
 
-              <div class="console-body" id="consoleOutput">
-                <div class="step-log">
-                  <span class="log-time">[00:00.12]</span>
-                  <span class="log-info">Ingesting image payload (2400x1800 RGB)...</span>
-                </div>
-                <div class="step-log">
-                  <span class="log-time">[00:00.28]</span>
-                  <span class="log-success">Identified target region: Right Canine Paw & Lateral Torso.</span>
-                </div>
-                <div class="step-log">
-                  <span class="log-time">[00:00.41]</span>
-                  <span class="log-claude">Executing Claude 3.5 Sonnet Differential Diagnosis...</span>
-                </div>
-
-                <div class="diagnosis-card">
-                  <div class="diag-header">
-                    <div class="diag-status status-moderate">Triage Level: Moderate (Non-Emergent)</div>
-                    <div class="diag-confidence">Confidence: 94.2%</div>
-                  </div>
-                  
-                  <h4 class="diag-name">Primary Finding: Focal Allergic Contact Dermatitis</h4>
-                  <p class="diag-desc">
-                    Superficial localized erythema accompanied by follicular papules. Absence of purulent exudate or systemic shock markers.
-                  </p>
-
-                  <div class="diag-actions">
-                    <div class="action-title">Actionable Recommendation:</div>
-                    <ul>
-                      <li>Cleanse area using isotonic saline solution (0.9% NaCl).</li>
-                      <li>Apply veterinary-grade chlorhexidine wipe (2%) twice daily.</li>
-                      <li>Schedule physical examination if swelling expands beyond 3cm within 48h.</li>
-                    </ul>
-                  </div>
-                </div>
-
-                <div class="vet-disclaimer">
-                  ⚠️ AIPet triage adheres to AVMA tele-triage guidelines. Not a replacement for surgical emergency care.
-                </div>
-              </div>
+            <div class="soap-export-bar">
+              <span>Standard SOAP Format Generated</span>
+              <button class="btn btn-sm btn-glass" onclick="alert('SOAP Clinical record exported to clipboard!')">Export SOAP Note</button>
             </div>
           </div>
         </div>
@@ -243,98 +248,201 @@
     </div>
   </section>
 
-  <!-- Core Features -->
-  <section class="features-section" id="features">
+  <!-- SECTION 2: END-TO-END SERVICES (NEW V2) -->
+  <section class="services-section" id="services">
     <div class="container">
       <div class="section-header text-center">
-        <div class="section-tag">Core Capabilities</div>
-        <h2 class="section-title">Designed for Vets, Loved by Pet Parents</h2>
-        <p class="section-desc">Our proprietary models combine biological veterinary ontologies with high-reasoning LLMs.</p>
+        <div class="section-tag">Comprehensive Care</div>
+        <h2 class="section-title">End-to-End Pet Healthcare Solutions</h2>
+        <p class="section-desc">Designed to cover the complete lifecycle of veterinary health management from home triage to clinic check-in.</p>
       </div>
 
-      <div class="features-grid">
-        <!-- Feature 1 -->
-        <div class="feature-card">
-          <div class="feature-icon icon-vision">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/></svg>
+      <div class="services-grid">
+        <div class="service-item">
+          <div class="s-icon icon-cyan">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m10 15 5-3-5-3v6z"/></svg>
           </div>
-          <h3>Multimodal Dermatology & Opthalmology</h3>
-          <p>Instant optical assessment of skin lesions, tick infestations, hot spots, and ocular discharge with micro-texture classification.</p>
-          <div class="feature-badge">Vision LLM Augmented</div>
+          <h4>Vision-Based Triage</h4>
+          <p>Micro-texture parsing detects contact dermatitis, fungal rings, flea dirt, and corneal inflammation with high optical sensitivity.</p>
+          <ul class="s-list">
+            <li>Sub-second anomaly bounding</li>
+            <li>Multi-angle comparative analysis</li>
+          </ul>
         </div>
 
-        <!-- Feature 2 -->
-        <div class="feature-card">
-          <div class="feature-icon icon-chat">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <div class="service-item">
+          <div class="s-icon icon-blue">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
           </div>
-          <h3>24/7 Contextual Clinical Triage</h3>
-          <p>Continuous empathetic conversational agent that recalls your pet’s historical vaccinations, allergies, and breed-specific genetic predispositions.</p>
-          <div class="feature-badge">Long Context Memory</div>
+          <h4>Nutritional & Toxicity Guard</h4>
+          <p>Point your camera at commercial pet food ingredients or home meal ingredients to screen for canine and feline toxic compounds.</p>
+          <ul class="s-list">
+            <li>Automatic Xylitol & Theobromine flags</li>
+            <li>Caloric & breed life-stage tailoring</li>
+          </ul>
         </div>
 
-        <!-- Feature 3 -->
-        <div class="feature-card">
-          <div class="feature-icon icon-nutrition">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <div class="service-item">
+          <div class="s-icon icon-emerald">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
           </div>
-          <h3>Bio-Calibrated Nutritional Engine</h3>
-          <p>Scan pet food ingredient labels or kibble photos to detect toxic additives (e.g. xylitol, theobromine) and balance macro-nutrients dynamically.</p>
-          <div class="feature-badge">Toxicity Guardrails</div>
+          <h4>Lifelong Pet Digital Health Record</h4>
+          <p>Centralize vaccination timelines, medication history, chronic condition milestones, and clinical photo logs in one unified record.</p>
+          <ul class="s-list">
+            <li>Automated booster shot reminders</li>
+            <li>Timeline diff tracking over months</li>
+          </ul>
         </div>
 
-        <!-- Feature 4 -->
-        <div class="feature-card">
-          <div class="feature-icon icon-vet">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <div class="service-item">
+          <div class="s-icon icon-amber">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           </div>
-          <h3>EHR & Clinic Handoff Export</h3>
-          <p>Generates structured SOAP (Subjective, Objective, Assessment, Plan) reports ready for veterinarian EHR ingestion with 1-click sharing.</p>
-          <div class="feature-badge">Vet Clinic Standard</div>
+          <h4>Emergency Clinic Routing</h4>
+          <p>In high-urgency trauma or poisoning cases, AIPet flags immediate danger and connects owners directly to the nearest emergency veterinary hospital.</p>
+          <ul class="s-list">
+            <li>Pre-arrival vital transmission</li>
+            <li>Zero-latency routing to ER partners</li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Technical Architecture & Claude Advantage (RẤT QUAN TRỌNG ĐỂ NỘP ANTHROPIC) -->
-  <section class="architecture-section" id="architecture">
+  <!-- SECTION 3: PRICING & SERVICE TIERS (NO EXACT NUMBERS, SERVICE-ORIENTED) -->
+  <section class="pricing-section" id="pricing">
     <div class="container">
-      <div class="arch-box">
-        <div class="arch-header">
-          <div class="section-tag tag-anthropic">Why Anthropic & Claude Foundation</div>
-          <h2 class="section-title">Built Upon Claude's Superior Reasoning & Safety</h2>
-          <p class="section-desc">Why AIPet relies on Anthropic's Claude 3.5 Sonnet & Haiku models for clinical-grade reliability.</p>
+      <div class="section-header text-center">
+        <div class="section-tag">Transparent Plans</div>
+        <h2 class="section-title">Flexible Plans for Every Pet Household</h2>
+        <p class="section-desc">Choose the tier that matches your pet family's needs. Scale up to clinical veterinary operations anytime.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Tier 1: Free Tier -->
+        <div class="pricing-card">
+          <div class="plan-badge">Essential</div>
+          <h3 class="plan-name">Pet Parent Starter</h3>
+          <p class="plan-desc">Perfect for first-time puppy or kitten parents wanting casual health monitoring and safety checks.</p>
+          <div class="plan-price-tag">
+            <span class="tag-title">Free Forever</span>
+            <span class="tag-subtitle">No credit card required</span>
+          </div>
+
+          <ul class="plan-features">
+            <li>✓ <strong>Monthly AI Optical Scans</strong> for skin & eye checks</li>
+            <li>✓ <strong>Nutritional Toxicity Scanner</strong> for pet food</li>
+            <li>✓ <strong>Basic Vaccination Tracker</strong> & notification alerts</li>
+            <li>✓ Access to Community Pet Health Knowledgebase</li>
+          </ul>
+
+          <a href="#scanner" class="btn btn-glass btn-block">Get Started Free</a>
         </div>
 
-        <div class="arch-pillars">
-          <div class="pillar">
-            <div class="pillar-number">01</div>
-            <h4>Complex Medical Reasoning</h4>
-            <p>Veterinary diagnosis requires cross-referencing multi-symptom timelines. Claude's superior cognitive reasoning minimizes hallucinations in critical triage.</p>
+        <!-- Tier 2: Pro Tier (Featured) -->
+        <div class="pricing-card featured-card">
+          <div class="featured-ribbon">Most Popular</div>
+          <div class="plan-badge badge-pro">Pro Care</div>
+          <h3 class="plan-name">Pet Guardian Premium</h3>
+          <p class="plan-desc">Comprehensive 24/7 autonomous protection and unlimited clinical triage for multi-pet homes.</p>
+          <div class="plan-price-tag">
+            <span class="tag-title">Member Tier</span>
+            <span class="tag-subtitle">Monthly or Annual Billing Options</span>
           </div>
 
-          <div class="pillar">
-            <div class="pillar-number">02</div>
-            <h4>High-Fidelity Vision Tokenization</h4>
-            <p>Accurate detection of micro-lesions and ocular opacity relies on Claude 3.5's state-of-the-art visual parsing and artifact handling.</p>
-          </div>
+          <ul class="plan-features">
+            <li>✓ <strong>Unlimited Instant Optical Diagnostics</strong></li>
+            <li>✓ <strong>Multi-Pet Management</strong> (Up to 5 cats & dogs)</li>
+            <li>✓ <strong>Full Medical History & Chronic Tracking</strong></li>
+            <li>✓ <strong>Downloadable SOAP Veterinary Reports</strong></li>
+            <li>✓ <strong>Priority Tele-Triage Routing</strong> to emergency centers</li>
+          </ul>
 
-          <div class="pillar">
-            <div class="pillar-number">03</div>
-            <h4>Constitutional Safety Principles</h4>
-            <p>Automated safety guards prevent harmful home remedies and ensure instant redirection to emergency trauma centers for red-flag cases.</p>
-          </div>
+          <a href="#scanner" class="btn btn-primary btn-block shadow-glow">Start Premium Trial</a>
         </div>
 
-        <!-- System Architecture Flow Diagram -->
-        <div class="system-diagram">
-          <div class="diag-node">Pet Owner Photo / Query</div>
-          <div class="diag-arrow">&rarr;</div>
-          <div class="diag-node node-claude">Claude 3.5 Vision + Embedding</div>
-          <div class="diag-arrow">&rarr;</div>
-          <div class="diag-node">Veterinary RAG Ontology</div>
-          <div class="diag-arrow">&rarr;</div>
-          <div class="diag-node node-output">Structured SOAP Clinical Triage</div>
+        <!-- Tier 3: Clinic Enterprise -->
+        <div class="pricing-card">
+          <div class="plan-badge badge-clinic">Veterinary Clinics</div>
+          <h3 class="plan-name">Clinic & Hospital Suite</h3>
+          <p class="plan-desc">Enterprise tele-triage dashboard designed to eliminate intake congestion and speed up doctor evaluations.</p>
+          <div class="plan-price-tag">
+            <span class="tag-title">Custom Volume</span>
+            <span class="tag-subtitle">Tailored to clinic patient volume</span>
+          </div>
+
+          <ul class="plan-features">
+            <li>✓ <strong>Dedicated Clinic White-Label Intake Portal</strong></li>
+            <li>✓ <strong>Direct EHR / PIMS Integration</strong> via Claude API</li>
+            <li>✓ <strong>Pre-Consultation SOAP summaries</strong> before patient arrives</li>
+            <li>✓ <strong>Staff Dashboard</strong> with multi-vet triage routing</li>
+            <li>✓ <strong>HIPAA & Veterinary Confidentiality Compliant</strong></li>
+          </ul>
+
+          <a href="mailto:founder@aiforpet.click?subject=Clinic%20Partnership%20Inquiry" class="btn btn-glass btn-block">Contact Enterprise Team</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: FOR VETERINARY CLINICS & PARTNERSHIPS (V2) -->
+  <section class="clinics-section" id="clinics">
+    <div class="container">
+      <div class="clinic-box">
+        <div class="clinic-text">
+          <div class="section-tag tag-anthropic">B2B Clinic Ecosystem</div>
+          <h2>Transforming In-Clinic Workflow with AI Tele-Triage</h2>
+          <p>
+            Veterinarians spend up to 40% of their consultation hours recording repetitive patient histories. <strong>AIPet's Clinic Suite</strong> equips your practice with an automated pre-consultation intake agent.
+          </p>
+          <div class="clinic-benefits">
+            <div class="benefit-item">
+              <span class="b-check">✓</span>
+              <div>
+                <strong>Eliminate Waiting Room Congestion</strong>
+                <p>Pet owners submit symptoms and macro photos prior to their visit.</p>
+              </div>
+            </div>
+            <div class="benefit-item">
+              <span class="b-check">✓</span>
+              <div>
+                <strong>Pre-Generated SOAP Summaries</strong>
+                <p>Doctors receive a structured summary ready to paste into practice management software.</p>
+              </div>
+            </div>
+            <div class="benefit-item">
+              <span class="b-check">✓</span>
+              <div>
+                <strong>Expanded Tele-Care Revenue</strong>
+                <p>Offer 24/7 automated after-hours peace of mind without burning out clinical staff.</p>
+              </div>
+            </div>
+          </div>
+          <a href="mailto:founder@aiforpet.click?subject=Request%20Clinic%20Pilot" class="btn btn-primary">Request Clinic Pilot Program</a>
+        </div>
+
+        <div class="clinic-card-mockup">
+          <div class="mockup-header">
+            <span>Clinic Ingestion Terminal</span>
+            <span class="live-dot"></span>
+          </div>
+          <div class="mockup-body">
+            <div class="patient-line">
+              <span class="p-name">Patient: Mochi (British Shorthair)</span>
+              <span class="p-status">Triage: High</span>
+            </div>
+            <div class="mockup-bubble">
+              <strong>Pre-Arrival AI Finding:</strong><br>
+              Corneal ulceration suspicion left eye. Photophobia reported 14h duration. Recommend immediate fluorescein stain upon arrival.
+            </div>
+            <div class="mockup-bubble soap">
+              <strong>SOAP Note Preview:</strong><br>
+              <strong>S:</strong> Blepharospasm, epiphora.<br>
+              <strong>O:</strong> 2mm circular opacity left cornea.<br>
+              <strong>A:</strong> Suspected traumatic corneal abrasion.<br>
+              <strong>P:</strong> Fluorescein test, analgesia protocol.
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -378,7 +486,7 @@
               <div class="founder-links">
                 <a href="mailto:founder@aiforpet.click">founder@aiforpet.click</a>
                 <a href="https://www.linkedin.com/in/nguyen-xuan-chien-648116443/" target="_blank" rel="noopener noreferrer" class="linkedin-link">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: -2px; margin-right: 4px;"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.25c-.97 0-1.75.79-1.75 1.76s.78 1.76 1.75 1.76 1.76-.79 1.76-1.76-.79-1.76-1.76-1.76Z"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: -2px; margin-right: 4px;"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.25c-.97 0-1.75.79-1.75 1.76s.78 1.76 1.75 1.76 1.76-.79 1.76-1.76-.79-1.76-1.76Z"/></svg>
                   LinkedIn Profile
                 </a>
               </div>
@@ -404,26 +512,6 @@
     </div>
   </section>
 
-  <!-- Waitlist / CTA Section -->
-  <section class="cta-section" id="early-access">
-    <div class="container text-center">
-      <div class="cta-box">
-        <h2 class="cta-title">Join the Future of Pet Healthcare</h2>
-        <p class="cta-subtitle">Be among the first veterinarians and pet parents to test our early preview beta.</p>
-
-        <form class="cta-form" id="waitlistForm" onsubmit="event.preventDefault(); handleWaitlist();">
-          <input type="email" id="waitlistEmail" placeholder="Enter your email address..." required>
-          <button type="submit" class="btn btn-primary" id="waitlistBtn">Request Beta Access</button>
-        </form>
-        <p class="form-feedback" id="formFeedback"></p>
-
-        <div class="cta-guarantee">
-          <span>🔒 Enterprise grade privacy. Pet medical records are strictly protected.</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- Contact & Footer -->
   <footer class="footer" id="contact">
     <div class="container footer-content">
@@ -441,19 +529,20 @@
       <div class="footer-links">
         <div class="footer-col">
           <h5>Platform</h5>
-          <a href="#features">Capabilities</a>
-          <a href="#architecture">Architecture</a>
-          <a href="#demo">Live Console</a>
+          <a href="#scanner">Live AI Scanner</a>
+          <a href="#services">Services</a>
+          <a href="#pricing">Plans</a>
         </div>
         <div class="footer-col">
           <h5>Enterprise</h5>
-          <a href="mailto:founder@aiforpet.click">Vet Clinic Partnerships</a>
-          <a href="mailto:contact@aiforpet.click">API Documentation</a>
+          <a href="#clinics">Vet Clinic Suite</a>
+          <a href="mailto:founder@aiforpet.click">Partnership Program</a>
+          <a href="mailto:founder@aiforpet.click">API Inquiries</a>
         </div>
         <div class="footer-col">
           <h5>Official Contact</h5>
           <a href="mailto:founder@aiforpet.click" class="highlight-link">founder@aiforpet.click</a>
-          <a href="mailto:contact@aiforpet.click">contact@aiforpet.click</a>
+          <a href="https://www.linkedin.com/in/nguyen-xuan-chien-648116443/" target="_blank">Founder LinkedIn</a>
         </div>
       </div>
     </div>

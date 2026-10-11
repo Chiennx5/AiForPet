@@ -1,117 +1,134 @@
-// Interactive Sample Scenarios for AIPet Live Demo
-const samples = {
+// AIPet Version 2.0 - Client Interactive Diagnostic Suite & Photo Upload Simulator
+
+const clinicalKnowledgeBase = {
   derm: {
-    status: "Triage Level: Moderate (Non-Emergent)",
-    statusClass: "status-moderate",
-    confidence: "Confidence: 94.2%",
-    title: "Primary Finding: Focal Allergic Contact Dermatitis",
-    description: "Superficial localized erythema accompanied by follicular papules. Absence of purulent exudate or systemic shock markers.",
-    recommendations: [
-      "Cleanse area using isotonic saline solution (0.9% NaCl).",
-      "Apply veterinary-grade chlorhexidine wipe (2%) twice daily.",
-      "Schedule physical examination if swelling expands beyond 3cm within 48h."
-    ],
-    boxes: [
-      { top: "90px", left: "90px", width: "140px", height: "100px", tag: "Alopecia / Contact Dermatitis (94%)", color: "#22d3ee" }
+    badge: "Triage Level: Moderate (Non-Emergent)",
+    badgeClass: "status-badge",
+    title: "Primary Finding: Focal Allergic Contact Dermatitis / Superficial Pyoderma",
+    desc: "Optical analysis identifies localized superficial erythema with mild follicular papules. Absence of purulent sinus tracts or acute cellulitis.",
+    confidence: "95.8%",
+    urgency: "Moderate (Care at Home)",
+    actions: [
+      "Isolate area from persistent licking with an Elizabethan cone collar.",
+      "Cleanse twice daily using isotonic saline (0.9% NaCl) and veterinary 2% chlorhexidine wipes.",
+      "Book standard veterinary physical examination if spreading > 3cm within 48h."
     ]
   },
   eye: {
-    status: "Triage Level: Urgent Priority",
-    statusClass: "status-moderate",
-    confidence: "Confidence: 91.8%",
-    title: "Primary Finding: Unilateral Corneal Opacity / Anterior Uveitis",
-    description: "Diffuse grayish corneal haze with photophobia in Left Eye. Elevated intraocular pressure risk indicated.",
-    recommendations: [
-      "Do NOT administer topical corticosteroid eye drops without fluorescence testing.",
-      "Prevent self-trauma with an Elizabethan collar (E-collar) immediately.",
-      "Urgent veterinary opthalmic examination within 12-24 hours."
-    ],
-    boxes: [
-      { top: "40px", right: "70px", width: "80px", height: "60px", tag: "Corneal Edema Flag (91%)", color: "#f59e0b" }
+    badge: "Triage Level: High Priority (Within 24h)",
+    badgeClass: "status-badge alert",
+    title: "Primary Finding: Corneal Opacity / Suspected Anterior Uveitis",
+    desc: "Optical tensor confirms diffuse focal grayish corneal edema with associated blepharospasm. Elevated risk of intraocular trauma or epithelial ulceration.",
+    confidence: "92.4%",
+    urgency: "High (Veterinary Exam Needed)",
+    actions: [
+      "Strictly avoid OTC human steroid eye drops (can exacerbate corneal ulcers).",
+      "Keep pet in dim ambient lighting to alleviate photophobia.",
+      "Consult veterinary clinic for fluorescein staining test within 12 - 24 hours."
     ]
   },
-  gait: {
-    status: "Triage Level: Low (Rest & Monitor)",
-    statusClass: "status-moderate",
-    confidence: "Confidence: 89.5%",
-    title: "Primary Finding: Grade 1 Hip Joint Stiffness / Minor Sprain",
-    description: "Mild asymmetric weight-bearing on right hind limb post-exercise. No crepitus or vocalization on palpation reported.",
-    recommendations: [
-      "Enforce strict crate or indoor rest for 72 hours; eliminate jumping.",
-      "Introduce omega-3 EPA/DHA joint supplementation (veterinary grade).",
-      "Consult orthopedic specialist if non-weight bearing persists > 3 days."
-    ],
-    boxes: [
-      { top: "140px", left: "120px", width: "110px", height: "130px", tag: "Hind Limb Asymmetry (89%)", color: "#3b82f6" }
+  ear: {
+    badge: "Triage Level: Moderate (Routine Care)",
+    badgeClass: "status-badge",
+    title: "Primary Finding: Otitis Externa / Erythematous Pinna",
+    desc: "Erythema on vertical ear canal margin with suspected dark ceruminous exudate consistent with Malassezia yeast proliferation.",
+    confidence: "93.1%",
+    urgency: "Routine Clinic Visit",
+    actions: [
+      "Do not insert cotton swabs (Q-tips) deeply into the horizontal canal.",
+      "Use vet-approved enzymatic ear flush to gently loosen debris.",
+      "Request cytology swab at clinic to prescribe targeted antifungal/antibacterial drops."
+    ]
+  },
+  mobility: {
+    badge: "Triage Level: Low-Moderate (Rest & Observation)",
+    badgeClass: "status-badge",
+    title: "Primary Finding: Mild Musculoskeletal Strain / Joint Stiffness",
+    desc: "Mild asymmetric weight-bearing posture detected. Absence of palpable crepitus or active vocal pain markers.",
+    confidence: "89.7%",
+    urgency: "Monitor & Rest",
+    actions: [
+      "Enforce strict indoor crate or low-activity rest for 72 hours; eliminate jumping.",
+      "Supplement veterinary-grade Omega-3 EPA/DHA fatty acids.",
+      "Schedule orthopedic radiograph if non-weight bearing persists > 3 days."
     ]
   }
 };
 
-function switchSample(type) {
-  // Update buttons
-  document.querySelectorAll('.sample-btn').forEach(btn => btn.classList.remove('active'));
-  if (event && event.target) {
-    event.target.classList.add('active');
-  }
+let currentUploadedImage = null;
 
-  const data = samples[type];
-  if (!data) return;
+// Handle File Upload from Local Drive or Camera
+function handleFileUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
 
-  const consoleOutput = document.getElementById('consoleOutput');
-  
-  // Re-render diagnosis card
-  consoleOutput.innerHTML = `
-    <div class="step-log">
-      <span class="log-time">[00:00.12]</span>
-      <span class="log-info">Ingesting image payload (${type.toUpperCase()}_CASE_STREAM)...</span>
-    </div>
-    <div class="step-log">
-      <span class="log-time">[00:00.31]</span>
-      <span class="log-success">Preprocessing visual tensor & morphological masks...</span>
-    </div>
-    <div class="step-log">
-      <span class="log-time">[00:00.44]</span>
-      <span class="log-claude">Claude 3.5 Sonnet Differential Triage completed.</span>
-    </div>
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    currentUploadedImage = e.target.result;
+    const previewImg = document.getElementById('previewImage');
+    const previewContainer = document.getElementById('previewContainer');
+    const dropContent = document.getElementById('dropContent');
 
-    <div class="diagnosis-card">
-      <div class="diag-header">
-        <div class="diag-status ${data.statusClass}">${data.status}</div>
-        <div class="diag-confidence">${data.confidence}</div>
-      </div>
-      
-      <h4 class="diag-name">${data.title}</h4>
-      <p class="diag-desc">${data.description}</p>
+    previewImg.src = currentUploadedImage;
+    previewContainer.style.display = 'flex';
+    dropContent.style.display = 'none';
 
-      <div class="diag-actions">
-        <div class="action-title">Actionable Recommendation:</div>
-        <ul>
-          ${data.recommendations.map(r => `<li>${r}</li>`).join('')}
-        </ul>
-      </div>
-    </div>
-
-    <div class="vet-disclaimer">
-      ⚠️ AIPet triage adheres to AVMA tele-triage guidelines. Not a replacement for surgical emergency care.
-    </div>
-  `;
+    // Show instant status
+    document.getElementById('resBadge').innerText = "Image Loaded • Ready for Inference";
+    document.getElementById('resTimestamp').innerText = `File: ${file.name.substring(0, 15)}... (${(file.size / 1024).toFixed(0)} KB)`;
+  };
+  reader.readAsDataURL(file);
 }
 
-function handleWaitlist() {
-  const emailInput = document.getElementById('waitlistEmail');
-  const btn = document.getElementById('waitlistBtn');
-  const feedback = document.getElementById('formFeedback');
-
-  if (!emailInput.value) return;
+// Trigger Full Analysis Pipeline Simulation
+function runAnalysis() {
+  const btn = document.getElementById('runAnalyzeBtn');
+  const btnText = document.getElementById('btnText');
+  const spinner = document.getElementById('btnSpinner');
+  const concernArea = document.getElementById('concernArea').value;
 
   btn.disabled = true;
-  btn.innerText = "Submitting...";
+  btnText.innerText = "Analyzing Multimodal Tokens...";
+  spinner.style.display = "inline-block";
 
+  // Simulate Claude 3.5 sub-second multimodal reasoning
   setTimeout(() => {
-    btn.innerText = "Access Reserved!";
-    btn.style.background = "#10b981";
-    feedback.className = "form-feedback success";
-    feedback.innerText = "🎉 Thank you! Your VIP beta access token has been queued. We will reach out shortly.";
-    emailInput.value = "";
-  }, 900);
+    btn.disabled = false;
+    btnText.innerText = "Analyze with Claude AI Engine";
+    spinner.style.display = "none";
+
+    // Populate Results
+    displayResults(concernArea);
+  }, 1200);
+}
+
+// Quick Sample Loader
+function loadSample(type) {
+  document.getElementById('concernArea').value = type;
+  runAnalysis();
+}
+
+function displayResults(concernType) {
+  const data = clinicalKnowledgeBase[concernType] || clinicalKnowledgeBase.derm;
+
+  const placeholder = document.getElementById('placeholderView');
+  const detail = document.getElementById('detailView');
+
+  placeholder.style.display = 'none';
+  detail.style.display = 'block';
+
+  const badge = document.getElementById('resBadge');
+  badge.className = data.badgeClass;
+  badge.innerText = data.badge;
+
+  const now = new Date();
+  document.getElementById('resTimestamp').innerText = `Analyzed: ${now.toLocaleTimeString()}`;
+
+  document.getElementById('resTitle').innerText = data.title;
+  document.getElementById('resDesc').innerText = data.desc;
+  document.getElementById('resConfidence').innerText = data.confidence;
+  document.getElementById('resUrgency').innerText = data.urgency;
+
+  const actionsList = document.getElementById('resActions');
+  actionsList.innerHTML = data.actions.map(a => `<li>${a}</li>`).join('');
 }
