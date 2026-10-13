@@ -80,13 +80,14 @@
         <a href="#scanner">Live AI Scanner</a>
         <a href="#services">Services</a>
         <a href="#pricing">Plans</a>
+        <a href="#early-vip">VIP Launch Perk 🎁</a>
         <a href="#clinics">For Vet Clinics</a>
         <a href="#about">About</a>
       </nav>
 
       <div class="nav-actions">
         <a href="#scanner" class="btn btn-sm btn-glass">Try Scanner</a>
-        <a href="#pricing" class="btn btn-sm btn-primary">Choose Plan</a>
+        <a href="#early-vip" class="btn btn-sm btn-vip">Claim VIP Perk</a>
       </div>
     </div>
   </header>
@@ -544,6 +545,87 @@
               <strong>P:</strong> Fluorescein test, analgesia protocol.
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: EARLY VIP PIONEER CLUB & SURPRISE REDEEM (PRE-LAUNCH) -->
+  <section class="vip-section" id="early-vip">
+    <div class="container">
+      <div class="vip-card-wrapper">
+        <div class="vip-glow"></div>
+        <div class="vip-inner">
+          <div class="vip-header text-center">
+            <div class="badge-pill pill-gold">
+              <span>👑 VIP Pioneer Access • Limited to First 500 Early Adopters</span>
+            </div>
+            <h2 class="vip-title">Join the Pioneer Club & Unlock Your <br><span class="text-gold">Surprise Launch Day Perk</span></h2>
+            <p class="vip-subtitle">
+              Register your email before our official public launch. Instantly generate your unique cryptographic VIP Redeem Code granting exclusive lifetime perks and 1-year complimentary premium features.
+            </p>
+
+            <!-- FOMO Slot Counter -->
+            <div class="slot-counter-box">
+              <div class="counter-header">
+                <span>Pioneer Allocation Status</span>
+                <strong id="counterSlots">387 / 500 Claimed (77%)</strong>
+              </div>
+              <div class="counter-bar">
+                <div class="counter-fill" id="counterProgress" style="width: 77%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Early Registration Form -->
+          <div class="vip-form-box" id="vipFormBox">
+            <form id="earlyVipForm" onsubmit="event.preventDefault(); handleVipRegistration();">
+              <div class="vip-input-row">
+                <div class="vip-field">
+                  <input type="email" id="vipEmail" placeholder="Enter your best email address..." required>
+                </div>
+                <div class="vip-field select-field">
+                  <select id="vipPetRole">
+                    <option value="Dog Parent">I have a Dog</option>
+                    <option value="Cat Parent">I have a Cat</option>
+                    <option value="Multi-Pet Parent">I have Both (Cats & Dogs)</option>
+                    <option value="Vet Professional">Veterinarian / Vet Clinic</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-gold shadow-gold" id="vipSubmitBtn">
+                  <span>Reveal My Mystery Redeem Code 🎁</span>
+                </button>
+              </div>
+            </form>
+            <p class="vip-privacy">🔒 Zero spam. Your redeem token will be locked to your email address.</p>
+          </div>
+
+          <!-- Mystery Code Reveal Card (Initially Hidden) -->
+          <div class="vip-reveal-card" id="vipRevealCard" style="display:none;">
+            <div class="reveal-badge">🎉 Congratulations! Your Pioneer Token is Reserved</div>
+            <div class="code-ticket">
+              <div class="ticket-top">
+                <span>AIPET PIONEER PASS • OFFICIAL FOUNDERS EDITION</span>
+                <span class="ticket-status">STATUS: ACTIVATED</span>
+              </div>
+              <div class="ticket-body">
+                <div class="code-display" id="generatedCode">AIPET-GOLD-8492-VIP</div>
+                <button class="btn btn-sm btn-glass" id="copyCodeBtn" onclick="copyRedeemCode()">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span id="copyBtnText">Copy Code</span>
+                </button>
+              </div>
+              <div class="ticket-perks">
+                <div class="perk-tag">✓ 1-Year Free Premium Triage</div>
+                <div class="perk-tag">✓ 50% Lifetime Subscription Lock</div>
+                <div class="perk-tag">✓ 1-on-1 Vet Tele-Consult Priority</div>
+              </div>
+            </div>
+            <p class="ticket-instruction">
+              💡 We have also recorded your pass under <strong id="registeredEmailSpan">your email</strong>. Save this code to redeem when the official mobile & web apps launch!
+            </p>
+          </div>
+
         </div>
       </div>
     </div>

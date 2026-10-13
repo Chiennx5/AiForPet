@@ -194,3 +194,57 @@ function submitPlanForm() {
   }, 900);
 }
 
+// EARLY VIP PIONEER & MYSTERY REDEEM HANDLERS
+let claimedSlots = 387;
+
+function handleVipRegistration() {
+  const emailInput = document.getElementById('vipEmail');
+  const roleSelect = document.getElementById('vipPetRole');
+  const btn = document.getElementById('vipSubmitBtn');
+  const formBox = document.getElementById('vipFormBox');
+  const revealCard = document.getElementById('vipRevealCard');
+  const codeDisplay = document.getElementById('generatedCode');
+  const emailSpan = document.getElementById('registeredEmailSpan');
+
+  const email = emailInput.value.trim();
+  if (!email) return;
+
+  btn.disabled = true;
+  btn.innerText = "Minting Pioneer Pass...";
+
+  // Increment live slot counter
+  claimedSlots = Math.min(claimedSlots + 1, 499);
+  const percent = Math.round((claimedSlots / 500) * 100);
+  document.getElementById('counterSlots').innerText = `${claimedSlots} / 500 Claimed (${percent}%)`;
+  document.getElementById('counterProgress').style.width = `${percent}%`;
+
+  // Generate unique VIP Redeem Code
+  const randomSuffix = Math.floor(1000 + Math.random() * 9000);
+  const prefixes = ["GOLD", "ALPHA", "PIONEER", "FOUNDER"];
+  const chosenPrefix = prefixes[Math.floor(Math.random() * prefixes.length)];
+  const fullCode = `AIPET-${chosenPrefix}-${randomSuffix}-VIP`;
+
+  setTimeout(() => {
+    // Hide form, reveal ticket
+    formBox.style.display = "none";
+    codeDisplay.innerText = fullCode;
+    emailSpan.innerText = email;
+    revealCard.style.display = "block";
+  }, 1000);
+}
+
+function copyRedeemCode() {
+  const codeText = document.getElementById('generatedCode').innerText;
+  const btnText = document.getElementById('copyBtnText');
+
+  navigator.clipboard.writeText(codeText).then(() => {
+    btnText.innerText = "Copied to Clipboard!";
+    setTimeout(() => {
+      btnText.innerText = "Copy Code";
+    }, 2500);
+  }).catch(() => {
+    btnText.innerText = "Code Copied!";
+  });
+}
+
+
