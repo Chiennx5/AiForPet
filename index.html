@@ -80,14 +80,14 @@
         <a href="#scanner">Live AI Scanner</a>
         <a href="#services">Services</a>
         <a href="#pricing">Plans</a>
-        <a href="#early-vip">VIP Launch Perk 🎁</a>
+        <a href="#early-vip">Launch Lucky Draw 🎰</a>
         <a href="#clinics">For Vet Clinics</a>
         <a href="#about">About</a>
       </nav>
 
       <div class="nav-actions">
         <a href="#scanner" class="btn btn-sm btn-glass">Try Scanner</a>
-        <a href="#early-vip" class="btn btn-sm btn-vip">Claim VIP Perk</a>
+        <a href="#early-vip" class="btn btn-sm btn-vip">Waitlist & Draw 🎟️</a>
       </div>
     </div>
   </header>
@@ -550,7 +550,7 @@
     </div>
   </section>
 
-  <!-- SECTION 5: EARLY VIP PIONEER CLUB & SURPRISE REDEEM (PRE-LAUNCH) -->
+  <!-- SECTION 5: EARLY VIP LAUNCH WAITLIST & LUCKY DRAW (PRE-LAUNCH) -->
   <section class="vip-section" id="early-vip">
     <div class="container">
       <div class="vip-card-wrapper">
@@ -558,21 +558,40 @@
         <div class="vip-inner">
           <div class="vip-header text-center">
             <div class="badge-pill pill-gold">
-              <span>👑 VIP Pioneer Access • Limited to First 500 Early Adopters</span>
+              <span>🎰 Official Launch Waitlist & Grand Lucky Draw Pool</span>
             </div>
-            <h2 class="vip-title">Join the Pioneer Club & Unlock Your <br><span class="text-gold">Surprise Launch Day Perk</span></h2>
+            <h2 class="vip-title">Secure Your Queue Position & Enter the <br><span class="text-gold">Launch Day Lucky Draw</span></h2>
             <p class="vip-subtitle">
-              Register your email before our official public launch. Instantly generate your unique cryptographic VIP Redeem Code granting exclusive lifetime perks and 1-year complimentary premium features.
+              To prevent bot spam, voucher codes are never exposed publicly. Join our priority queue to receive your official <strong>Lucky Draw Entry Ticket</strong>. On launch day, winning vouchers will be drawn and dispatched directly to your verified inbox!
             </p>
 
-            <!-- FOMO Slot Counter -->
+            <!-- Prize Pool Showcase -->
+            <div class="prize-pool-grid">
+              <div class="prize-card prize-grand">
+                <div class="prize-badge">🏆 Grand Prize (3 Winners)</div>
+                <h4>1-Year 100% Free VIP Triage</h4>
+                <p>Full unlimited diagnostics + complimentary 1-on-1 veterinary trauma consultation voucher.</p>
+              </div>
+              <div class="prize-card">
+                <div class="prize-badge badge-first">🥇 1st Prize (20 Winners)</div>
+                <h4>70% Lifetime Subscription</h4>
+                <p>Permanent 70% discount voucher locked to your verified account forever.</p>
+              </div>
+              <div class="prize-card">
+                <div class="prize-badge badge-pioneer">🎟️ All Queue Members</div>
+                <h4>Guaranteed 25% Early-Bird</h4>
+                <p>Every confirmed pioneer receives an exclusive launch day onboarding voucher in their inbox.</p>
+              </div>
+            </div>
+
+            <!-- Queue Status Bar -->
             <div class="slot-counter-box">
               <div class="counter-header">
-                <span>Pioneer Allocation Status</span>
-                <strong id="counterSlots">387 / 500 Claimed (77%)</strong>
+                <span>Priority Queue Allocation</span>
+                <strong id="counterSlots">412 / 500 Claimed (82%)</strong>
               </div>
               <div class="counter-bar">
-                <div class="counter-fill" id="counterProgress" style="width: 77%;"></div>
+                <div class="counter-fill" id="counterProgress" style="width: 82%;"></div>
               </div>
             </div>
           </div>
@@ -582,7 +601,7 @@
             <form id="earlyVipForm" onsubmit="event.preventDefault(); handleVipRegistration();">
               <div class="vip-input-row">
                 <div class="vip-field">
-                  <input type="email" id="vipEmail" placeholder="Enter your best email address..." required>
+                  <input type="email" id="vipEmail" placeholder="Enter your verified email address..." required>
                 </div>
                 <div class="vip-field select-field">
                   <select id="vipPetRole">
@@ -593,36 +612,68 @@
                   </select>
                 </div>
                 <button type="submit" class="btn btn-gold shadow-gold" id="vipSubmitBtn">
-                  <span>Reveal My Mystery Redeem Code 🎁</span>
+                  <span>Join Queue & Claim Ticket 🎟️</span>
                 </button>
               </div>
             </form>
-            <p class="vip-privacy">🔒 Zero spam. Your redeem token will be locked to your email address.</p>
+            <div class="anti-spam-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>🛡️ Anti-Spam Protected: 1 ticket per verified email. Vouchers are securely minted & delivered to inboxes on Launch Day.</span>
+            </div>
           </div>
 
-          <!-- Mystery Code Reveal Card (Initially Hidden) -->
+          <!-- Queue Ticket Confirmation Card (Initially Hidden) -->
           <div class="vip-reveal-card" id="vipRevealCard" style="display:none;">
-            <div class="reveal-badge">🎉 Congratulations! Your Pioneer Token is Reserved</div>
-            <div class="code-ticket">
+            <div class="reveal-badge">🎉 Registration Confirmed! You Are in the Priority Queue</div>
+            
+            <div class="code-ticket raffle-ticket">
               <div class="ticket-top">
-                <span>AIPET PIONEER PASS • OFFICIAL FOUNDERS EDITION</span>
-                <span class="ticket-status">STATUS: ACTIVATED</span>
+                <span>OFFICIAL LAUNCH LUCKY DRAW ENTRY TICKET</span>
+                <span class="ticket-status">STATUS: IN QUEUE & ELIGIBLE</span>
               </div>
-              <div class="ticket-body">
-                <div class="code-display" id="generatedCode">AIPET-GOLD-8492-VIP</div>
-                <button class="btn btn-sm btn-glass" id="copyCodeBtn" onclick="copyRedeemCode()">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                  <span id="copyBtnText">Copy Code</span>
-                </button>
+              <div class="ticket-body queue-body">
+                <div class="ticket-info-col">
+                  <span class="info-label">YOUR LUCKY DRAW ENTRY #</span>
+                  <div class="code-display" id="generatedTicket">#PET-DRAW-8492</div>
+                </div>
+                <div class="ticket-queue-badge">
+                  <span class="q-label">QUEUE POSITION</span>
+                  <strong class="q-val" id="queuePositionDisplay">#413 in Line</strong>
+                </div>
               </div>
-              <div class="ticket-perks">
-                <div class="perk-tag">✓ 1-Year Free Premium Triage</div>
-                <div class="perk-tag">✓ 50% Lifetime Subscription Lock</div>
-                <div class="perk-tag">✓ 1-on-1 Vet Tele-Consult Priority</div>
+
+              <div class="ticket-meta-grid">
+                <div class="meta-box">
+                  <span class="m-label">Registered Inbox</span>
+                  <strong class="m-val" id="registeredEmailSpan">user@example.com</strong>
+                </div>
+                <div class="meta-box">
+                  <span class="m-label">Draw Date</span>
+                  <strong class="m-val text-gold">Official Launch Day Q4 2026</strong>
+                </div>
+                <div class="meta-box">
+                  <span class="m-label">Prize Delivery</span>
+                  <strong class="m-val text-green">Direct Encrypted Email Voucher</strong>
+                </div>
+              </div>
+
+              <!-- Interactive Lucky Wheel / Spin Test Simulation -->
+              <div class="raffle-test-zone">
+                <div class="test-header">
+                  <span>Want to test your luck before Launch Day?</span>
+                  <button class="btn btn-sm btn-gold" id="testSpinBtn" onclick="runLuckySpinSimulation()">
+                    🎰 Spin Launch Wheel (Test Run)
+                  </button>
+                </div>
+                <div class="spin-slot-result" id="spinResultBox" style="display:none;">
+                  <span class="spin-icon">🎁</span>
+                  <span class="spin-text" id="spinResultText">Spinning...</span>
+                </div>
               </div>
             </div>
+
             <p class="ticket-instruction">
-              💡 We have also recorded your pass under <strong id="registeredEmailSpan">your email</strong>. Save this code to redeem when the official mobile & web apps launch!
+              🔒 <strong>Anti-Spam Verification:</strong> Voucher codes are never published in advance to prevent bot abuse. Winning vouchers and activation keys will be authenticated and delivered directly to your registered email on Launch Day.
             </p>
           </div>
 

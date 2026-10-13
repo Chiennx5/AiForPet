@@ -194,8 +194,34 @@ function submitPlanForm() {
   }, 900);
 }
 
-// EARLY VIP PIONEER & MYSTERY REDEEM HANDLERS
-let claimedSlots = 387;
+// EARLY VIP LAUNCH WAITLIST & LUCKY DRAW HANDLERS
+let claimedSlots = 412;
+
+function initVipQueueState() {
+  const savedData = localStorage.getItem('aiforpet_vip_ticket');
+  if (savedData) {
+    try {
+      const ticket = JSON.parse(savedData);
+      const formBox = document.getElementById('vipFormBox');
+      const revealCard = document.getElementById('vipRevealCard');
+      const ticketDisplay = document.getElementById('generatedTicket');
+      const queueDisplay = document.getElementById('queuePositionDisplay');
+      const emailSpan = document.getElementById('registeredEmailSpan');
+
+      if (formBox && revealCard && ticketDisplay && queueDisplay && emailSpan) {
+        formBox.style.display = "none";
+        ticketDisplay.innerText = ticket.ticketId;
+        queueDisplay.innerText = `#${ticket.queuePos} in Line`;
+        emailSpan.innerText = ticket.email;
+        revealCard.style.display = "block";
+      }
+    } catch (e) {
+      console.error(e);
+    }
+  }
+}
+
+document.addEventListener('DOMContentLoaded', initVipQueueState);
 
 function handleVipRegistration() {
   const emailInput = document.getElementById('vipEmail');
@@ -203,14 +229,18 @@ function handleVipRegistration() {
   const btn = document.getElementById('vipSubmitBtn');
   const formBox = document.getElementById('vipFormBox');
   const revealCard = document.getElementById('vipRevealCard');
-  const codeDisplay = document.getElementById('generatedCode');
+  const ticketDisplay = document.getElementById('generatedTicket');
+  const queueDisplay = document.getElementById('queuePositionDisplay');
   const emailSpan = document.getElementById('registeredEmailSpan');
 
   const email = emailInput.value.trim();
-  if (!email) return;
+  if (!email || !email.includes('@')) {
+    alert('Please enter a valid email address.');
+    return;
+  }
 
   btn.disabled = true;
-  btn.innerText = "Minting Pioneer Pass...";
+  btn.innerText = "Verifying & Assigning Ticket...";
 
   // Increment live slot counter
   claimedSlots = Math.min(claimedSlots + 1, 499);
@@ -218,33 +248,61 @@ function handleVipRegistration() {
   document.getElementById('counterSlots').innerText = `${claimedSlots} / 500 Claimed (${percent}%)`;
   document.getElementById('counterProgress').style.width = `${percent}%`;
 
-  // Generate unique VIP Redeem Code
+  // Generate unique Lucky Draw Entry Ticket ID
   const randomSuffix = Math.floor(1000 + Math.random() * 9000);
-  const prefixes = ["GOLD", "ALPHA", "PIONEER", "FOUNDER"];
-  const chosenPrefix = prefixes[Math.floor(Math.random() * prefixes.length)];
-  const fullCode = `AIPET-${chosenPrefix}-${randomSuffix}-VIP`;
+  const ticketId = `#PET-DRAW-${randomSuffix}`;
+  const queuePos = claimedSlots;
+
+  // Save to localStorage for persistent state & anti-spam verification
+  localStorage.setItem('aiforpet_vip_ticket', JSON.stringify({
+    ticketId: ticketId,
+    queuePos: queuePos,
+    email: email,
+    role: roleSelect.value,
+    timestamp: new Date().toISOString()
+  }));
 
   setTimeout(() => {
-    // Hide form, reveal ticket
     formBox.style.display = "none";
-    codeDisplay.innerText = fullCode;
+    ticketDisplay.innerText = ticketId;
+    queueDisplay.innerText = `#${queuePos} in Line`;
     emailSpan.innerText = email;
     revealCard.style.display = "block";
-  }, 1000);
+  }, 900);
 }
 
-function copyRedeemCode() {
-  const codeText = document.getElementById('generatedCode').innerText;
-  const btnText = document.getElementById('copyBtnText');
+// Interactive Lucky Wheel / Spin Test Simulation
+const mockPrizes = [
+  "🏆 Grand Prize: 1-Year Free VIP Pet Diagnostics",
+  "🥇 1st Prize: 70% Lifetime Subscription Voucher",
+  "🥈 2nd Prize: 50% Off Annual Membership Voucher",
+  "🩺 Bonus: 1-on-1 Free Vet Tele-Consult Pass",
+  "🎟️ Guaranteed: 25% Early-Bird Launch Voucher"
+];
 
-  navigator.clipboard.writeText(codeText).then(() => {
-    btnText.innerText = "Copied to Clipboard!";
-    setTimeout(() => {
-      btnText.innerText = "Copy Code";
-    }, 2500);
-  }).catch(() => {
-    btnText.innerText = "Code Copied!";
-  });
+function runLuckySpinSimulation() {
+  const spinBtn = document.getElementById('testSpinBtn');
+  const resultBox = document.getElementById('spinResultBox');
+  const resultText = document.getElementById('spinResultText');
+
+  spinBtn.disabled = true;
+  spinBtn.innerText = "🎰 Wheel Rolling...";
+  resultBox.style.display = "flex";
+  resultText.innerText = "Testing launch probabilities...";
+
+  let counter = 0;
+  const interval = setInterval(() => {
+    resultText.innerText = mockPrizes[counter % mockPrizes.length];
+    counter++;
+  }, 100);
+
+  setTimeout(() => {
+    clearInterval(interval);
+    const finalPrize = mockPrizes[Math.floor(Math.random() * mockPrizes.length)];
+    resultText.innerHTML = `<strong>Test Spin Result:</strong> Landed on [${finalPrize}]! Your official entry is secured for Launch Day.`;
+    spinBtn.disabled = false;
+    spinBtn.innerText = "🎰 Spin Again (Test Run)";
+  }, 1800);
 }
 
 
