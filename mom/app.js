@@ -8,85 +8,97 @@ let visualizerAnimationId = null;
 let timerInterval = null;
 let startTime = 0;
 let isRecording = false;
-
-// DOM Elements
-const btnRecord = document.getElementById('btnRecord');
-const iconMic = document.getElementById('iconMic');
-const iconStop = document.getElementById('iconStop');
-const recordHint = document.getElementById('recordHint');
-const timerDisplay = document.getElementById('timer');
-const statusBadge = document.getElementById('statusBadge');
-const statusText = document.getElementById('statusText');
-const canvas = document.getElementById('visualizerCanvas');
-const canvasCtx = canvas.getContext('2d');
-
-const btnUpload = document.getElementById('btnUpload');
-const audioFileInput = document.getElementById('audioFileInput');
-const selectedFileName = document.getElementById('selectedFileName');
-
-const resultSection = document.getElementById('resultSection');
-const momOutput = document.getElementById('momOutput');
-const btnCopy = document.getElementById('btnCopy');
-const btnDownload = document.getElementById('btnDownload');
-
-const btnSettings = document.getElementById('btnSettings');
-const settingsModal = document.getElementById('settingsModal');
-const btnCloseModal = document.getElementById('btnCloseModal');
-const btnSaveKey = document.getElementById('btnSaveKey');
-const apiKeyInput = document.getElementById('apiKeyInput');
-const modelSelect = document.getElementById('modelSelect');
-
 let lastGeneratedMOM = '';
 
-// Initialize
-window.addEventListener('DOMContentLoaded', () => {
-  const savedKey = localStorage.getItem('gemini_api_key');
-  const savedModel = localStorage.getItem('gemini_model');
-  
-  if (savedKey) apiKeyInput.value = savedKey;
-  if (savedModel) modelSelect.value = savedModel;
-  
-  if (!savedKey) {
-    setTimeout(() => {
-      openSettings();
-    }, 600);
+// DOM Elements
+let btnRecord, iconMic, iconStop, recordHint, timerDisplay;
+let statusBadge, statusText, canvas, canvasCtx;
+let btnUpload, audioFileInput, selectedFileName;
+let resultSection, momOutput, btnCopy, btnDownload;
+let btnSettings, settingsModal, btnCloseModal, btnSaveKey, apiKeyInput, modelSelect;
+
+function getElements() {
+  btnRecord = document.getElementById('btnRecord');
+  iconMic = document.getElementById('iconMic');
+  iconStop = document.getElementById('iconStop');
+  recordHint = document.getElementById('recordHint');
+  timerDisplay = document.getElementById('timer');
+  statusBadge = document.getElementById('statusBadge');
+  statusText = document.getElementById('statusText');
+  canvas = document.getElementById('visualizerCanvas');
+  if (canvas) canvasCtx = canvas.getContext('2d');
+
+  btnUpload = document.getElementById('btnUpload');
+  audioFileInput = document.getElementById('audioFileInput');
+  selectedFileName = document.getElementById('selectedFileName');
+
+  resultSection = document.getElementById('resultSection');
+  momOutput = document.getElementById('momOutput');
+  btnCopy = document.getElementById('btnCopy');
+  btnDownload = document.getElementById('btnDownload');
+
+  btnSettings = document.getElementById('btnSettings');
+  settingsModal = document.getElementById('settingsModal');
+  btnCloseModal = document.getElementById('btnCloseModal');
+  btnSaveKey = document.getElementById('btnSaveKey');
+  apiKeyInput = document.getElementById('apiKeyInput');
+  modelSelect = document.getElementById('modelSelect');
+}
+
+// Global functions for inline onclick handlers
+window.openSettings = function() {
+  getElements();
+  if (settingsModal) {
+    settingsModal.style.display = 'flex';
+    const savedKey = localStorage.getItem('gemini_api_key');
+    if (savedKey && apiKeyInput) apiKeyInput.value = savedKey;
   }
+};
 
-  resizeCanvas();
-  window.addEventListener('resize', resizeCanvas);
-  drawIdleVisualizer();
-});
+window.closeSettings = function() {
+  getElements();
+  if (settingsModal) {
+    settingsModal.style.display = 'none';
+  }
+};
 
-// Settings Modal
-btnSettings.addEventListener('click', openSettings);
-btnCloseModal.addEventListener('click', closeSettings);
-btnSaveKey.addEventListener('click', saveSettings);
+window.handleModalBackdropClick = function(event) {
+  if (event.target === settingsModal) {
+    window.closeSettings();
+  }
+};
 
-function openSettings() {
-  settingsModal.style.display = 'flex';
-}
-
-function closeSettings() {
-  settingsModal.style.display = 'none';
-}
-
-function saveSettings() {
-  const key = apiKeyInput.value.trim();
-  const model = modelSelect.value;
+window.saveSettings = function() {
+  getElements();
+  const key = apiKeyInput ? apiKeyInput.value.trim() : '';
+  const model = modelSelect ? modelSelect.value : 'gemini-2.0-flash';
+  
   if (!key) {
     alert('Vui lòng nhập Gemini API Key!');
     return;
   }
   localStorage.setItem('gemini_api_key', key);
   localStorage.setItem('gemini_model', model);
-  closeSettings();
+  window.closeSettings();
   setStatus('ready', 'Đã lưu API Key • Sẵn sàng ghi âm');
-}
+  alert('Đã lưu API Key thành công! Bây giờ bạn có thể bấm nút Ghi âm.');
+};
+
+window.handleRecordClick = function() {
+  if (!isRecording) {
+    startRecording();
+  } else {
+    stopRecording();
+  }
+};
 
 // Set Status UI
 function setStatus(type, message) {
-  statusBadge.className = `status-badge ${type}`;
-  statusText.textContent = message;
+  getElements();
+  if (statusBadge && statusText) {
+    statusBadge.className = `status-badge ${type}`;
+    statusText.textContent = message;
+  }
 }
 
 // Timer Functions
@@ -97,7 +109,7 @@ function startTimer() {
     const hrs = String(Math.floor(elapsed / 3600)).padStart(2, '0');
     const mins = String(Math.floor((elapsed % 3600) / 60)).padStart(2, '0');
     const secs = String(elapsed % 60).padStart(2, '0');
-    timerDisplay.textContent = `${hrs}:${mins}:${secs}`;
+    if (timerDisplay) timerDisplay.textContent = `${hrs}:${mins}:${secs}`;
   }, 1000);
 }
 
@@ -107,17 +119,19 @@ function stopTimer() {
 
 function resetTimer() {
   stopTimer();
-  timerDisplay.textContent = '00:00:00';
+  if (timerDisplay) timerDisplay.textContent = '00:00:00';
 }
 
 // Visualizer
 function resizeCanvas() {
-  canvas.width = canvas.parentElement.clientWidth * window.devicePixelRatio;
-  canvas.height = canvas.parentElement.clientHeight * window.devicePixelRatio;
-  canvasCtx.scale(window.devicePixelRatio, window.devicePixelRatio);
+  if (!canvas || !canvas.parentElement) return;
+  canvas.width = canvas.parentElement.clientWidth * (window.devicePixelRatio || 1);
+  canvas.height = canvas.parentElement.clientHeight * (window.devicePixelRatio || 1);
+  if (canvasCtx) canvasCtx.scale(window.devicePixelRatio || 1, window.devicePixelRatio || 1);
 }
 
 function drawIdleVisualizer() {
+  if (!canvas || !canvas.parentElement || !canvasCtx) return;
   const width = canvas.parentElement.clientWidth;
   const height = canvas.parentElement.clientHeight;
   canvasCtx.clearRect(0, 0, width, height);
@@ -131,39 +145,44 @@ function drawIdleVisualizer() {
 }
 
 function startVisualizer(stream) {
-  audioContext = new (window.AudioContext || window.webkitAudioContext)();
-  const source = audioContext.createMediaStreamSource(stream);
-  analyser = audioContext.createAnalyser();
-  analyser.fftSize = 64;
-  source.connect(analyser);
+  try {
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    const source = audioContext.createMediaStreamSource(stream);
+    analyser = audioContext.createAnalyser();
+    analyser.fftSize = 64;
+    source.connect(analyser);
 
-  const bufferLength = analyser.frequencyBinCount;
-  const dataArray = new Uint8Array(bufferLength);
+    const bufferLength = analyser.frequencyBinCount;
+    const dataArray = new Uint8Array(bufferLength);
 
-  function renderFrame() {
-    visualizerAnimationId = requestAnimationFrame(renderFrame);
-    analyser.getByteFrequencyData(dataArray);
+    function renderFrame() {
+      visualizerAnimationId = requestAnimationFrame(renderFrame);
+      analyser.getByteFrequencyData(dataArray);
 
-    const width = canvas.parentElement.clientWidth;
-    const height = canvas.parentElement.clientHeight;
-    canvasCtx.clearRect(0, 0, width, height);
+      if (!canvas || !canvas.parentElement || !canvasCtx) return;
+      const width = canvas.parentElement.clientWidth;
+      const height = canvas.parentElement.clientHeight;
+      canvasCtx.clearRect(0, 0, width, height);
 
-    const barWidth = (width / bufferLength) * 1.5;
-    let x = 0;
+      const barWidth = (width / bufferLength) * 1.5;
+      let x = 0;
 
-    for (let i = 0; i < bufferLength; i++) {
-      const barHeight = (dataArray[i] / 255) * (height * 0.85);
-      const gradient = canvasCtx.createLinearGradient(0, height / 2 - barHeight / 2, 0, height / 2 + barHeight / 2);
-      gradient.addColorStop(0, '#ef4444');
-      gradient.addColorStop(1, '#38bdf8');
+      for (let i = 0; i < bufferLength; i++) {
+        const barHeight = (dataArray[i] / 255) * (height * 0.85);
+        const gradient = canvasCtx.createLinearGradient(0, height / 2 - barHeight / 2, 0, height / 2 + barHeight / 2);
+        gradient.addColorStop(0, '#ef4444');
+        gradient.addColorStop(1, '#38bdf8');
 
-      canvasCtx.fillStyle = gradient;
-      canvasCtx.fillRect(x, (height - barHeight) / 2, barWidth - 3, barHeight);
-      x += barWidth;
+        canvasCtx.fillStyle = gradient;
+        canvasCtx.fillRect(x, (height - barHeight) / 2, barWidth - 3, barHeight);
+        x += barWidth;
+      }
     }
-  }
 
-  renderFrame();
+    renderFrame();
+  } catch (e) {
+    console.warn('AudioContext Visualizer not supported or blocked:', e);
+  }
 }
 
 function stopVisualizer() {
@@ -171,24 +190,23 @@ function stopVisualizer() {
     cancelAnimationFrame(visualizerAnimationId);
   }
   if (audioContext && audioContext.state !== 'closed') {
-    audioContext.close();
+    try { audioContext.close(); } catch (e) {}
   }
   drawIdleVisualizer();
 }
 
 // Recording Handler
-btnRecord.addEventListener('click', () => {
-  if (!isRecording) {
-    startRecording();
-  } else {
-    stopRecording();
-  }
-});
-
 async function startRecording() {
+  getElements();
   const apiKey = localStorage.getItem('gemini_api_key');
   if (!apiKey) {
-    openSettings();
+    alert('Vui lòng bấm vào icon Cài đặt (bánh răng) ở góc trên để nhập Gemini API Key trước khi ghi âm!');
+    window.openSettings();
+    return;
+  }
+
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    alert('Trình duyệt của bạn chưa cấp quyền truy cập Microphone hoặc bạn đang mở web qua giao thức không bảo mật (HTTP). Hãy đảm bảo bạn truy cập qua HTTPS!');
     return;
   }
 
@@ -205,12 +223,14 @@ async function startRecording() {
     
     // Check best supported audio format
     let options = { mimeType: 'audio/webm;codecs=opus' };
-    if (!MediaRecorder.isTypeSupported(options.mimeType)) {
-      options = { mimeType: 'audio/webm' };
+    if (typeof MediaRecorder !== 'undefined') {
       if (!MediaRecorder.isTypeSupported(options.mimeType)) {
-        options = { mimeType: 'audio/mp4' };
+        options = { mimeType: 'audio/webm' };
         if (!MediaRecorder.isTypeSupported(options.mimeType)) {
-          options = {}; // Default fallback
+          options = { mimeType: 'audio/mp4' };
+          if (!MediaRecorder.isTypeSupported(options.mimeType)) {
+            options = {}; // Default fallback
+          }
         }
       }
     }
@@ -218,7 +238,7 @@ async function startRecording() {
     mediaRecorder = new MediaRecorder(stream, options);
 
     mediaRecorder.ondataavailable = (event) => {
-      if (event.data.size > 0) {
+      if (event.data && event.data.size > 0) {
         audioChunks.push(event.data);
       }
     };
@@ -237,70 +257,76 @@ async function startRecording() {
     isRecording = true;
 
     // UI Updates
-    btnRecord.classList.add('recording');
-    iconMic.style.display = 'none';
-    iconStop.style.display = 'block';
-    recordHint.textContent = 'Đang ghi âm cuộc họp... Chạm để kết thúc';
+    if (btnRecord) btnRecord.classList.add('recording');
+    if (iconMic) iconMic.style.display = 'none';
+    if (iconStop) iconStop.style.display = 'block';
+    if (recordHint) recordHint.textContent = 'Đang ghi âm cuộc họp... Chạm để kết thúc';
     setStatus('recording', 'Đang lắng nghe cuộc họp...');
     startTimer();
     startVisualizer(stream);
 
   } catch (err) {
     console.error('Error accessing microphone:', err);
-    alert('Không thể truy cập Microphone! Vui lòng cấp quyền micro cho trình duyệt trên điện thoại.');
+    alert('Không thể bật Microphone! Lỗi: ' + (err.message || err.name) + '\nHãy bấm vào biểu tượng Ổ khóa bên cạnh tên miền trên trình duyệt và chọn "Cho phép Microphone".');
   }
 }
 
 function stopRecording() {
+  getElements();
   if (mediaRecorder && mediaRecorder.state !== 'inactive') {
     mediaRecorder.stop();
   }
   isRecording = false;
   stopTimer();
 
-  btnRecord.classList.remove('recording');
-  iconMic.style.display = 'block';
-  iconStop.style.display = 'none';
-  recordHint.textContent = 'Chạm vào nút để Bắt đầu ghi âm mới';
+  if (btnRecord) btnRecord.classList.remove('recording');
+  if (iconMic) iconMic.style.display = 'block';
+  if (iconStop) iconStop.style.display = 'none';
+  if (recordHint) recordHint.textContent = 'Chạm vào nút để Bắt đầu ghi âm mới';
   setStatus('processing', 'Đang nén và phân tích âm thanh...');
 }
 
-// Upload Audio File
-btnUpload.addEventListener('click', () => {
-  audioFileInput.click();
-});
+// Upload File Setup
+function setupUpload() {
+  getElements();
+  if (audioFileInput) {
+    audioFileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
 
-audioFileInput.addEventListener('change', (e) => {
-  const file = e.target.files[0];
-  if (!file) return;
+      const apiKey = localStorage.getItem('gemini_api_key');
+      if (!apiKey) {
+        alert('Vui lòng nhập Gemini API Key trong phần Cài đặt trước!');
+        window.openSettings();
+        return;
+      }
 
-  const apiKey = localStorage.getItem('gemini_api_key');
-  if (!apiKey) {
-    openSettings();
-    return;
+      if (selectedFileName) selectedFileName.textContent = `Đã chọn: ${file.name} (${(file.size / 1024 / 1024).toFixed(1)} MB)`;
+      setStatus('processing', 'Đang xử lý file tải lên...');
+      processAudioWithGemini(file, file.type || 'audio/mp3');
+    });
   }
-
-  selectedFileName.textContent = `Đã chọn: ${file.name} (${(file.size / 1024 / 1024).toFixed(1)} MB)`;
-  setStatus('processing', 'Đang xử lý file tải lên...');
-  processAudioWithGemini(file, file.type || 'audio/mp3');
-});
+}
 
 // Process with Gemini API
 async function processAudioWithGemini(blob, mimeType) {
+  getElements();
   const apiKey = localStorage.getItem('gemini_api_key');
   const model = localStorage.getItem('gemini_model') || 'gemini-2.0-flash';
 
   setStatus('processing', 'AI đang nghe và trích xuất MOM...');
-  resultSection.style.display = 'block';
-  momOutput.innerHTML = `
-    <div style="text-align: center; padding: 30px 10px; color: #94a3b8;">
-      <div style="display: inline-block; width: 32px; height: 32px; border: 3px solid rgba(56, 189, 248, 0.2); border-top-color: #38bdf8; border-radius: 50%; animation: rotate-ring 0.8s linear infinite; margin-bottom: 12px;"></div>
-      <p style="font-size: 0.95rem; font-weight: 500; color: #f1f5f9;">Gemini đang phân tích âm thanh...</p>
-      <p style="font-size: 0.78rem; margin-top: 4px;">Thời gian xử lý thường mất từ 10 - 25 giây tùy độ dài cuộc họp.</p>
-    </div>
-  `;
+  if (resultSection) resultSection.style.display = 'block';
+  if (momOutput) {
+    momOutput.innerHTML = `
+      <div style="text-align: center; padding: 30px 10px; color: #94a3b8;">
+        <div style="display: inline-block; width: 32px; height: 32px; border: 3px solid rgba(56, 189, 248, 0.2); border-top-color: #38bdf8; border-radius: 50%; animation: rotate-ring 0.8s linear infinite; margin-bottom: 12px;"></div>
+        <p style="font-size: 0.95rem; font-weight: 500; color: #f1f5f9;">Gemini đang phân tích âm thanh...</p>
+        <p style="font-size: 0.78rem; margin-top: 4px;">Thời gian xử lý thường mất từ 10 - 25 giây tùy độ dài cuộc họp.</p>
+      </div>
+    `;
+  }
 
-  resultSection.scrollIntoView({ behavior: 'smooth' });
+  if (resultSection) resultSection.scrollIntoView({ behavior: 'smooth' });
 
   try {
     const base64Data = await blobToBase64(blob);
@@ -340,7 +366,6 @@ CẤU TRÚC BIÊN BẢN (MOM) BẮT BUỘC:
 *Lưu ý: Giữ giọng văn khách quan, rành mạch, chỉ tập trung vào dữ kiện thực tế được trao đổi trong audio.*
 `;
 
-    // Normalize mimeType for Gemini
     let cleanMime = mimeType.split(';')[0];
     if (!cleanMime || cleanMime === 'application/octet-stream') {
       cleanMime = 'audio/mp3';
@@ -375,7 +400,7 @@ CẤU TRÚC BIÊN BẢN (MOM) BẮT BUỘC:
     });
 
     if (!response.ok) {
-      const errData = await response.json();
+      const errData = await response.json().catch(() => ({}));
       throw new Error(errData.error?.message || `Lỗi API HTTP: ${response.status}`);
     }
 
@@ -389,31 +414,34 @@ CẤU TRÚC BIÊN BẢN (MOM) BẮT BUỘC:
 
     lastGeneratedMOM = generatedText;
 
-    // Render markdown
-    if (window.marked) {
-      momOutput.innerHTML = marked.parse(generatedText);
-    } else {
-      momOutput.innerText = generatedText;
+    if (momOutput) {
+      if (window.marked) {
+        momOutput.innerHTML = marked.parse(generatedText);
+      } else {
+        momOutput.innerText = generatedText;
+      }
     }
 
     setStatus('ready', 'Đã tạo xong Biên bản Cuộc họp (MOM)!');
 
   } catch (err) {
     console.error('Gemini API Error:', err);
-    momOutput.innerHTML = `
-      <div style="color: #f87171; padding: 16px; border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 10px; background: rgba(239, 68, 68, 0.05);">
-        <h4 style="margin-bottom: 6px; font-weight: 600;">Xử lý thất bại!</h4>
-        <p style="font-size: 0.84rem; line-height: 1.5;">${err.message}</p>
-        <p style="font-size: 0.78rem; margin-top: 10px; color: #94a3b8;">
-          * Mẹo: Kiểm tra lại API Key trong phần Cài đặt hoặc thử giảm dung lượng file ghi âm.
-        </p>
-      </div>
-    `;
+    if (momOutput) {
+      momOutput.innerHTML = `
+        <div style="color: #f87171; padding: 16px; border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 10px; background: rgba(239, 68, 68, 0.05);">
+          <h4 style="margin-bottom: 6px; font-weight: 600;">Xử lý thất bại!</h4>
+          <p style="font-size: 0.84rem; line-height: 1.5;">${err.message}</p>
+          <p style="font-size: 0.78rem; margin-top: 10px; color: #94a3b8;">
+            * Mẹo: Kiểm tra lại API Key trong phần Cài đặt hoặc thử giảm dung lượng file ghi âm.
+          </p>
+        </div>
+      `;
+    }
     setStatus('ready', 'Có lỗi xảy ra trong quá trình xử lý');
   }
 }
 
-// Convert Blob to Base64 (strip prefix)
+// Convert Blob to Base64
 function blobToBase64(blob) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -427,28 +455,30 @@ function blobToBase64(blob) {
 }
 
 // Copy Action
-btnCopy.addEventListener('click', async () => {
-  if (!lastGeneratedMOM) return;
+window.copyMOM = async function() {
+  if (!lastGeneratedMOM) {
+    alert('Chưa có nội dung biên bản để copy!');
+    return;
+  }
+  getElements();
   try {
     await navigator.clipboard.writeText(lastGeneratedMOM);
-    const originalText = btnCopy.innerHTML;
-    btnCopy.innerHTML = `
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
-        <polyline points="20 6 9 17 4 12"/>
-      </svg>
-      <span style="color: #10b981;">Đã copy!</span>
-    `;
-    setTimeout(() => {
-      btnCopy.innerHTML = originalText;
-    }, 2000);
+    if (btnCopy) {
+      const originalHTML = btnCopy.innerHTML;
+      btnCopy.innerHTML = `<span style="color: #10b981; font-weight: 600;">✓ Đã copy!</span>`;
+      setTimeout(() => { btnCopy.innerHTML = originalHTML; }, 2000);
+    }
   } catch (err) {
-    alert('Không thể tự động copy! Vui lòng bôi đen văn bản để copy thủ công.');
+    alert('Nội dung biên bản:\n\n' + lastGeneratedMOM);
   }
-});
+};
 
 // Download .md File Action
-btnDownload.addEventListener('click', () => {
-  if (!lastGeneratedMOM) return;
+window.downloadMOM = function() {
+  if (!lastGeneratedMOM) {
+    alert('Chưa có nội dung biên bản để tải!');
+    return;
+  }
   const now = new Date();
   const dateStr = now.toISOString().slice(0, 10);
   const timeStr = now.toTimeString().slice(0, 5).replace(':', '-');
@@ -463,4 +493,34 @@ btnDownload.addEventListener('click', () => {
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
-});
+};
+
+// Main Initialization Function (Guaranteed to execute)
+function initApp() {
+  getElements();
+  setupUpload();
+
+  const savedKey = localStorage.getItem('gemini_api_key');
+  const savedModel = localStorage.getItem('gemini_model');
+  
+  if (savedKey && apiKeyInput) apiKeyInput.value = savedKey;
+  if (savedModel && modelSelect) modelSelect.value = savedModel;
+  
+  // If first time visit, prompt user gently
+  if (!savedKey) {
+    setTimeout(() => {
+      window.openSettings();
+    }, 500);
+  }
+
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+  drawIdleVisualizer();
+}
+
+// Run init immediately or on load
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initApp);
+} else {
+  initApp();
+}
