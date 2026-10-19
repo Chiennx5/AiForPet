@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /mom/
+Disallow: /mom
 
 Sitemap: https://aiforpet.click/sitemap.xml

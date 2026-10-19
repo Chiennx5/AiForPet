@@ -1,0 +1,18 @@
+{
+  "name": "MeetMOM AI - Trợ lý Biên Bản Họp",
+  "short_name": "MeetMOM",
+  "description": "Ghi âm cuộc họp và tạo biên bản MOM chuyên nghiệp bằng Gemini AI",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b0f17",
+  "theme_color": "#0b0f17",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='25' fill='%230ea5e9'/><path d='M50 20a12 12 0 0 0-12 12v24a12 12 0 0 0 24 0V32a12 12 0 0 0-12-12zm25 32v6a25 25 0 0 1-50 0v-6H15v6a35 35 0 0 0 30 34.6V92H35v8h30v-8H55V86.6A35 35 0 0 0 85 52v-6z' fill='white'/></svg>",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
