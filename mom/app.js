@@ -365,14 +365,36 @@ function setupUpload() {
   }
 }
 
+window.retryProcessAudio = function() {
+  if (pendingAudioBlob) {
+    processAudioWithGemini(pendingAudioBlob, pendingMimeType);
+  } else {
+    alert('Chưa có file ghi âm nào để thử lại. Vui lòng ghi âm hoặc tải lên file âm thanh mới.');
+  }
+};
+
 // Process with Gemini API
 async function processAudioWithGemini(blob, mimeType) {
   getElements();
   const apiKey = localStorage.getItem('gemini_api_key');
-  let model = localStorage.getItem('gemini_model');
-  if (!model || model === 'gemini-2.0-flash') {
-    model = 'gemini-3.8-flash';
+  if (!apiKey) {
+    alert('Vui lòng cài đặt Gemini API Key trước khi xuất MOM!');
+    window.openSettings();
+    return;
+  }
+
+  let primaryModel = localStorage.getItem('gemini_model') || 'gemini-3.8-flash';
+  if (primaryModel === 'gemini-2.0-flash') {
+    primaryModel = 'gemini-3.8-flash';
     localStorage.setItem('gemini_model', 'gemini-3.8-flash');
+  }
+
+  const modelQueue = [primaryModel];
+  const backupList = ['gemini-3.7-flash', 'gemini-3.5-flash-lite', 'gemini-2.5-flash', 'gemini-1.5-flash', 'gemini-3.8-flash'];
+  for (const m of backupList) {
+    if (!modelQueue.includes(m)) {
+      modelQueue.push(m);
+    }
   }
 
   setStatus('processing', 'AI đang nghe và trích xuất MOM...');
@@ -381,8 +403,8 @@ async function processAudioWithGemini(blob, mimeType) {
     momOutput.innerHTML = `
       <div style="text-align: center; padding: 30px 10px; color: #94a3b8;">
         <div style="display: inline-block; width: 32px; height: 32px; border: 3px solid rgba(56, 189, 248, 0.2); border-top-color: #38bdf8; border-radius: 50%; animation: rotate-ring 0.8s linear infinite; margin-bottom: 12px;"></div>
-        <p style="font-size: 0.95rem; font-weight: 600; color: #f1f5f9;">Gemini đang phân tích âm thanh & lập biên bản...</p>
-        <p style="font-size: 0.78rem; margin-top: 4px;">Thời gian xử lý thường mất từ 10 - 25 giây tùy độ dài cuộc họp.</p>
+        <p id="processStatusText" style="font-size: 0.95rem; font-weight: 600; color: #f1f5f9;">Gemini (${primaryModel}) đang phân tích âm thanh & lập biên bản...</p>
+        <p id="processSubText" style="font-size: 0.78rem; margin-top: 4px; color: #94a3b8;">Thời gian xử lý thường mất từ 10 - 25 giây tùy độ dài cuộc họp.</p>
       </div>
     `;
   }
@@ -432,8 +454,6 @@ CẤU TRÚC BIÊN BẢN (MOM) BẮT BUỘC:
       cleanMime = 'audio/mp3';
     }
 
-    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-
     const payload = {
       contents: [
         {
@@ -452,53 +472,127 @@ CẤU TRÚC BIÊN BẢN (MOM) BẮT BUỘC:
       ]
     };
 
-    const response = await fetch(apiUrl, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(payload)
-    });
+    let lastErr = null;
+    let successfulText = null;
+    let modelUsed = primaryModel;
 
-    if (!response.ok) {
-      const errData = await response.json().catch(() => ({}));
-      throw new Error(errData.error?.message || `Lỗi API HTTP: ${response.status}`);
-    }
+    for (let i = 0; i < modelQueue.length; i++) {
+      const currentModel = modelQueue[i];
+      if (i > 0) {
+        const statusElem = document.getElementById('processStatusText');
+        const subElem = document.getElementById('processSubText');
+        if (statusElem) statusElem.textContent = `Mô hình ${modelQueue[i-1]} quá tải, đang chuyển sang ${currentModel}...`;
+        if (subElem) subElem.textContent = 'Hệ thống tự động kích hoạt mô hình dự phòng...';
+        setStatus('processing', `Đang thử mô hình dự phòng: ${currentModel}...`);
+        await new Promise(r => setTimeout(r, 1000));
+      }
 
-    const data = await response.json();
-    const candidate = data.candidates?.[0];
-    const generatedText = candidate?.content?.parts?.[0]?.text;
+      try {
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${currentModel}:generateContent?key=${apiKey}`;
+        const response = await fetch(apiUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
 
-    if (!generatedText) {
-      throw new Error('Gemini không trả về nội dung biên bản!');
-    }
+        if (!response.ok) {
+          const errData = await response.json().catch(() => ({}));
+          const msg = errData.error?.message || `Lỗi API HTTP ${response.status}`;
+          lastErr = new Error(msg);
 
-    lastGeneratedMOM = generatedText;
+          const msgLower = msg.toLowerCase();
+          const isRetryable = 
+            response.status === 503 || 
+            response.status === 429 || 
+            response.status === 404 ||
+            msgLower.includes('demand') || 
+            msgLower.includes('overloaded') || 
+            msgLower.includes('resource') || 
+            msgLower.includes('not available') || 
+            msgLower.includes('no longer available') ||
+            msgLower.includes('not found');
 
-    if (momOutput) {
-      if (window.marked) {
-        momOutput.innerHTML = marked.parse(generatedText);
-      } else {
-        momOutput.innerText = generatedText;
+          if (isRetryable && i < modelQueue.length - 1) {
+            console.warn(`Model ${currentModel} error: ${msg}. Retrying next model...`);
+            continue;
+          }
+          throw lastErr;
+        }
+
+        const data = await response.json();
+        const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!text) {
+          throw new Error(`Mô hình ${currentModel} không trả về nội dung biên bản!`);
+        }
+
+        successfulText = text;
+        modelUsed = currentModel;
+        break;
+      } catch (modelErr) {
+        lastErr = modelErr;
+        const errStr = (modelErr.message || '').toLowerCase();
+        const isRetryable = 
+          errStr.includes('demand') || 
+          errStr.includes('overloaded') || 
+          errStr.includes('503') || 
+          errStr.includes('429') || 
+          errStr.includes('resource') || 
+          errStr.includes('not available') ||
+          errStr.includes('no longer available');
+
+        if (isRetryable && i < modelQueue.length - 1) {
+          continue;
+        }
+        throw modelErr;
       }
     }
 
-    setStatus('ready', 'Đã tạo xong Biên bản Cuộc họp (MOM)!');
+    if (!successfulText) {
+      throw lastErr || new Error('Không thể kết nối đến máy chủ Gemini.');
+    }
+
+    lastGeneratedMOM = successfulText;
+
+    if (momOutput) {
+      if (window.marked) {
+        momOutput.innerHTML = marked.parse(successfulText);
+      } else {
+        momOutput.innerText = successfulText;
+      }
+    }
+
+    setStatus('ready', `Đã tạo xong Biên bản Cuộc họp (${modelUsed})!`);
 
   } catch (err) {
     console.error('Gemini API Error:', err);
     if (momOutput) {
       momOutput.innerHTML = `
-        <div style="color: #f87171; padding: 16px; border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 10px; background: rgba(239, 68, 68, 0.05);">
-          <h4 style="margin-bottom: 6px; font-weight: 600;">Xử lý thất bại!</h4>
-          <p style="font-size: 0.84rem; line-height: 1.5;">${err.message}</p>
-          <p style="font-size: 0.78rem; margin-top: 10px; color: #94a3b8;">
-            * Mẹo: Kiểm tra lại API Key trong phần Cài đặt hoặc thử giảm dung lượng file ghi âm.
+        <div style="color: #f87171; padding: 18px; border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 12px; background: rgba(239, 68, 68, 0.06);">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <h4 style="margin: 0; font-weight: 600; font-size: 1rem;">Xử lý tạm thời chưa hoàn tất</h4>
+          </div>
+          <p style="font-size: 0.85rem; line-height: 1.5; color: #fecaca;">${err.message}</p>
+          
+          <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+            <button onclick="retryProcessAudio()" class="btn-primary" style="width: auto; padding: 8px 16px; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 6px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.3"/></svg>
+              Thử lại ngay
+            </button>
+            <button onclick="openSettings()" class="btn-outline" style="width: auto; padding: 8px 14px; font-size: 0.82rem;">
+              Đổi Model trong Cài đặt
+            </button>
+          </div>
+
+          <p style="font-size: 0.78rem; margin-top: 12px; color: #94a3b8; line-height: 1.4;">
+            * Gợi ý: Google đôi khi bị nghẽn tải trong vài giây. Bạn chỉ cần bấm <b>"Thử lại ngay"</b> hoặc vào Cài đặt chọn model khác (ví dụ: Gemini 3.7 Flash hoặc Gemini 3.5 Flash-Lite).
           </p>
         </div>
       `;
     }
-    setStatus('ready', 'Có lỗi xảy ra trong quá trình xử lý');
+    setStatus('ready', 'Gặp sự cố quá tải tạm thời - Bạn có thể bấm Thử lại');
   }
 }
 
