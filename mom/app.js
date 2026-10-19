@@ -10,12 +10,16 @@ let startTime = 0;
 let isRecording = false;
 let lastGeneratedMOM = '';
 
+let pendingAudioBlob = null;
+let pendingMimeType = 'audio/webm';
+
 // DOM Elements
 let btnRecord, iconMic, iconStop, recordHint, timerDisplay;
 let statusBadge, statusText, canvas, canvasCtx;
 let btnUpload, audioFileInput, selectedFileName;
-let resultSection, momOutput, btnCopy, btnDownload;
+let resultSection, momOutput, btnCopy, btnDownload, btnShare, btnPrint;
 let btnSettings, settingsModal, btnCloseModal, btnSaveKey, apiKeyInput, modelSelect;
+let postRecordCard, recordSummaryText, audioPlayback, btnGenerateMOM;
 
 function getElements() {
   btnRecord = document.getElementById('btnRecord');
@@ -36,6 +40,8 @@ function getElements() {
   momOutput = document.getElementById('momOutput');
   btnCopy = document.getElementById('btnCopy');
   btnDownload = document.getElementById('btnDownload');
+  btnShare = document.getElementById('btnShare');
+  btnPrint = document.getElementById('btnPrint');
 
   btnSettings = document.getElementById('btnSettings');
   settingsModal = document.getElementById('settingsModal');
@@ -43,6 +49,11 @@ function getElements() {
   btnSaveKey = document.getElementById('btnSaveKey');
   apiKeyInput = document.getElementById('apiKeyInput');
   modelSelect = document.getElementById('modelSelect');
+
+  postRecordCard = document.getElementById('postRecordCard');
+  recordSummaryText = document.getElementById('recordSummaryText');
+  audioPlayback = document.getElementById('audioPlayback');
+  btnGenerateMOM = document.getElementById('btnGenerateMOM');
 }
 
 // Global functions for inline onclick handlers
@@ -90,6 +101,25 @@ window.handleRecordClick = function() {
   } else {
     stopRecording();
   }
+};
+
+// Post Recording Explicit MOM Generation Trigger
+window.triggerMOMGeneration = function() {
+  if (!pendingAudioBlob) {
+    alert('Không tìm thấy file âm thanh cuộc họp! Vui lòng bấm Ghi âm lại.');
+    return;
+  }
+  processAudioWithGemini(pendingAudioBlob, pendingMimeType);
+};
+
+window.cancelAndRerecord = function() {
+  pendingAudioBlob = null;
+  pendingMimeType = 'audio/webm';
+  getElements();
+  if (postRecordCard) postRecordCard.style.display = 'none';
+  if (audioPlayback) audioPlayback.src = '';
+  resetTimer();
+  setStatus('ready', 'Sẵn sàng ghi âm cuộc họp mới');
 };
 
 // Set Status UI
@@ -210,6 +240,9 @@ async function startRecording() {
     return;
   }
 
+  // Hide old post-record or result cards
+  if (postRecordCard) postRecordCard.style.display = 'none';
+
   try {
     const stream = await navigator.mediaDevices.getUserMedia({ 
       audio: {
@@ -248,9 +281,11 @@ async function startRecording() {
       stream.getTracks().forEach(track => track.stop());
 
       const mimeType = mediaRecorder.mimeType || 'audio/webm';
-      const audioBlob = new Blob(audioChunks, { type: mimeType });
+      pendingAudioBlob = new Blob(audioChunks, { type: mimeType });
+      pendingMimeType = mimeType;
       
-      processAudioWithGemini(audioBlob, mimeType);
+      // Show Post Record confirmation card with "Xuất MOM" button
+      showPostRecordCard(pendingAudioBlob);
     };
 
     mediaRecorder.start(1000);
@@ -283,7 +318,27 @@ function stopRecording() {
   if (iconMic) iconMic.style.display = 'block';
   if (iconStop) iconStop.style.display = 'none';
   if (recordHint) recordHint.textContent = 'Chạm vào nút để Bắt đầu ghi âm mới';
-  setStatus('processing', 'Đang nén và phân tích âm thanh...');
+  setStatus('ready', 'Đã ghi âm xong! Bấm "Xuất Biên Bản MOM Cuộc Họp" bên dưới');
+}
+
+// Show Post Record Confirmation Card
+function showPostRecordCard(blob) {
+  getElements();
+  if (!postRecordCard) return;
+
+  const durationStr = timerDisplay ? timerDisplay.textContent : '00:00:00';
+  const sizeMB = (blob.size / 1024 / 1024).toFixed(2);
+  
+  if (recordSummaryText) {
+    recordSummaryText.textContent = `Thời lượng: ${durationStr} • Dung lượng: ${sizeMB} MB`;
+  }
+  
+  if (audioPlayback) {
+    audioPlayback.src = URL.createObjectURL(blob);
+  }
+
+  postRecordCard.style.display = 'block';
+  postRecordCard.scrollIntoView({ behavior: 'smooth' });
 }
 
 // Upload File Setup
@@ -301,9 +356,11 @@ function setupUpload() {
         return;
       }
 
+      pendingAudioBlob = file;
+      pendingMimeType = file.type || 'audio/mp3';
+
       if (selectedFileName) selectedFileName.textContent = `Đã chọn: ${file.name} (${(file.size / 1024 / 1024).toFixed(1)} MB)`;
-      setStatus('processing', 'Đang xử lý file tải lên...');
-      processAudioWithGemini(file, file.type || 'audio/mp3');
+      showPostRecordCard(file);
     });
   }
 }
@@ -320,7 +377,7 @@ async function processAudioWithGemini(blob, mimeType) {
     momOutput.innerHTML = `
       <div style="text-align: center; padding: 30px 10px; color: #94a3b8;">
         <div style="display: inline-block; width: 32px; height: 32px; border: 3px solid rgba(56, 189, 248, 0.2); border-top-color: #38bdf8; border-radius: 50%; animation: rotate-ring 0.8s linear infinite; margin-bottom: 12px;"></div>
-        <p style="font-size: 0.95rem; font-weight: 500; color: #f1f5f9;">Gemini đang phân tích âm thanh...</p>
+        <p style="font-size: 0.95rem; font-weight: 600; color: #f1f5f9;">Gemini đang phân tích âm thanh & lập biên bản...</p>
         <p style="font-size: 0.78rem; margin-top: 4px;">Thời gian xử lý thường mất từ 10 - 25 giây tùy độ dài cuộc họp.</p>
       </div>
     `;
@@ -473,6 +530,38 @@ window.copyMOM = async function() {
   }
 };
 
+// Share Action (Direct to Zalo, Telegram, Email on mobile)
+window.shareMOM = async function() {
+  if (!lastGeneratedMOM) {
+    alert('Chưa có nội dung biên bản để chia sẻ!');
+    return;
+  }
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: 'Biên Bản Cuộc Họp (MOM) - MeetMOM AI',
+        text: lastGeneratedMOM
+      });
+    } catch (err) {
+      if (err.name !== 'AbortError') {
+        window.copyMOM();
+      }
+    }
+  } else {
+    window.copyMOM();
+    alert('Đã copy biên bản vào bộ nhớ tạm! Bạn có thể dán vào Zalo/Telegram/Email.');
+  }
+};
+
+// Print / PDF Export
+window.printMOM = function() {
+  if (!lastGeneratedMOM) {
+    alert('Chưa có nội dung biên bản để in/xuất PDF!');
+    return;
+  }
+  window.print();
+};
+
 // Download .md File Action
 window.downloadMOM = function() {
   if (!lastGeneratedMOM) {
@@ -495,7 +584,7 @@ window.downloadMOM = function() {
   URL.revokeObjectURL(url);
 };
 
-// Main Initialization Function (Guaranteed to execute)
+// Main Initialization Function
 function initApp() {
   getElements();
   setupUpload();

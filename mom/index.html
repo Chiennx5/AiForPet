@@ -82,6 +82,39 @@
         <p class="hint-text" id="recordHint">Chạm vào nút để Bắt đầu ghi âm</p>
       </div>
 
+      <!-- Post Recording Action Card (Khi bấm Dừng sẽ xuất hiện) -->
+      <div id="postRecordCard" class="post-record-card" style="display: none;">
+        <div class="post-record-header">
+          <div class="check-circle">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="3">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Đã kết thúc ghi âm cuộc họp</h3>
+            <p id="recordSummaryText" class="post-record-meta">Thời lượng: 00:00:00</p>
+          </div>
+        </div>
+
+        <audio id="audioPlayback" controls class="audio-player"></audio>
+
+        <div class="post-record-actions">
+          <button id="btnGenerateMOM" class="btn-generate-mom" onclick="triggerMOMGeneration()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+            <span>Xuất Biên Bản MOM Cuộc Họp</span>
+          </button>
+          <button class="btn-secondary btn-sm" onclick="cancelAndRerecord()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+            <span>Ghi âm lại</span>
+          </button>
+        </div>
+      </div>
+
       <!-- Or File Upload Alternative -->
       <div class="divider">
         <span>HOẶC</span>
@@ -112,13 +145,31 @@
               </svg>
               <span>Copy</span>
             </button>
+            <button id="btnShare" class="btn-action" title="Chia sẻ qua Zalo/Email" onclick="shareMOM()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="18" cy="5" r="3"/>
+                <circle cx="6" cy="12" r="3"/>
+                <circle cx="18" cy="19" r="3"/>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+              </svg>
+              <span>Chia sẻ</span>
+            </button>
             <button id="btnDownload" class="btn-action" title="Tải file .md" onclick="downloadMOM()">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                 <polyline points="7 10 12 15 17 10"/>
                 <line x1="12" x2="12" y1="15" y2="3"/>
               </svg>
-              <span>Tải file</span>
+              <span>Tải .md</span>
+            </button>
+            <button id="btnPrint" class="btn-action" title="Xuất PDF / In ấn" onclick="printMOM()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 6 2 18 2 18 9"/>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                <rect width="12" height="8" x="6" y="14"/>
+              </svg>
+              <span>In/PDF</span>
             </button>
           </div>
         </div>
