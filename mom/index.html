@@ -16,10 +16,627 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   
-  <!-- Marked.js for Markdown Rendering -->
+  <!-- Marked.js for Markdown Rendering (with fallback) -->
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   
-  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --bg-color: #0b0f17;
+      --card-bg: rgba(22, 27, 34, 0.85);
+      --border-color: rgba(255, 255, 255, 0.1);
+      --text-primary: #f0f6fc;
+      --text-secondary: #8b949e;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.35);
+      --danger: #ef4444;
+      --danger-glow: rgba(239, 68, 68, 0.4);
+      --success: #10b981;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      background-image: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.1), transparent 45%);
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 520px;
+      min-height: 100vh;
+      padding: 16px 18px 40px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      box-shadow: 0 4px 16px rgba(14, 165, 233, 0.3);
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .brand-subtitle {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .icon-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      user-select: none;
+    }
+
+    .icon-btn:hover, .icon-btn:active {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      transform: scale(0.96);
+    }
+
+    .icon-btn *, .btn-record * {
+      pointer-events: none;
+    }
+
+    /* Status Badge */
+    .status-container {
+      display: flex;
+      justify-content: center;
+      margin: 18px 0 8px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--text-secondary);
+    }
+
+    .status-badge.ready .status-dot {
+      background-color: var(--success);
+      box-shadow: 0 0 8px var(--success);
+    }
+
+    .status-badge.recording {
+      border-color: rgba(239, 68, 68, 0.3);
+      background: rgba(239, 68, 68, 0.08);
+      color: #f87171;
+    }
+
+    .status-badge.recording .status-dot {
+      background-color: var(--danger);
+      box-shadow: 0 0 10px var(--danger);
+      animation: pulse-dot 1.2s infinite ease-in-out;
+    }
+
+    .status-badge.processing {
+      border-color: rgba(56, 189, 248, 0.3);
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--accent);
+    }
+
+    .status-badge.processing .status-dot {
+      background-color: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      animation: pulse-dot 0.8s infinite ease-in-out;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.3; transform: scale(0.8); }
+    }
+
+    /* Visualizer */
+    .visualizer-wrapper {
+      width: 100%;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 8px 0;
+    }
+
+    #visualizerCanvas {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Timer */
+    .timer-display {
+      text-align: center;
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 20px;
+      color: #f8fafc;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Controls */
+    .controls-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-record {
+      position: relative;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      outline: none;
+      touch-action: manipulation;
+    }
+
+    .record-ring {
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 2px dashed rgba(56, 189, 248, 0.4);
+      transition: all 0.3s;
+    }
+
+    .record-core {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      box-shadow: 0 8px 28px var(--accent-glow);
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .btn-record:active .record-core {
+      transform: scale(0.92);
+    }
+
+    .btn-record.recording .record-ring {
+      border: 2px solid rgba(239, 68, 68, 0.6);
+      animation: rotate-ring 6s linear infinite;
+    }
+
+    .btn-record.recording .record-core {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      box-shadow: 0 8px 32px var(--danger-glow);
+      animation: breathing 1.8s ease-in-out infinite;
+    }
+
+    .stop-square {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: white;
+    }
+
+    @keyframes breathing {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    @keyframes rotate-ring {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .hint-text {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    /* Post Record Card */
+    .post-record-card {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 22px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+      animation: fadeIn 0.35s ease;
+    }
+
+    .post-record-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .check-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .post-record-header h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #f1f5f9;
+    }
+
+    .post-record-meta {
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .audio-player {
+      width: 100%;
+      height: 38px;
+      margin-bottom: 16px;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    .post-record-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-generate-mom {
+      width: 100%;
+      padding: 14px 20px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.4);
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: breathing 2.4s infinite ease-in-out;
+    }
+
+    .btn-generate-mom:active {
+      transform: scale(0.97);
+    }
+
+    .btn-generate-mom * {
+      pointer-events: none;
+    }
+
+    .btn-sm {
+      padding: 9px 14px;
+      font-size: 0.82rem;
+    }
+
+    /* Divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      margin: 28px 0 18px;
+      color: rgba(255, 255, 255, 0.2);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+    }
+
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border-color);
+    }
+
+    .divider span {
+      padding: 0 12px;
+    }
+
+    /* Upload Box */
+    .upload-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px dashed rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover, .btn-secondary:active {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: var(--accent);
+    }
+
+    .file-name-hint {
+      font-size: 0.76rem;
+      color: var(--accent);
+    }
+
+    /* Result Section */
+    .result-section {
+      margin-top: 32px;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .result-header h2 {
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-action {
+      padding: 6px 11px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      color: var(--text-primary);
+      font-size: 0.78rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s;
+    }
+
+    .btn-action:hover, .btn-action:active {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .mom-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      backdrop-filter: blur(12px);
+      border-radius: 14px;
+      padding: 20px;
+      font-size: 0.92rem;
+      line-height: 1.68;
+      color: #e2e8f0;
+    }
+
+    /* Markdown styling */
+    .markdown-body h1, .markdown-body h2, .markdown-body h3 {
+      color: #f8fafc;
+      margin: 18px 0 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 6px;
+    }
+    .markdown-body h1 { font-size: 1.25rem; }
+    .markdown-body h2 { font-size: 1.1rem; }
+    .markdown-body h3 { font-size: 0.98rem; }
+    .markdown-body ul, .markdown-body ol { padding-left: 20px; margin: 10px 0; }
+    .markdown-body li { margin-bottom: 6px; }
+    .markdown-body table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.82rem; display: block; overflow-x: auto; }
+    .markdown-body th, .markdown-body td { padding: 10px 12px; border: 1px solid rgba(255, 255, 255, 0.1); text-align: left; }
+    .markdown-body th { background: rgba(255, 255, 255, 0.06); color: var(--accent); font-weight: 600; }
+    .markdown-body blockquote { border-left: 3px solid var(--accent); padding: 6px 14px; margin: 12px 0; background: rgba(56, 189, 248, 0.04); color: #cbd5e1; }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 9999;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: #161b22;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 1.6rem;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #cbd5e1;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: #0d1117;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-input:focus {
+      border-color: var(--accent);
+    }
+
+    .form-help {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    .form-help a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .modal-footer {
+      margin-top: 22px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-primary {
+      padding: 11px 22px;
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Print Styles */
+    @media print {
+      body { background: white; color: black; }
+      .app-header, .status-container, .visualizer-wrapper, .timer-display,
+      .controls-area, .divider, .upload-box, .result-actions, .modal-overlay,
+      .post-record-card { display: none !important; }
+      .mom-card { background: transparent !important; border: none !important; color: black !important; padding: 0 !important; }
+      .markdown-body h1, .markdown-body h2, .markdown-body h3 { color: black !important; border-color: #ccc !important; }
+    }
+  </style>
 </head>
 <body>
   <div class="app-container">
@@ -70,7 +687,7 @@
         <button id="btnRecord" class="btn-record" title="Bắt đầu ghi âm" onclick="handleRecordClick()">
           <div class="record-ring"></div>
           <div class="record-core">
-            <svg id="iconMic" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <svg id="iconMic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
               <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
               <line x1="12" x2="12" y1="19" y2="22"/>
@@ -205,6 +822,534 @@
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <!-- EMBEDDED COMPLETE JAVASCRIPT (ZERO-DEPENDENCY & NEVER 404) -->
+  <script>
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let audioContext = null;
+    let analyser = null;
+    let visualizerAnimationId = null;
+    let timerInterval = null;
+    let startTime = 0;
+    let isRecording = false;
+    let lastGeneratedMOM = '';
+
+    let pendingAudioBlob = null;
+    let pendingMimeType = 'audio/webm';
+
+    // Safe LocalStorage helpers
+    function safeGet(key) {
+      try { return localStorage.getItem(key); } catch (e) { return null; }
+    }
+    function safeSet(key, val) {
+      try { localStorage.setItem(key, val); return true; } catch (e) { return false; }
+    }
+
+    // Global Action Handlers
+    window.openSettings = function() {
+      console.log('openSettings clicked');
+      const modal = document.getElementById('settingsModal');
+      const input = document.getElementById('apiKeyInput');
+      if (modal) {
+        modal.style.display = 'flex';
+        const savedKey = safeGet('gemini_api_key');
+        if (savedKey && input) input.value = savedKey;
+      }
+    };
+
+    window.closeSettings = function() {
+      const modal = document.getElementById('settingsModal');
+      if (modal) modal.style.display = 'none';
+    };
+
+    window.handleModalBackdropClick = function(event) {
+      const modal = document.getElementById('settingsModal');
+      if (event.target === modal) {
+        window.closeSettings();
+      }
+    };
+
+    window.saveSettings = function() {
+      const input = document.getElementById('apiKeyInput');
+      const select = document.getElementById('modelSelect');
+      const key = input ? input.value.trim() : '';
+      const model = select ? select.value : 'gemini-2.0-flash';
+
+      if (!key) {
+        alert('Vui lòng nhập Google Gemini API Key!');
+        return;
+      }
+      safeSet('gemini_api_key', key);
+      safeSet('gemini_model', model);
+      window.closeSettings();
+      setStatus('ready', 'Đã lưu API Key • Sẵn sàng ghi âm');
+      alert('Đã lưu API Key thành công! Bạn có thể bắt đầu ghi âm cuộc họp.');
+    };
+
+    window.handleRecordClick = function() {
+      console.log('handleRecordClick:', isRecording ? 'stopping' : 'starting');
+      if (!isRecording) {
+        startRecording();
+      } else {
+        stopRecording();
+      }
+    };
+
+    window.triggerMOMGeneration = function() {
+      if (!pendingAudioBlob) {
+        alert('Không tìm thấy file âm thanh cuộc họp! Vui lòng bấm Ghi âm lại.');
+        return;
+      }
+      processAudioWithGemini(pendingAudioBlob, pendingMimeType);
+    };
+
+    window.cancelAndRerecord = function() {
+      pendingAudioBlob = null;
+      pendingMimeType = 'audio/webm';
+      const card = document.getElementById('postRecordCard');
+      const playback = document.getElementById('audioPlayback');
+      if (card) card.style.display = 'none';
+      if (playback) playback.src = '';
+      resetTimer();
+      setStatus('ready', 'Sẵn sàng ghi âm cuộc họp mới');
+    };
+
+    function setStatus(type, message) {
+      const badge = document.getElementById('statusBadge');
+      const text = document.getElementById('statusText');
+      if (badge && text) {
+        badge.className = `status-badge ${type}`;
+        text.textContent = message;
+      }
+    }
+
+    function startTimer() {
+      startTime = Date.now();
+      const display = document.getElementById('timer');
+      timerInterval = setInterval(() => {
+        const elapsed = Math.floor((Date.now() - startTime) / 1000);
+        const hrs = String(Math.floor(elapsed / 3600)).padStart(2, '0');
+        const mins = String(Math.floor((elapsed % 3600) / 60)).padStart(2, '0');
+        const secs = String(elapsed % 60).padStart(2, '0');
+        if (display) display.textContent = `${hrs}:${mins}:${secs}`;
+      }, 1000);
+    }
+
+    function stopTimer() {
+      clearInterval(timerInterval);
+    }
+
+    function resetTimer() {
+      stopTimer();
+      const display = document.getElementById('timer');
+      if (display) display.textContent = '00:00:00';
+    }
+
+    function drawIdleVisualizer() {
+      const canvas = document.getElementById('visualizerCanvas');
+      if (!canvas || !canvas.parentElement) return;
+      const ctx = canvas.getContext('2d');
+      const width = canvas.parentElement.clientWidth;
+      const height = canvas.parentElement.clientHeight;
+      canvas.width = width * (window.devicePixelRatio || 1);
+      canvas.height = height * (window.devicePixelRatio || 1);
+      ctx.scale(window.devicePixelRatio || 1, window.devicePixelRatio || 1);
+      ctx.clearRect(0, 0, width, height);
+
+      ctx.beginPath();
+      ctx.moveTo(0, height / 2);
+      ctx.lineTo(width, height / 2);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    function startVisualizer(stream) {
+      try {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const source = audioContext.createMediaStreamSource(stream);
+        analyser = audioContext.createAnalyser();
+        analyser.fftSize = 64;
+        source.connect(analyser);
+
+        const canvas = document.getElementById('visualizerCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const bufferLength = analyser.frequencyBinCount;
+        const dataArray = new Uint8Array(bufferLength);
+
+        function renderFrame() {
+          visualizerAnimationId = requestAnimationFrame(renderFrame);
+          analyser.getByteFrequencyData(dataArray);
+
+          const width = canvas.parentElement.clientWidth;
+          const height = canvas.parentElement.clientHeight;
+          ctx.clearRect(0, 0, width, height);
+
+          const barWidth = (width / bufferLength) * 1.5;
+          let x = 0;
+
+          for (let i = 0; i < bufferLength; i++) {
+            const barHeight = (dataArray[i] / 255) * (height * 0.85);
+            const gradient = ctx.createLinearGradient(0, height / 2 - barHeight / 2, 0, height / 2 + barHeight / 2);
+            gradient.addColorStop(0, '#ef4444');
+            gradient.addColorStop(1, '#38bdf8');
+
+            ctx.fillStyle = gradient;
+            ctx.fillRect(x, (height - barHeight) / 2, barWidth - 3, barHeight);
+            x += barWidth;
+          }
+        }
+        renderFrame();
+      } catch (e) {
+        console.warn('Visualizer warning:', e);
+      }
+    }
+
+    function stopVisualizer() {
+      if (visualizerAnimationId) cancelAnimationFrame(visualizerAnimationId);
+      if (audioContext && audioContext.state !== 'closed') {
+        try { audioContext.close(); } catch (e) {}
+      }
+      drawIdleVisualizer();
+    }
+
+    async function startRecording() {
+      const apiKey = safeGet('gemini_api_key');
+      if (!apiKey) {
+        alert('Vui lòng nhập Google Gemini API Key trong phần Cài đặt (icon bánh răng) trước khi ghi âm!');
+        window.openSettings();
+        return;
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        alert('Trình duyệt chưa cấp quyền Microphone hoặc bạn chưa truy cập bằng HTTPS. Hãy kiểm tra lại biểu tượng ổ khóa cạnh thanh địa chỉ!');
+        return;
+      }
+
+      const postCard = document.getElementById('postRecordCard');
+      if (postCard) postCard.style.display = 'none';
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+        });
+
+        audioChunks = [];
+        let options = { mimeType: 'audio/webm;codecs=opus' };
+        if (typeof MediaRecorder !== 'undefined') {
+          if (!MediaRecorder.isTypeSupported(options.mimeType)) {
+            options = { mimeType: 'audio/webm' };
+            if (!MediaRecorder.isTypeSupported(options.mimeType)) {
+              options = { mimeType: 'audio/mp4' };
+              if (!MediaRecorder.isTypeSupported(options.mimeType)) options = {};
+            }
+          }
+        }
+
+        mediaRecorder = new MediaRecorder(stream, options);
+        mediaRecorder.ondataavailable = (event) => {
+          if (event.data && event.data.size > 0) audioChunks.push(event.data);
+        };
+
+        mediaRecorder.onstop = () => {
+          stopVisualizer();
+          stream.getTracks().forEach(track => track.stop());
+
+          const mimeType = mediaRecorder.mimeType || 'audio/webm';
+          pendingAudioBlob = new Blob(audioChunks, { type: mimeType });
+          pendingMimeType = mimeType;
+
+          showPostRecordCard(pendingAudioBlob);
+        };
+
+        mediaRecorder.start(1000);
+        isRecording = true;
+
+        const btn = document.getElementById('btnRecord');
+        const iconM = document.getElementById('iconMic');
+        const iconS = document.getElementById('iconStop');
+        const hint = document.getElementById('recordHint');
+
+        if (btn) btn.classList.add('recording');
+        if (iconM) iconM.style.display = 'none';
+        if (iconS) iconS.style.display = 'block';
+        if (hint) hint.textContent = 'Đang ghi âm cuộc họp... Chạm để kết thúc';
+        setStatus('recording', 'Đang lắng nghe cuộc họp...');
+        startTimer();
+        startVisualizer(stream);
+
+      } catch (err) {
+        console.error('Mic Error:', err);
+        alert('Không thể bật Microphone! Lỗi: ' + (err.message || err.name) + '\nHãy nhấn vào icon ổ khóa bên cạnh tên miền và chọn "Cho phép Microphone".');
+      }
+    }
+
+    function stopRecording() {
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        mediaRecorder.stop();
+      }
+      isRecording = false;
+      stopTimer();
+
+      const btn = document.getElementById('btnRecord');
+      const iconM = document.getElementById('iconMic');
+      const iconS = document.getElementById('iconStop');
+      const hint = document.getElementById('recordHint');
+
+      if (btn) btn.classList.remove('recording');
+      if (iconM) iconM.style.display = 'block';
+      if (iconS) iconS.style.display = 'none';
+      if (hint) hint.textContent = 'Chạm vào nút để Bắt đầu ghi âm mới';
+      setStatus('ready', 'Đã ghi âm xong! Bấm "Xuất Biên Bản MOM Cuộc Họp" bên dưới');
+    }
+
+    function showPostRecordCard(blob) {
+      const card = document.getElementById('postRecordCard');
+      const summary = document.getElementById('recordSummaryText');
+      const playback = document.getElementById('audioPlayback');
+      const timer = document.getElementById('timer');
+
+      const durationStr = timer ? timer.textContent : '00:00:00';
+      const sizeMB = (blob.size / 1024 / 1024).toFixed(2);
+
+      if (summary) summary.textContent = `Thời lượng: ${durationStr} • Dung lượng: ${sizeMB} MB`;
+      if (playback) playback.src = URL.createObjectURL(blob);
+      if (card) {
+        card.style.display = 'block';
+        card.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function setupUploadListener() {
+      const fileInput = document.getElementById('audioFileInput');
+      const nameHint = document.getElementById('selectedFileName');
+      if (fileInput) {
+        fileInput.addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+
+          const apiKey = safeGet('gemini_api_key');
+          if (!apiKey) {
+            alert('Vui lòng nhập Gemini API Key trong phần Cài đặt trước!');
+            window.openSettings();
+            return;
+          }
+
+          pendingAudioBlob = file;
+          pendingMimeType = file.type || 'audio/mp3';
+          if (nameHint) nameHint.textContent = `Đã chọn: ${file.name} (${(file.size / 1024 / 1024).toFixed(1)} MB)`;
+          showPostRecordCard(file);
+        });
+      }
+    }
+
+    async function processAudioWithGemini(blob, mimeType) {
+      const apiKey = safeGet('gemini_api_key');
+      const model = safeGet('gemini_model') || 'gemini-2.0-flash';
+
+      setStatus('processing', 'AI đang nghe và trích xuất MOM...');
+      const resultSec = document.getElementById('resultSection');
+      const momCard = document.getElementById('momOutput');
+
+      if (resultSec) resultSec.style.display = 'block';
+      if (momCard) {
+        momCard.innerHTML = `
+          <div style="text-align: center; padding: 30px 10px; color: #94a3b8;">
+            <div style="display: inline-block; width: 32px; height: 32px; border: 3px solid rgba(56, 189, 248, 0.2); border-top-color: #38bdf8; border-radius: 50%; animation: rotate-ring 0.8s linear infinite; margin-bottom: 12px;"></div>
+            <p style="font-size: 0.95rem; font-weight: 600; color: #f1f5f9;">Gemini đang phân tích âm thanh & lập biên bản...</p>
+            <p style="font-size: 0.78rem; margin-top: 4px;">Thời gian xử lý thường mất từ 10 - 25 giây tùy độ dài cuộc họp.</p>
+          </div>
+        `;
+      }
+      if (resultSec) resultSec.scrollIntoView({ behavior: 'smooth' });
+
+      try {
+        const base64Data = await blobToBase64(blob);
+
+        const prompt = `
+Bạn là một Thư ký điều hành và Chuyên gia biên soạn Biên bản Cuộc họp (Minutes of Meeting - MOM) cấp cao.
+Hãy lắng nghe cẩn thận toàn bộ âm thanh cuộc họp này và lập Biên bản Cuộc họp hoàn chỉnh bằng TIẾNG VIỆT thật chuẩn xác, chuyên nghiệp và có tính hành động cao.
+
+CẤU TRÚC BIÊN BẢN (MOM) BẮT BUỘC:
+
+# BIÊN BẢN CUỘC HỌP (MINUTES OF MEETING)
+> **Thời lượng ước tính:** [Thời lượng file âm thanh]  
+> **Chủ đề chính:** [Tóm tắt 1 câu về trọng tâm cuộc họp]  
+> **Người tham gia chính:** [Liệt kê các giọng nói/vai trò nhận diện được]
+
+---
+
+## 1. TỔNG QUAN & MỤC TIÊU CUỘC HỌP
+- Tóm tắt điều hành (Executive Summary) trong 3 - 5 câu ngắn gọn, súc tích.
+- Mục tiêu chính cần giải quyết trong buổi họp.
+
+## 2. NỘI DUNG THẢO LUẬN TRỌNG TÂM
+*(Nhóm theo từng chủ đề hoặc vấn đề được trao đổi, nêu rõ ý kiến và lập luận của các bên)*
+
+## 3. CÁC QUYẾT ĐỊNH ĐÃ THỐNG NHẤT (KEY DECISIONS)
+- [Quyết định 1]
+- [Quyết định 2]
+
+## 4. BẢNG PHÂN CÔNG CÔNG VIỆC (ACTION ITEMS)
+*(Trình bày dưới dạng Markdown Table rõ ràng, không để trống)*
+
+| STT | Công việc cần làm (Task) | Người phụ trách (Assignee) | Hạn chót (Deadline) | Trạng thái/Ghi chú |
+| :---: | :--- | :---: | :---: | :--- |
+| 1 | ... | ... | ... | ... |
+
+---
+*Lưu ý: Giữ giọng văn khách quan, rành mạch, chỉ tập trung vào dữ kiện thực tế được trao đổi trong audio.*
+`;
+
+        let cleanMime = mimeType.split(';')[0];
+        if (!cleanMime || cleanMime === 'application/octet-stream') cleanMime = 'audio/mp3';
+
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+        const payload = {
+          contents: [{
+            parts: [
+              { inline_data: { mime_type: cleanMime, data: base64Data } },
+              { text: prompt }
+            ]
+          }]
+        };
+
+        const response = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+          const errData = await response.json().catch(() => ({}));
+          throw new Error(errData.error?.message || `Lỗi API HTTP: ${response.status}`);
+        }
+
+        const data = await response.json();
+        const candidate = data.candidates?.[0];
+        const generatedText = candidate?.content?.parts?.[0]?.text;
+
+        if (!generatedText) throw new Error('Gemini không trả về nội dung biên bản!');
+
+        lastGeneratedMOM = generatedText;
+
+        if (momCard) {
+          if (window.marked && typeof window.marked.parse === 'function') {
+            momCard.innerHTML = window.marked.parse(generatedText);
+          } else {
+            momCard.innerHTML = `<pre style="white-space: pre-wrap; font-family: inherit;">${generatedText}</pre>`;
+          }
+        }
+        setStatus('ready', 'Đã tạo xong Biên bản Cuộc họp (MOM)!');
+
+      } catch (err) {
+        console.error('Gemini API Error:', err);
+        if (momCard) {
+          momCard.innerHTML = `
+            <div style="color: #f87171; padding: 16px; border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 10px; background: rgba(239, 68, 68, 0.05);">
+              <h4 style="margin-bottom: 6px; font-weight: 600;">Xử lý thất bại!</h4>
+              <p style="font-size: 0.84rem; line-height: 1.5;">${err.message}</p>
+              <p style="font-size: 0.78rem; margin-top: 10px; color: #94a3b8;">
+                * Mẹo: Kiểm tra lại API Key trong phần Cài đặt hoặc thử giảm dung lượng file ghi âm.
+              </p>
+            </div>
+          `;
+        }
+        setStatus('ready', 'Có lỗi xảy ra trong quá trình xử lý');
+      }
+    }
+
+    function blobToBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(reader.result.split(',')[1]);
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    window.copyMOM = async function() {
+      if (!lastGeneratedMOM) { alert('Chưa có nội dung biên bản để copy!'); return; }
+      try {
+        await navigator.clipboard.writeText(lastGeneratedMOM);
+        const btn = document.getElementById('btnCopy');
+        if (btn) {
+          const original = btn.innerHTML;
+          btn.innerHTML = `<span style="color: #10b981; font-weight: 600;">✓ Đã copy!</span>`;
+          setTimeout(() => { btn.innerHTML = original; }, 2000);
+        }
+      } catch (err) {
+        alert('Nội dung biên bản:\n\n' + lastGeneratedMOM);
+      }
+    };
+
+    window.shareMOM = async function() {
+      if (!lastGeneratedMOM) { alert('Chưa có nội dung biên bản để chia sẻ!'); return; }
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: 'Biên Bản Cuộc Họp (MOM) - MeetMOM AI',
+            text: lastGeneratedMOM
+          });
+        } catch (err) {
+          if (err.name !== 'AbortError') window.copyMOM();
+        }
+      } else {
+        window.copyMOM();
+        alert('Đã copy biên bản! Bạn có thể dán vào Zalo/Telegram/Email.');
+      }
+    };
+
+    window.printMOM = function() {
+      if (!lastGeneratedMOM) { alert('Chưa có nội dung biên bản để in/xuất PDF!'); return; }
+      window.print();
+    };
+
+    window.downloadMOM = function() {
+      if (!lastGeneratedMOM) { alert('Chưa có nội dung biên bản để tải!'); return; }
+      const now = new Date();
+      const dateStr = now.toISOString().slice(0, 10);
+      const timeStr = now.toTimeString().slice(0, 5).replace(':', '-');
+      const filename = `MOM_${dateStr}_${timeStr}.md`;
+
+      const blob = new Blob([lastGeneratedMOM], { type: 'text/markdown;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    };
+
+    // Auto initialize immediately
+    function startApp() {
+      setupUploadListener();
+      drawIdleVisualizer();
+      window.addEventListener('resize', drawIdleVisualizer);
+
+      const savedKey = safeGet('gemini_api_key');
+      const savedModel = safeGet('gemini_model');
+      const input = document.getElementById('apiKeyInput');
+      const select = document.getElementById('modelSelect');
+
+      if (savedKey && input) input.value = savedKey;
+      if (savedModel && select) select.value = savedModel;
+
+      if (!savedKey) {
+        setTimeout(() => {
+          window.openSettings();
+        }, 500);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', startApp);
+    } else {
+      startApp();
+    }
+  </script>
 </body>
 </html>
