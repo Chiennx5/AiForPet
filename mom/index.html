@@ -811,8 +811,9 @@
 
           <label for="modelSelect" class="form-label" style="margin-top: 14px;">Mô hình xử lý:</label>
           <select id="modelSelect" class="form-input">
-            <option value="gemini-2.0-flash">Gemini 2.0 Flash (Khuyên dùng - Nhanh nhất & Tốt nhất)</option>
-            <option value="gemini-1.5-flash">Gemini 1.5 Flash (Rất ổn định)</option>
+            <option value="gemini-3.8-flash" selected>Gemini 3.8 Flash (Mới nhất & Khuyên dùng)</option>
+            <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
+            <option value="gemini-1.5-flash">Gemini 1.5 Flash</option>
           </select>
         </div>
         <div class="modal-footer">
@@ -873,7 +874,7 @@
       const input = document.getElementById('apiKeyInput');
       const select = document.getElementById('modelSelect');
       const key = input ? input.value.trim() : '';
-      const model = select ? select.value : 'gemini-2.0-flash';
+      const model = select ? select.value : 'gemini-3.8-flash';
 
       if (!key) {
         alert('Vui lòng nhập Google Gemini API Key!');
@@ -1146,7 +1147,11 @@
 
     async function processAudioWithGemini(blob, mimeType) {
       const apiKey = safeGet('gemini_api_key');
-      const model = safeGet('gemini_model') || 'gemini-2.0-flash';
+      let model = safeGet('gemini_model');
+      if (!model || model === 'gemini-2.0-flash') {
+        model = 'gemini-3.8-flash';
+        safeSet('gemini_model', 'gemini-3.8-flash');
+      }
 
       setStatus('processing', 'AI đang nghe và trích xuất MOM...');
       const resultSec = document.getElementById('resultSection');
@@ -1331,7 +1336,11 @@ CẤU TRÚC BIÊN BẢN (MOM) BẮT BUỘC:
       window.addEventListener('resize', drawIdleVisualizer);
 
       const savedKey = safeGet('gemini_api_key');
-      const savedModel = safeGet('gemini_model');
+      let savedModel = safeGet('gemini_model');
+      if (!savedModel || savedModel === 'gemini-2.0-flash') {
+        savedModel = 'gemini-3.8-flash';
+        safeSet('gemini_model', 'gemini-3.8-flash');
+      }
       const input = document.getElementById('apiKeyInput');
       const select = document.getElementById('modelSelect');
 

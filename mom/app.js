@@ -82,7 +82,7 @@ window.handleModalBackdropClick = function(event) {
 window.saveSettings = function() {
   getElements();
   const key = apiKeyInput ? apiKeyInput.value.trim() : '';
-  const model = modelSelect ? modelSelect.value : 'gemini-2.0-flash';
+  const model = modelSelect ? modelSelect.value : 'gemini-3.8-flash';
   
   if (!key) {
     alert('Vui lòng nhập Gemini API Key!');
@@ -369,7 +369,11 @@ function setupUpload() {
 async function processAudioWithGemini(blob, mimeType) {
   getElements();
   const apiKey = localStorage.getItem('gemini_api_key');
-  const model = localStorage.getItem('gemini_model') || 'gemini-2.0-flash';
+  let model = localStorage.getItem('gemini_model');
+  if (!model || model === 'gemini-2.0-flash') {
+    model = 'gemini-3.8-flash';
+    localStorage.setItem('gemini_model', 'gemini-3.8-flash');
+  }
 
   setStatus('processing', 'AI đang nghe và trích xuất MOM...');
   if (resultSection) resultSection.style.display = 'block';
