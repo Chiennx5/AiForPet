@@ -555,15 +555,11 @@ CẤU TRÚC BIÊN BẢN (MOM) BẮT BUỘC:
 
     lastGeneratedMOM = successfulText;
 
-    if (momOutput) {
-      if (window.marked) {
-        momOutput.innerHTML = marked.parse(successfulText);
-      } else {
-        momOutput.innerText = successfulText;
-      }
-    }
+    // Tự động lưu MOM vào bộ nhớ máy và tải file .md có ngày giờ
+    const savedInfo = saveMOMToDeviceLocal(successfulText, modelUsed);
+    renderMOMDisplay(successfulText, savedInfo);
 
-    setStatus('ready', `Đã tạo xong Biên bản Cuộc họp (${modelUsed})!`);
+    setStatus('ready', `Đã tạo xong & lưu MOM vào thiết bị (${savedInfo.displayDate})!`);
 
   } catch (err) {
     console.error('Gemini API Error:', err);
@@ -608,6 +604,105 @@ function blobToBase64(blob) {
     reader.readAsDataURL(blob);
   });
 }
+
+// Helper: Định dạng ngày giờ cuộc họp
+function getFormattedDateTime(d = new Date()) {
+  const pad = (n) => String(n).padStart(2, '0');
+  const yyyy = d.getFullYear();
+  const MM = pad(d.getMonth() + 1);
+  const dd = pad(d.getDate());
+  const hh = pad(d.getHours());
+  const mm = pad(d.getMinutes());
+  const ss = pad(d.getSeconds());
+  return {
+    fileDate: `${yyyy}-${MM}-${dd}_${hh}-${mm}`,
+    displayDate: `${dd}/${MM}/${yyyy} lúc ${hh}:${mm}:${ss}`,
+    displayShort: `${dd}/${MM}/${yyyy} ${hh}:${mm}`
+  };
+}
+
+// Tự động lưu MOM vào LocalStorage và tải file .md về thiết bị
+function saveMOMToDeviceLocal(text, modelUsed) {
+  const dt = getFormattedDateTime();
+  const filename = `MOM_CuocHop_${dt.fileDate}.md`;
+
+  localStorage.setItem('mom_last_content', text);
+  localStorage.setItem('mom_last_time', dt.displayDate);
+  localStorage.setItem('mom_last_filename', filename);
+  localStorage.setItem('mom_last_model', modelUsed || 'AI');
+
+  autoDownloadMOMFile(text, filename);
+  return { filename, displayDate: dt.displayDate, displayShort: dt.displayShort, modelUsed };
+}
+
+// Tự động tải file .md không phụ thuộc server
+function autoDownloadMOMFile(text, filename) {
+  try {
+    const blob = new Blob([text], { type: 'text/markdown;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  } catch (e) {
+    console.warn('Lỗi tự động tải file MD:', e);
+  }
+}
+
+// Hiển thị nội dung MOM và thông báo lưu trữ an toàn
+function renderMOMDisplay(text, savedInfo) {
+  getElements();
+  const noticeElem = document.getElementById('momSavedNotice');
+  const badgeElem = document.getElementById('savedIndicatorBadge');
+
+  if (resultSection) resultSection.style.display = 'block';
+  if (badgeElem) badgeElem.style.display = 'inline-flex';
+
+  if (noticeElem && savedInfo) {
+    noticeElem.style.display = 'block';
+    noticeElem.innerHTML = `
+      <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 0.82rem; color: #34d399;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+            <polyline points="17 21 17 13 7 13 7 21"/>
+            <polyline points="7 3 7 8 15 8"/>
+          </svg>
+          <span><b>Đã lưu tự động trên điện thoại:</b> ${savedInfo.displayDate} &bull; <i>${savedInfo.filename}</i></span>
+        </div>
+        <button onclick="clearSavedMOM()" style="background: none; border: none; color: #f87171; font-size: 0.78rem; cursor: pointer; text-decoration: underline; padding: 0;">Làm mới cuộc họp</button>
+      </div>
+    `;
+  }
+
+  if (momOutput) {
+    if (window.marked) {
+      momOutput.innerHTML = marked.parse(text);
+    } else {
+      momOutput.innerText = text;
+    }
+  }
+}
+
+// Làm mới để ghi âm cuộc họp khác
+window.clearSavedMOM = function() {
+  if (confirm('Bạn có chắc muốn làm mới để bắt đầu cuộc họp mới không?\n(File .md đã tải về điện thoại của bạn vẫn được lưu giữ an toàn tuyệt đối).')) {
+    localStorage.setItem('mom_last_content', '');
+    localStorage.setItem('mom_last_time', '');
+    localStorage.setItem('mom_last_filename', '');
+    localStorage.setItem('mom_last_model', '');
+    lastGeneratedMOM = '';
+    getElements();
+    if (resultSection) resultSection.style.display = 'none';
+    if (postRecordCard) postRecordCard.style.display = 'none';
+    const badgeElem = document.getElementById('savedIndicatorBadge');
+    if (badgeElem) badgeElem.style.display = 'none';
+    setStatus('ready', 'Sẵn sàng ghi âm cuộc họp mới');
+  }
+};
 
 // Copy Action
 window.copyMOM = async function() {
@@ -666,20 +761,13 @@ window.downloadMOM = function() {
     alert('Chưa có nội dung biên bản để tải!');
     return;
   }
-  const now = new Date();
-  const dateStr = now.toISOString().slice(0, 10);
-  const timeStr = now.toTimeString().slice(0, 5).replace(':', '-');
-  const filename = `MOM_${dateStr}_${timeStr}.md`;
-
-  const blob = new Blob([lastGeneratedMOM], { type: 'text/markdown;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+  const savedFilename = localStorage.getItem('mom_last_filename');
+  let filename = savedFilename;
+  if (!filename) {
+    const dt = getFormattedDateTime();
+    filename = `MOM_CuocHop_${dt.fileDate}.md`;
+  }
+  autoDownloadMOMFile(lastGeneratedMOM, filename);
 };
 
 // Main Initialization Function
@@ -692,6 +780,22 @@ function initApp() {
   
   if (savedKey && apiKeyInput) apiKeyInput.value = savedKey;
   if (savedModel && modelSelect) modelSelect.value = savedModel;
+
+  // Khôi phục MOM gần nhất từ bộ nhớ thiết bị
+  const savedContent = localStorage.getItem('mom_last_content');
+  const savedTime = localStorage.getItem('mom_last_time');
+  const savedFilename = localStorage.getItem('mom_last_filename');
+  const savedModelUsed = localStorage.getItem('mom_last_model');
+
+  if (savedContent && savedContent.trim().length > 0) {
+    lastGeneratedMOM = savedContent;
+    renderMOMDisplay(savedContent, {
+      displayDate: savedTime || 'Gần đây',
+      filename: savedFilename || 'MOM_CuocHop.md',
+      modelUsed: savedModelUsed || 'AI'
+    });
+    setStatus('ready', `Đã khôi phục MOM gần nhất (${savedTime || 'thiết bị'})`);
+  }
   
   // If first time visit, prompt user gently
   if (!savedKey) {
