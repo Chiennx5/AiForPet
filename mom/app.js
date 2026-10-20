@@ -246,6 +246,8 @@ async function startRecording() {
   try {
     const stream = await navigator.mediaDevices.getUserMedia({ 
       audio: {
+        channelCount: 1, // Mono: giảm ngay 50% dung lượng
+        sampleRate: 16000, // 16kHz chuẩn vàng nhận diện giọng nói AI
         echoCancellation: true,
         noiseSuppression: true,
         autoGainControl: true
@@ -254,15 +256,15 @@ async function startRecording() {
 
     audioChunks = [];
     
-    // Check best supported audio format
-    let options = { mimeType: 'audio/webm;codecs=opus' };
+    // Check best supported audio format with 24kbps bitrate
+    let options = { mimeType: 'audio/webm;codecs=opus', audioBitsPerSecond: 24000 };
     if (typeof MediaRecorder !== 'undefined') {
       if (!MediaRecorder.isTypeSupported(options.mimeType)) {
-        options = { mimeType: 'audio/webm' };
+        options = { mimeType: 'audio/webm', audioBitsPerSecond: 24000 };
         if (!MediaRecorder.isTypeSupported(options.mimeType)) {
-          options = { mimeType: 'audio/mp4' };
+          options = { mimeType: 'audio/mp4', audioBitsPerSecond: 24000 };
           if (!MediaRecorder.isTypeSupported(options.mimeType)) {
-            options = {}; // Default fallback
+            options = { audioBitsPerSecond: 24000 };
           }
         }
       }
@@ -412,7 +414,18 @@ async function processAudioWithGemini(blob, mimeType) {
   if (resultSection) resultSection.scrollIntoView({ behavior: 'smooth' });
 
   try {
-    const base64Data = await blobToBase64(blob);
+    const subElem = document.getElementById('processSubText');
+    if (subElem) subElem.textContent = 'Đang kiểm tra và tối ưu nén âm thanh...';
+
+    const { compressedBlob, finalMime, stats } = await optimizeAudioForGemini(blob, mimeType, (msg) => {
+      if (subElem) subElem.textContent = msg;
+    });
+
+    if (stats && subElem) {
+      subElem.textContent = `Tối ưu thành công: ${stats} • Đang gửi tới Gemini...`;
+    }
+
+    const base64Data = await blobToBase64(compressedBlob);
 
     const prompt = `
 Bạn là một Thư ký điều hành và Chuyên gia biên soạn Biên bản Cuộc họp (Minutes of Meeting - MOM) cấp cao.
@@ -449,7 +462,7 @@ CẤU TRÚC BIÊN BẢN (MOM) BẮT BUỘC:
 *Lưu ý: Giữ giọng văn khách quan, rành mạch, chỉ tập trung vào dữ kiện thực tế được trao đổi trong audio.*
 `;
 
-    let cleanMime = mimeType.split(';')[0];
+    let cleanMime = finalMime.split(';')[0];
     if (!cleanMime || cleanMime === 'application/octet-stream') {
       cleanMime = 'audio/mp3';
     }
@@ -603,6 +616,110 @@ function blobToBase64(blob) {
     reader.onerror = reject;
     reader.readAsDataURL(blob);
   });
+}
+
+// Tối ưu và nén âm thanh (16kHz Mono) trước khi gửi lên Gemini
+async function optimizeAudioForGemini(blob, mimeType, onProgress) {
+  const originalSizeMB = (blob.size / 1024 / 1024).toFixed(2);
+  console.log(`Original audio size: ${originalSizeMB} MB, mime: ${mimeType}`);
+
+  // Nếu file đã là Opus/WebM nhẹ (< 3MB), không cần nén lại
+  if (blob.size <= 3 * 1024 * 1024 && (mimeType.includes('opus') || mimeType.includes('webm'))) {
+    return { compressedBlob: blob, finalMime: mimeType };
+  }
+
+  // Nén bằng Web Audio API
+  try {
+    if (onProgress) onProgress(`Đang nén âm thanh (16kHz Mono)... File gốc: ${originalSizeMB} MB`);
+
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) {
+      return { compressedBlob: blob, finalMime: mimeType };
+    }
+
+    const tempCtx = new AudioCtx();
+    const arrayBuffer = await blob.arrayBuffer();
+    const audioBuffer = await tempCtx.decodeAudioData(arrayBuffer);
+    try { tempCtx.close(); } catch (e) {}
+
+    const duration = audioBuffer.duration;
+    let targetSampleRate = 16000;
+    
+    // Điều chỉnh sample rate phù hợp với độ dài cuộc họp để giữ dung lượng nhẹ nhất
+    if (duration > 1800) {
+      targetSampleRate = 11025; // > 30 phút: 11kHz
+    } else if (duration > 3600) {
+      targetSampleRate = 8000;  // > 60 phút: 8kHz
+    }
+
+    const targetLength = Math.ceil(duration * targetSampleRate);
+    const offlineCtx = new OfflineAudioContext(1, targetLength, targetSampleRate);
+
+    const source = offlineCtx.createBufferSource();
+    source.buffer = audioBuffer;
+    source.connect(offlineCtx.destination);
+    source.start(0);
+
+    const renderedBuffer = await offlineCtx.startRendering();
+    const channelData = renderedBuffer.getChannelData(0);
+
+    // Đóng gói WAV 16-bit Mono chuẩn AI
+    const wavBlob = encodeWAVMono(channelData, targetSampleRate);
+    const compressedSizeMB = (wavBlob.size / 1024 / 1024).toFixed(2);
+    const savedPercent = Math.max(0, Math.round((1 - wavBlob.size / blob.size) * 100));
+
+    console.log(`Audio compressed: from ${originalSizeMB}MB to ${compressedSizeMB}MB (saved ${savedPercent}%)`);
+    
+    // Sử dụng file nén nếu nhẹ hơn file gốc hoặc file gốc không phải webm
+    if (wavBlob.size < blob.size || !mimeType.includes('webm')) {
+      const stats = `${originalSizeMB}MB → ${compressedSizeMB}MB (-${savedPercent}%)`;
+      if (onProgress) onProgress(`Đã nén tối ưu: ${stats}`);
+      return { compressedBlob: wavBlob, finalMime: 'audio/wav', stats };
+    }
+
+    return { compressedBlob: blob, finalMime: mimeType };
+  } catch (err) {
+    console.warn('Lỗi nén âm thanh (sử dụng file gốc):', err);
+    return { compressedBlob: blob, finalMime: mimeType };
+  }
+}
+
+// Bộ mã hóa WAV Mono 16-bit siêu nhẹ thuần JavaScript
+function encodeWAVMono(samples, sampleRate) {
+  const numSamples = samples.length;
+  const buffer = new ArrayBuffer(44 + numSamples * 2);
+  const view = new DataView(buffer);
+
+  function writeString(offset, string) {
+    for (let i = 0; i < string.length; i++) {
+      view.setUint8(offset + i, string.charCodeAt(i));
+    }
+  }
+
+  writeString(0, 'RIFF');
+  view.setUint32(4, 36 + numSamples * 2, true);
+  writeString(8, 'WAVE');
+
+  writeString(12, 'fmt ');
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true); // PCM
+  view.setUint16(22, 1, true); // Mono
+  view.setUint32(24, sampleRate, true);
+  view.setUint32(28, sampleRate * 2, true); // ByteRate
+  view.setUint16(32, 2, true); // BlockAlign
+  view.setUint16(34, 16, true); // 16-bit
+
+  writeString(36, 'data');
+  view.setUint32(40, numSamples * 2, true);
+
+  let offset = 44;
+  for (let i = 0; i < numSamples; i++) {
+    let s = Math.max(-1, Math.min(1, samples[i]));
+    view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+    offset += 2;
+  }
+
+  return new Blob([view], { type: 'audio/wav' });
 }
 
 // Helper: Định dạng ngày giờ cuộc họp
