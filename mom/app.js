@@ -62,7 +62,18 @@ window.openSettings = function() {
   if (settingsModal) {
     settingsModal.style.display = 'flex';
     const savedKey = localStorage.getItem('gemini_api_key');
-    if (savedKey && apiKeyInput) apiKeyInput.value = savedKey;
+    const keyBadge = document.getElementById('keyStatusBadge');
+    const btnClear = document.getElementById('btnClearKey');
+    if (apiKeyInput) apiKeyInput.value = '';
+    if (savedKey) {
+      if (keyBadge) keyBadge.style.display = 'block';
+      if (btnClear) btnClear.style.display = 'inline-block';
+      if (apiKeyInput) apiKeyInput.placeholder = 'Đã có Key. Nhập Key mới nếu muốn đổi...';
+    } else {
+      if (keyBadge) keyBadge.style.display = 'none';
+      if (btnClear) btnClear.style.display = 'none';
+      if (apiKeyInput) apiKeyInput.placeholder = 'Dán Gemini API Key vào đây...';
+    }
   }
 };
 
@@ -70,6 +81,23 @@ window.closeSettings = function() {
   getElements();
   if (settingsModal) {
     settingsModal.style.display = 'none';
+  }
+};
+
+window.clearApiKey = function() {
+  if (confirm('Bạn có chắc chắn muốn XÓA HOÀN TOÀN API Key khỏi thiết bị này?')) {
+    try { localStorage.removeItem('gemini_api_key'); } catch(e) {}
+    getElements();
+    const keyBadge = document.getElementById('keyStatusBadge');
+    const btnClear = document.getElementById('btnClearKey');
+    if (apiKeyInput) {
+      apiKeyInput.value = '';
+      apiKeyInput.placeholder = 'Dán Gemini API Key vào đây...';
+    }
+    if (keyBadge) keyBadge.style.display = 'none';
+    if (btnClear) btnClear.style.display = 'none';
+    setStatus('ready', 'Đã xóa API Key khỏi thiết bị');
+    alert('Đã xóa sạch API Key khỏi thiết bị này thành công!');
   }
 };
 
@@ -83,16 +111,19 @@ window.saveSettings = function() {
   getElements();
   const key = apiKeyInput ? apiKeyInput.value.trim() : '';
   const model = modelSelect ? modelSelect.value : 'gemini-3.8-flash';
+  const existingKey = localStorage.getItem('gemini_api_key');
   
-  if (!key) {
+  if (!key && !existingKey) {
     alert('Vui lòng nhập Gemini API Key!');
     return;
   }
-  localStorage.setItem('gemini_api_key', key);
+  if (key) {
+    localStorage.setItem('gemini_api_key', key);
+  }
   localStorage.setItem('gemini_model', model);
   window.closeSettings();
-  setStatus('ready', 'Đã lưu API Key • Sẵn sàng ghi âm');
-  alert('Đã lưu API Key thành công! Bây giờ bạn có thể bấm nút Ghi âm.');
+  setStatus('ready', 'Đã lưu cấu hình an toàn • Sẵn sàng ghi âm');
+  alert('Đã lưu cấu hình an toàn thành công!');
 };
 
 window.handleRecordClick = function() {
@@ -925,7 +956,16 @@ function initApp() {
   const savedKey = localStorage.getItem('gemini_api_key');
   const savedModel = localStorage.getItem('gemini_model');
   
-  if (savedKey && apiKeyInput) apiKeyInput.value = savedKey;
+  if (savedKey) {
+    const keyBadge = document.getElementById('keyStatusBadge');
+    const btnClear = document.getElementById('btnClearKey');
+    if (keyBadge) keyBadge.style.display = 'block';
+    if (btnClear) btnClear.style.display = 'inline-block';
+    if (apiKeyInput) {
+      apiKeyInput.value = '';
+      apiKeyInput.placeholder = 'Đã có Key. Nhập Key mới nếu muốn đổi...';
+    }
+  }
   if (savedModel && modelSelect) modelSelect.value = savedModel;
 
   // Khôi phục MOM gần nhất từ bộ nhớ thiết bị

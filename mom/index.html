@@ -819,10 +819,13 @@
         </div>
         <div class="modal-body">
           <label for="apiKeyInput" class="form-label">Google Gemini API Key:</label>
-          <input type="password" id="apiKeyInput" class="form-input" placeholder="AIzaSy...">
+          <div id="keyStatusBadge" style="margin-bottom: 8px; font-size: 0.85rem; color: #10b981; display: none;">
+            🔒 <strong>Đã có API Key lưu cục bộ</strong> (đang được ẩn để bảo mật).
+          </div>
+          <input type="password" id="apiKeyInput" class="form-input" placeholder="Dán Gemini API Key vào đây..." autocomplete="off">
           <p class="form-help">
-            Key được lưu an toàn 100% trong bộ nhớ cục bộ trên điện thoại của bạn. 
-            <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Lấy key miễn phí tại Google AI Studio</a>.
+            Key được lưu cục bộ trong bộ nhớ máy của bạn, tuyệt đối không gửi qua bất kỳ máy chủ nào khác.
+            <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Quản lý / Thu hồi Key tại Google AI Studio</a>.
           </p>
 
           <label for="modelSelect" class="form-label" style="margin-top: 14px;">Mô hình xử lý:</label>
@@ -837,7 +840,8 @@
             * Tự động kích hoạt chuyển đổi mô hình dự phòng (Auto Fallback) nếu mô hình bạn chọn đang bị Google nghẽn tải tạm thời.
           </p>
         </div>
-        <div class="modal-footer">
+        <div class="modal-footer" style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+          <button id="btnClearKey" type="button" class="btn-secondary" style="color: #ef4444; border-color: rgba(239, 68, 68, 0.4); display: none;" onclick="clearApiKey()">🗑️ Xóa Key khỏi máy</button>
           <button id="btnSaveKey" class="btn-primary" onclick="saveSettings()">Lưu cài đặt</button>
         </div>
       </div>
@@ -869,19 +873,46 @@
 
     // Global Action Handlers
     window.openSettings = function() {
-      console.log('openSettings clicked');
       const modal = document.getElementById('settingsModal');
       const input = document.getElementById('apiKeyInput');
+      const keyBadge = document.getElementById('keyStatusBadge');
+      const btnClear = document.getElementById('btnClearKey');
       if (modal) {
         modal.style.display = 'flex';
         const savedKey = safeGet('gemini_api_key');
-        if (savedKey && input) input.value = savedKey;
+        if (input) input.value = ''; // Luôn để trống ô nhập để không ai nhìn thấy key cũ
+        if (savedKey) {
+          if (keyBadge) keyBadge.style.display = 'block';
+          if (btnClear) btnClear.style.display = 'inline-block';
+          if (input) input.placeholder = 'Đã có Key. Nhập Key mới nếu muốn đổi...';
+        } else {
+          if (keyBadge) keyBadge.style.display = 'none';
+          if (btnClear) btnClear.style.display = 'none';
+          if (input) input.placeholder = 'Dán Gemini API Key vào đây...';
+        }
       }
     };
 
     window.closeSettings = function() {
       const modal = document.getElementById('settingsModal');
       if (modal) modal.style.display = 'none';
+    };
+
+    window.clearApiKey = function() {
+      if (confirm('Bạn có chắc chắn muốn XÓA HOÀN TOÀN API Key khỏi thiết bị này?')) {
+        try { localStorage.removeItem('gemini_api_key'); } catch(e) {}
+        const input = document.getElementById('apiKeyInput');
+        const keyBadge = document.getElementById('keyStatusBadge');
+        const btnClear = document.getElementById('btnClearKey');
+        if (input) {
+          input.value = '';
+          input.placeholder = 'Dán Gemini API Key vào đây...';
+        }
+        if (keyBadge) keyBadge.style.display = 'none';
+        if (btnClear) btnClear.style.display = 'none';
+        setStatus('ready', 'Đã xóa API Key khỏi thiết bị');
+        alert('Đã xóa sạch API Key khỏi thiết bị này thành công!');
+      }
     };
 
     window.handleModalBackdropClick = function(event) {
@@ -897,15 +928,18 @@
       const key = input ? input.value.trim() : '';
       const model = select ? select.value : 'gemini-3.8-flash';
 
-      if (!key) {
+      const existingKey = safeGet('gemini_api_key');
+      if (!key && !existingKey) {
         alert('Vui lòng nhập Google Gemini API Key!');
         return;
       }
-      safeSet('gemini_api_key', key);
+      if (key) {
+        safeSet('gemini_api_key', key);
+      }
       safeSet('gemini_model', model);
       window.closeSettings();
-      setStatus('ready', 'Đã lưu API Key • Sẵn sàng ghi âm');
-      alert('Đã lưu API Key thành công! Bạn có thể bắt đầu ghi âm cuộc họp.');
+      setStatus('ready', 'Đã lưu cấu hình an toàn • Sẵn sàng ghi âm');
+      alert('Đã lưu cấu hình an toàn thành công!');
     };
 
     window.handleRecordClick = function() {
@@ -1710,7 +1744,16 @@ Mục tiêu cuối cùng: Tạo một MOM phản ánh trung thực cuộc họp,
       const input = document.getElementById('apiKeyInput');
       const select = document.getElementById('modelSelect');
 
-      if (savedKey && input) input.value = savedKey;
+      if (savedKey) {
+        const keyBadge = document.getElementById('keyStatusBadge');
+        const btnClear = document.getElementById('btnClearKey');
+        if (keyBadge) keyBadge.style.display = 'block';
+        if (btnClear) btnClear.style.display = 'inline-block';
+        if (input) {
+          input.value = '';
+          input.placeholder = 'Đã có Key. Nhập Key mới nếu muốn đổi...';
+        }
+      }
       if (savedModel && select) select.value = savedModel;
 
       // Tự động kiểm tra và khôi phục MOM gần nhất từ bộ nhớ thiết bị
