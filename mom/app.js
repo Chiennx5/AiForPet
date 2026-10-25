@@ -56,9 +56,187 @@ function getElements() {
   btnGenerateMOM = document.getElementById('btnGenerateMOM');
 }
 
+// Passcode Hashing using native Web Crypto SHA-256
+async function hashPasscode(passcode) {
+  if (!passcode) return '';
+  const msgUint8 = new TextEncoder().encode(passcode);
+  const hashBuffer = await crypto.subtle.digest('SHA-256', msgUint8);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+// Toggle Passcode Visibility
+window.togglePasscodeVisibility = function(inputId, btnElem) {
+  const input = document.getElementById(inputId);
+  if (!input) return;
+  if (input.type === 'password') {
+    input.type = 'text';
+    btnElem.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>`;
+  } else {
+    input.type = 'password';
+    btnElem.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`;
+  }
+};
+
+// Lock screen handlers
+window.lockScreenNow = function() {
+  sessionStorage.removeItem('mom_session_unlocked');
+  showLockOverlay(false);
+};
+
+function showLockOverlay(isSetup = false) {
+  const overlay = document.getElementById('lockScreenOverlay');
+  const viewUnlock = document.getElementById('lockViewUnlock');
+  const viewSetup = document.getElementById('lockViewSetup');
+  const inputUnlock = document.getElementById('unlockPasscodeInput');
+  const inputSetup = document.getElementById('newPasscodeInput');
+  const errUnlock = document.getElementById('unlockError');
+  const errSetup = document.getElementById('setupError');
+
+  if (errUnlock) errUnlock.textContent = '';
+  if (errSetup) errSetup.textContent = '';
+
+  if (overlay) overlay.style.display = 'flex';
+
+  if (isSetup) {
+    if (viewUnlock) viewUnlock.style.display = 'none';
+    if (viewSetup) viewSetup.style.display = 'block';
+    if (inputSetup) {
+      inputSetup.value = '';
+      const confirm = document.getElementById('confirmPasscodeInput');
+      if (confirm) confirm.value = '';
+      setTimeout(() => inputSetup.focus(), 150);
+    }
+  } else {
+    if (viewSetup) viewSetup.style.display = 'none';
+    if (viewUnlock) viewUnlock.style.display = 'block';
+    if (inputUnlock) {
+      inputUnlock.value = '';
+      setTimeout(() => inputUnlock.focus(), 150);
+    }
+  }
+}
+
+function hideLockOverlay() {
+  const overlay = document.getElementById('lockScreenOverlay');
+  if (overlay) overlay.style.display = 'none';
+}
+
+window.handleUnlockSubmit = async function(event) {
+  if (event) event.preventDefault();
+  const input = document.getElementById('unlockPasscodeInput');
+  const errorElem = document.getElementById('unlockError');
+  const card = document.getElementById('lockCard');
+  const entered = input ? input.value : '';
+
+  if (!entered) {
+    if (errorElem) errorElem.textContent = 'Vui lòng nhập mật mã!';
+    triggerShake(card);
+    return;
+  }
+
+  const enteredHash = await hashPasscode(entered);
+  const savedHash = localStorage.getItem('mom_lock_hash');
+
+  if (enteredHash === savedHash) {
+    sessionStorage.setItem('mom_session_unlocked', 'true');
+    hideLockOverlay();
+    if (input) input.value = '';
+  } else {
+    if (errorElem) errorElem.textContent = 'Mật mã không chính xác! Vui lòng thử lại.';
+    triggerShake(card);
+    if (input) {
+      input.value = '';
+      input.focus();
+    }
+  }
+};
+
+window.handleSetupPasscodeSubmit = async function(event) {
+  if (event) event.preventDefault();
+  const newPass = document.getElementById('newPasscodeInput')?.value || '';
+  const confirmPass = document.getElementById('confirmPasscodeInput')?.value || '';
+  const errorElem = document.getElementById('setupError');
+  const card = document.getElementById('lockCard');
+
+  if (!newPass || newPass.length < 3) {
+    if (errorElem) errorElem.textContent = 'Mật mã phải có ít nhất 3 ký tự (chữ, số hoặc ký tự đặc biệt)!';
+    triggerShake(card);
+    return;
+  }
+  if (newPass !== confirmPass) {
+    if (errorElem) errorElem.textContent = 'Xác nhận mật mã không khớp! Vui lòng nhập lại.';
+    triggerShake(card);
+    return;
+  }
+
+  const hash = await hashPasscode(newPass);
+  localStorage.setItem('mom_lock_hash', hash);
+  sessionStorage.setItem('mom_session_unlocked', 'true');
+  hideLockOverlay();
+  updatePasscodeStatusInSettings();
+  alert('Đã thiết lập Mật mã bảo vệ MeetMOM thành công! Màn hình đã được khóa an toàn.');
+};
+
+function triggerShake(elem) {
+  if (!elem) return;
+  elem.classList.remove('shake-animation');
+  void elem.offsetWidth; // re-flow
+  elem.classList.add('shake-animation');
+}
+
+window.openChangePasscodeModal = function() {
+  const current = prompt('Vui lòng nhập MẬT MÃ HIỆN TẠI để xác thực:');
+  if (current === null) return;
+  hashPasscode(current).then(currentHash => {
+    const savedHash = localStorage.getItem('mom_lock_hash');
+    if (currentHash !== savedHash) {
+      alert('Mật mã hiện tại không đúng!');
+      return;
+    }
+    window.closeSettings();
+    showLockOverlay(true);
+  });
+};
+
+window.removePasscodePrompt = function() {
+  const current = prompt('Nhập MẬT MÃ HIỆN TẠI để TẮT tính năng khóa màn hình:');
+  if (current === null) return;
+  hashPasscode(current).then(currentHash => {
+    const savedHash = localStorage.getItem('mom_lock_hash');
+    if (currentHash !== savedHash) {
+      alert('Mật mã không đúng! Không thể tắt khóa.');
+      return;
+    }
+    try { localStorage.removeItem('mom_lock_hash'); } catch(e) {}
+    sessionStorage.removeItem('mom_session_unlocked');
+    alert('Đã tắt Mật mã bảo vệ thành công! Ứng dụng sẽ không yêu cầu mật mã khi mở.');
+    updatePasscodeStatusInSettings();
+  });
+};
+
+function updatePasscodeStatusInSettings() {
+  const tag = document.getElementById('passcodeStatusTag');
+  const hasHash = !!localStorage.getItem('mom_lock_hash');
+  if (tag) {
+    if (hasHash) {
+      tag.className = 'tag';
+      tag.style.background = 'rgba(16, 185, 129, 0.2)';
+      tag.style.color = '#10b981';
+      tag.textContent = 'Đang bật';
+    } else {
+      tag.className = 'tag';
+      tag.style.background = 'rgba(239, 68, 68, 0.2)';
+      tag.style.color = '#ef4444';
+      tag.textContent = 'Đang tắt';
+    }
+  }
+}
+
 // Global functions for inline onclick handlers
 window.openSettings = function() {
   getElements();
+  updatePasscodeStatusInSettings();
   if (settingsModal) {
     settingsModal.style.display = 'flex';
     const savedKey = localStorage.getItem('gemini_api_key');
@@ -950,6 +1128,19 @@ window.downloadMOM = function() {
 
 // Main Initialization Function
 function initApp() {
+  // 1. Kiểm tra Mật mã bảo vệ màn hình (Passcode Lock)
+  const lockHash = localStorage.getItem('mom_lock_hash');
+  if (!lockHash) {
+    showLockOverlay(true);
+  } else {
+    const isSessionUnlocked = sessionStorage.getItem('mom_session_unlocked') === 'true';
+    if (!isSessionUnlocked) {
+      showLockOverlay(false);
+    } else {
+      hideLockOverlay();
+    }
+  }
+
   getElements();
   setupUpload();
 
@@ -984,8 +1175,8 @@ function initApp() {
     setStatus('ready', `Đã khôi phục MOM gần nhất (${savedTime || 'thiết bị'})`);
   }
   
-  // If first time visit, prompt user gently
-  if (!savedKey) {
+  // If first time visit, prompt user gently after unlock
+  if (!savedKey && sessionStorage.getItem('mom_session_unlocked') === 'true') {
     setTimeout(() => {
       window.openSettings();
     }, 500);

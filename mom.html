@@ -627,18 +627,199 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    /* Lock Screen Overlay */
+    .lock-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: #0b0f17;
+      background-image: radial-gradient(circle at 50% 20%, rgba(56, 189, 248, 0.15), transparent 60%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+    }
+    .lock-card {
+      background: rgba(22, 27, 34, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      padding: 32px 24px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(56, 189, 248, 0.1);
+      text-align: center;
+      animation: modalFadeIn 0.3s ease-out;
+    }
+    .lock-icon-wrapper {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 16px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(99, 102, 241, 0.2));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #38bdf8;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.25);
+    }
+    .lock-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      margin-bottom: 6px;
+    }
+    .lock-desc {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      margin-bottom: 22px;
+      line-height: 1.45;
+    }
+    .lock-input-group {
+      position: relative;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+    .lock-input-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #94a3b8;
+      margin-bottom: 6px;
+    }
+    .lock-input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .lock-input {
+      width: 100%;
+      background: rgba(11, 15, 23, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 12px 42px 12px 14px;
+      font-size: 0.95rem;
+      color: #f1f5f9;
+      outline: none;
+      transition: all 0.2s;
+    }
+    .lock-input:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+    .toggle-pwd-btn {
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .toggle-pwd-btn:hover {
+      color: #f1f5f9;
+    }
+    .lock-error {
+      color: #ef4444;
+      font-size: 0.82rem;
+      margin-top: 8px;
+      min-height: 20px;
+      font-weight: 500;
+    }
+    .shake-animation {
+      animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+    }
+    @keyframes shake {
+      10%, 90% { transform: translate3d(-1px, 0, 0); }
+      20%, 80% { transform: translate3d(2px, 0, 0); }
+      30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+      40%, 60% { transform: translate3d(4px, 0, 0); }
+    }
+
     /* Print Styles */
     @media print {
       body { background: white; color: black; }
       .app-header, .status-container, .visualizer-wrapper, .timer-display,
       .controls-area, .divider, .upload-box, .result-actions, .modal-overlay,
-      .post-record-card { display: none !important; }
+      .post-record-card, .lock-overlay { display: none !important; }
       .mom-card { background: transparent !important; border: none !important; color: black !important; padding: 0 !important; }
       .markdown-body h1, .markdown-body h2, .markdown-body h3 { color: black !important; border-color: #ccc !important; }
     }
   </style>
 </head>
 <body>
+  <!-- LOCK SCREEN OVERLAY -->
+  <div id="lockScreenOverlay" class="lock-overlay" style="display: none;">
+    <div class="lock-card" id="lockCard">
+      <div class="lock-icon-wrapper">
+        <svg id="lockShieldIcon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+      </div>
+
+      <!-- VIEW 1: UNLOCK SCREEN -->
+      <div id="lockViewUnlock">
+        <h2 class="lock-title">MeetMOM Đang Khóa</h2>
+        <p class="lock-desc">Nhập mật mã bảo vệ của bạn để mở khóa ứng dụng (hỗ trợ chữ, số, ký tự đặc biệt)</p>
+
+        <form id="unlockForm" onsubmit="handleUnlockSubmit(event)">
+          <div class="lock-input-group">
+            <div class="lock-input-wrapper">
+              <input type="password" id="unlockPasscodeInput" class="lock-input" placeholder="Nhập mật mã bảo vệ..." autocomplete="current-password">
+              <button type="button" class="toggle-pwd-btn" onclick="togglePasscodeVisibility('unlockPasscodeInput', this)" title="Ẩn/Hiện mật mã">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <div id="unlockError" class="lock-error"></div>
+          <button type="submit" class="btn-primary" style="width: 100%; margin-top: 6px; height: 46px; font-size: 0.95rem;">
+            🔓 Mở khóa ứng dụng
+          </button>
+        </form>
+      </div>
+
+      <!-- VIEW 2: SETUP FIRST TIME -->
+      <div id="lockViewSetup" style="display: none;">
+        <h2 class="lock-title">Tạo Mật mã Bảo vệ</h2>
+        <p class="lock-desc">Thiết lập mật mã để bảo vệ biên bản cuộc họp & API Key của bạn (cho phép chữ, số và ký tự đặc biệt)</p>
+
+        <form id="setupPasscodeForm" onsubmit="handleSetupPasscodeSubmit(event)">
+          <div class="lock-input-group">
+            <label for="newPasscodeInput">Mật mã mới:</label>
+            <div class="lock-input-wrapper">
+              <input type="password" id="newPasscodeInput" class="lock-input" placeholder="Mật mã (chữ, số, ký tự)..." autocomplete="new-password">
+              <button type="button" class="toggle-pwd-btn" onclick="togglePasscodeVisibility('newPasscodeInput', this)" title="Ẩn/Hiện mật mã">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="lock-input-group">
+            <label for="confirmPasscodeInput">Xác nhận lại mật mã:</label>
+            <div class="lock-input-wrapper">
+              <input type="password" id="confirmPasscodeInput" class="lock-input" placeholder="Nhập lại mật mã trên..." autocomplete="new-password">
+              <button type="button" class="toggle-pwd-btn" onclick="togglePasscodeVisibility('confirmPasscodeInput', this)" title="Ẩn/Hiện mật mã">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="setupError" class="lock-error"></div>
+          <button type="submit" class="btn-primary" style="width: 100%; margin-top: 6px; height: 46px; font-size: 0.95rem;">
+            🛡️ Kích hoạt Bảo vệ MeetMOM
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
   <div class="app-container">
     <!-- Header -->
     <header class="app-header">
@@ -655,12 +836,20 @@
           <p class="brand-subtitle">Ghi âm & Biên bản họp thông minh</p>
         </div>
       </div>
-      <button id="btnSettings" class="icon-btn" title="Cài đặt API Key" onclick="openSettings()">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="12" cy="12" r="3"/>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-        </svg>
-      </button>
+      <div style="display: flex; gap: 8px; align-items: center;">
+        <button id="btnLockApp" class="icon-btn" title="Khóa màn hình ngay" onclick="lockScreenNow()">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </button>
+        <button id="btnSettings" class="icon-btn" title="Cài đặt API Key & Bảo mật" onclick="openSettings()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
     </header>
 
     <!-- Main Workspace -->
@@ -839,6 +1028,25 @@
           <p class="form-help" style="margin-top: 6px;">
             * Tự động kích hoạt chuyển đổi mô hình dự phòng (Auto Fallback) nếu mô hình bạn chọn đang bị Google nghẽn tải tạm thời.
           </p>
+
+          <!-- Mật mã bảo vệ ứng dụng -->
+          <div style="margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border-color);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <span class="form-label" style="margin-bottom: 0;">Mật mã bảo vệ màn hình:</span>
+              <span id="passcodeStatusTag" class="tag" style="background: rgba(16, 185, 129, 0.2); color: #10b981;">Đang bật</span>
+            </div>
+            <p class="form-help" style="margin-bottom: 10px;">
+              Khóa ứng dụng bằng mật mã (chữ, số, ký tự đặc biệt) mỗi khi mở trang.
+            </p>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn-secondary btn-sm" onclick="openChangePasscodeModal()">
+                🔑 Đổi Mật mã
+              </button>
+              <button type="button" class="btn-secondary btn-sm" style="color: #ef4444; border-color: rgba(239, 68, 68, 0.3);" onclick="removePasscodePrompt()">
+                Tắt Mật mã
+              </button>
+            </div>
+          </div>
         </div>
         <div class="modal-footer" style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
           <button id="btnClearKey" type="button" class="btn-secondary" style="color: #ef4444; border-color: rgba(239, 68, 68, 0.4); display: none;" onclick="clearApiKey()">🗑️ Xóa Key khỏi máy</button>
@@ -871,12 +1079,191 @@
       try { localStorage.setItem(key, val); return true; } catch (e) { return false; }
     }
 
+    // Passcode Hashing using native Web Crypto SHA-256
+    async function hashPasscode(passcode) {
+      if (!passcode) return '';
+      const msgUint8 = new TextEncoder().encode(passcode);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', msgUint8);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    // Toggle Passcode Visibility
+    window.togglePasscodeVisibility = function(inputId, btnElem) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      if (input.type === 'password') {
+        input.type = 'text';
+        btnElem.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>`;
+      } else {
+        input.type = 'password';
+        btnElem.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`;
+      }
+    };
+
+    // Lock screen handlers
+    window.lockScreenNow = function() {
+      sessionStorage.removeItem('mom_session_unlocked');
+      showLockOverlay(false);
+    };
+
+    function showLockOverlay(isSetup = false) {
+      const overlay = document.getElementById('lockScreenOverlay');
+      const viewUnlock = document.getElementById('lockViewUnlock');
+      const viewSetup = document.getElementById('lockViewSetup');
+      const inputUnlock = document.getElementById('unlockPasscodeInput');
+      const inputSetup = document.getElementById('newPasscodeInput');
+      const errUnlock = document.getElementById('unlockError');
+      const errSetup = document.getElementById('setupError');
+
+      if (errUnlock) errUnlock.textContent = '';
+      if (errSetup) errSetup.textContent = '';
+
+      if (overlay) overlay.style.display = 'flex';
+
+      if (isSetup) {
+        if (viewUnlock) viewUnlock.style.display = 'none';
+        if (viewSetup) viewSetup.style.display = 'block';
+        if (inputSetup) {
+          inputSetup.value = '';
+          const confirm = document.getElementById('confirmPasscodeInput');
+          if (confirm) confirm.value = '';
+          setTimeout(() => inputSetup.focus(), 150);
+        }
+      } else {
+        if (viewSetup) viewSetup.style.display = 'none';
+        if (viewUnlock) viewUnlock.style.display = 'block';
+        if (inputUnlock) {
+          inputUnlock.value = '';
+          setTimeout(() => inputUnlock.focus(), 150);
+        }
+      }
+    }
+
+    function hideLockOverlay() {
+      const overlay = document.getElementById('lockScreenOverlay');
+      if (overlay) overlay.style.display = 'none';
+    }
+
+    window.handleUnlockSubmit = async function(event) {
+      if (event) event.preventDefault();
+      const input = document.getElementById('unlockPasscodeInput');
+      const errorElem = document.getElementById('unlockError');
+      const card = document.getElementById('lockCard');
+      const entered = input ? input.value : '';
+
+      if (!entered) {
+        if (errorElem) errorElem.textContent = 'Vui lòng nhập mật mã!';
+        triggerShake(card);
+        return;
+      }
+
+      const enteredHash = await hashPasscode(entered);
+      const savedHash = safeGet('mom_lock_hash');
+
+      if (enteredHash === savedHash) {
+        sessionStorage.setItem('mom_session_unlocked', 'true');
+        hideLockOverlay();
+        if (input) input.value = '';
+      } else {
+        if (errorElem) errorElem.textContent = 'Mật mã không chính xác! Vui lòng thử lại.';
+        triggerShake(card);
+        if (input) {
+          input.value = '';
+          input.focus();
+        }
+      }
+    };
+
+    window.handleSetupPasscodeSubmit = async function(event) {
+      if (event) event.preventDefault();
+      const newPass = document.getElementById('newPasscodeInput')?.value || '';
+      const confirmPass = document.getElementById('confirmPasscodeInput')?.value || '';
+      const errorElem = document.getElementById('setupError');
+      const card = document.getElementById('lockCard');
+
+      if (!newPass || newPass.length < 3) {
+        if (errorElem) errorElem.textContent = 'Mật mã phải có ít nhất 3 ký tự (chữ, số hoặc ký tự đặc biệt)!';
+        triggerShake(card);
+        return;
+      }
+      if (newPass !== confirmPass) {
+        if (errorElem) errorElem.textContent = 'Xác nhận mật mã không khớp! Vui lòng nhập lại.';
+        triggerShake(card);
+        return;
+      }
+
+      const hash = await hashPasscode(newPass);
+      safeSet('mom_lock_hash', hash);
+      sessionStorage.setItem('mom_session_unlocked', 'true');
+      hideLockOverlay();
+      updatePasscodeStatusInSettings();
+      alert('Đã thiết lập Mật mã bảo vệ MeetMOM thành công! Màn hình đã được khóa an toàn.');
+    };
+
+    function triggerShake(elem) {
+      if (!elem) return;
+      elem.classList.remove('shake-animation');
+      void elem.offsetWidth; // re-flow
+      elem.classList.add('shake-animation');
+    }
+
+    // Change or Remove passcode from settings
+    window.openChangePasscodeModal = function() {
+      const current = prompt('Vui lòng nhập MẬT MÃ HIỆN TẠI để xác thực:');
+      if (current === null) return;
+      hashPasscode(current).then(currentHash => {
+        const savedHash = safeGet('mom_lock_hash');
+        if (currentHash !== savedHash) {
+          alert('Mật mã hiện tại không đúng!');
+          return;
+        }
+        window.closeSettings();
+        showLockOverlay(true);
+      });
+    };
+
+    window.removePasscodePrompt = function() {
+      const current = prompt('Nhập MẬT MÃ HIỆN TẠI để TẮT tính năng khóa màn hình:');
+      if (current === null) return;
+      hashPasscode(current).then(currentHash => {
+        const savedHash = safeGet('mom_lock_hash');
+        if (currentHash !== savedHash) {
+          alert('Mật mã không đúng! Không thể tắt khóa.');
+          return;
+        }
+        try { localStorage.removeItem('mom_lock_hash'); } catch(e) {}
+        sessionStorage.removeItem('mom_session_unlocked');
+        alert('Đã tắt Mật mã bảo vệ thành công! Ứng dụng sẽ không yêu cầu mật mã khi mở.');
+        updatePasscodeStatusInSettings();
+      });
+    };
+
+    function updatePasscodeStatusInSettings() {
+      const tag = document.getElementById('passcodeStatusTag');
+      const hasHash = !!safeGet('mom_lock_hash');
+      if (tag) {
+        if (hasHash) {
+          tag.className = 'tag';
+          tag.style.background = 'rgba(16, 185, 129, 0.2)';
+          tag.style.color = '#10b981';
+          tag.textContent = 'Đang bật';
+        } else {
+          tag.className = 'tag';
+          tag.style.background = 'rgba(239, 68, 68, 0.2)';
+          tag.style.color = '#ef4444';
+          tag.textContent = 'Đang tắt';
+        }
+      }
+    }
+
     // Global Action Handlers
     window.openSettings = function() {
       const modal = document.getElementById('settingsModal');
       const input = document.getElementById('apiKeyInput');
       const keyBadge = document.getElementById('keyStatusBadge');
       const btnClear = document.getElementById('btnClearKey');
+      updatePasscodeStatusInSettings();
       if (modal) {
         modal.style.display = 'flex';
         const savedKey = safeGet('gemini_api_key');
@@ -1731,6 +2118,20 @@ Mục tiêu cuối cùng: Tạo một MOM phản ánh trung thực cuộc họp,
 
     // Auto initialize immediately
     function startApp() {
+      // 1. Kiểm tra Mật mã bảo vệ màn hình (Passcode Lock)
+      const lockHash = safeGet('mom_lock_hash');
+      if (!lockHash) {
+        // Chưa có mật mã: Hiện màn hình thiết lập lần đầu
+        showLockOverlay(true);
+      } else {
+        const isSessionUnlocked = sessionStorage.getItem('mom_session_unlocked') === 'true';
+        if (!isSessionUnlocked) {
+          showLockOverlay(false);
+        } else {
+          hideLockOverlay();
+        }
+      }
+
       setupUploadListener();
       drawIdleVisualizer();
       window.addEventListener('resize', drawIdleVisualizer);
@@ -1772,7 +2173,8 @@ Mục tiêu cuối cùng: Tạo một MOM phản ánh trung thực cuộc họp,
         setStatus('ready', `Đã khôi phục MOM gần nhất (${savedTime || 'thiết bị'})`);
       }
 
-      if (!savedKey) {
+      // Chỉ tự động hiện Cài đặt API Key khi màn hình đã được mở khóa và chưa có key
+      if (!savedKey && sessionStorage.getItem('mom_session_unlocked') === 'true') {
         setTimeout(() => {
           window.openSettings();
         }, 500);
