@@ -143,7 +143,7 @@ function exportSOAPNote() {
 
   const soapReport = `CLINICAL VETERINARY SOAP REPORT — AIPET OPEN SCIENCE INITIATIVE
 ========================================================================
-Benchmarked for: OpenAI Researcher Access Program (VetSafe-Bench)
+Evaluation Framework: VetSafe-Bench Veterinary Safety Standard
 Architecture: OpenAI GPT-4o Multimodal Vision & o-series Reasoning
 Target Subject: ${petTypeVal}
 Triage Anomaly: ${concernType.toUpperCase()}
