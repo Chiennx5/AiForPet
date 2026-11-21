@@ -446,7 +446,7 @@
       </div>
 
       <div class="research-grid">
-        <div class="research-card">
+        <div class="research-card" onclick="openPaperModal('paper-solomon')" style="cursor: pointer;">
           <div class="research-badge">🔬 Research Pillar 1</div>
           <h3>Facial Action Coding & Grimace Scales</h3>
           <p>Evaluating automated orbital tightening, ear posture deviation, and whisker change tensors against validated Feline Grimace Scale (FGS) and Glasgow Composite Measure ground truths.</p>
@@ -454,9 +454,10 @@
             <span class="metric-label">Benchmark Model</span>
             <span class="metric-val">Multimodal Vision</span>
           </div>
+          <div class="research-action-hint">Read Protocol & Monograph 📖 ➔</div>
         </div>
 
-        <div class="research-card">
+        <div class="research-card" onclick="openPaperModal('paper-bioacoustics')" style="cursor: pointer;">
           <div class="research-badge">🛡️ Research Pillar 2</div>
           <h3>Bioacoustic Distress & Toxicity Guard</h3>
           <p>Cross-referencing acoustic vocalization frequency spectrograms with 2,000+ household toxic compounds to eliminate lethal false-negatives (Xylitol, Theobromine, Allium) under zero-hallucination constraints.</p>
@@ -464,9 +465,10 @@
             <span class="metric-label">Target Precision</span>
             <span class="metric-val">99.8% Safety</span>
           </div>
+          <div class="research-action-hint">Read Bioacoustic Paper 📖 ➔</div>
         </div>
 
-        <div class="research-card">
+        <div class="research-card" onclick="openPaperModal('paper-telemetry')" style="cursor: pointer;">
           <div class="research-badge">📋 Research Pillar 3</div>
           <h3>Longitudinal Senior DISHA Telemetry</h3>
           <p>Continuous monitoring of feline/canine cognitive decline (disorientation, social withdrawal, sleep-wake cycle disruption) to benchmark early neurodegenerative intervention protocols.</p>
@@ -474,6 +476,7 @@
             <span class="metric-label">Data Format</span>
             <span class="metric-val">HL7 / FHIR Ready</span>
           </div>
+          <div class="research-action-hint">Read Telemetry Paper 📖 ➔</div>
         </div>
       </div>
 
@@ -508,7 +511,7 @@
         </div>
 
         <div class="services-grid">
-          <div class="service-item">
+          <div class="service-item" onclick="openPaperModal('paper-solomon')" style="cursor: pointer;" title="Click to read Facial Action Coding & Grimace Research">
             <div class="s-icon icon-cyan">
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m10 15 5-3-5-3v6z"/></svg>
             </div>
@@ -519,9 +522,10 @@
               <li><strong>Ear Orientation:</strong> Angles > 45° indicate autonomic sympathetic distress.</li>
               <li><strong>Muzzle & Whisker Tension:</strong> Muzzle elongation signals visceral discomfort.</li>
             </ul>
+            <div class="service-read-hint">Explore Monograph 📖 ➔</div>
           </div>
 
-          <div class="service-item">
+          <div class="service-item" onclick="openPaperModal('paper-bioacoustics')" style="cursor: pointer;" title="Click to read Bioacoustic Research">
             <div class="s-icon icon-blue">
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
             </div>
@@ -532,9 +536,10 @@
               <li><strong>Purr Frequency Modulation:</strong> Disentangles content purring from self-soothing visceral pain purrs.</li>
               <li><strong>Inspiratory Stridor:</strong> Flags upper airway collapse (BOAS) in brachycephalic breeds.</li>
             </ul>
+            <div class="service-read-hint">Explore Monograph 📖 ➔</div>
           </div>
 
-          <div class="service-item">
+          <div class="service-item" onclick="openPaperModal('paper-ethics')" style="cursor: pointer;" title="Click to read Ethology & Stereotypy Research">
             <div class="s-icon icon-emerald">
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
             </div>
@@ -545,9 +550,10 @@
               <li><strong>Tail Chasing & Fly-Snapping:</strong> Flags partial seizure activity or spinal neuropathy.</li>
               <li><strong>Pica & Substrate Ingestion:</strong> Early warning for metabolic deficiency or intestinal foreign bodies.</li>
             </ul>
+            <div class="service-read-hint">Explore Monograph 📖 ➔</div>
           </div>
 
-          <div class="service-item">
+          <div class="service-item" onclick="openPaperModal('paper-telemetry')" style="cursor: pointer;" title="Click to read Longitudinal Home Telemetry Research">
             <div class="s-icon icon-amber">
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             </div>
@@ -558,6 +564,7 @@
               <li><strong>Sleep-Wake Inversion:</strong> Monitors night-time vocalization and restless sleep.</li>
               <li><strong>Interaction Changes:</strong> Flags emotional detachment or uncharacteristic irritability.</li>
             </ul>
+            <div class="service-read-hint">Explore Monograph 📖 ➔</div>
           </div>
         </div>
       </div>
@@ -1197,7 +1204,7 @@
 
       <div class="papers-grid">
         <!-- Paper 1 -->
-        <div class="paper-card">
+        <div class="paper-card" onclick="openPaperModal('paper-solomon')" style="cursor: pointer;" title="Click to read full research monograph">
           <div class="paper-card-top">
             <div class="paper-meta-row">
               <span class="paper-category-pill">Interspecies Linguistics & Affective AI</span>
@@ -1228,14 +1235,14 @@
                 <span class="pm-lbl">Real-time Inference</span>
               </div>
             </div>
-            <button class="btn btn-primary btn-block" onclick="openPaperModal('paper-solomon')">
+            <button class="btn btn-primary btn-block" onclick="event.stopPropagation(); openPaperModal('paper-solomon')">
               <span>Read Full Research Monograph 📖</span>
             </button>
           </div>
         </div>
 
         <!-- Paper 2 -->
-        <div class="paper-card">
+        <div class="paper-card" onclick="openPaperModal('paper-telemetry')" style="cursor: pointer;" title="Click to read full research monograph">
           <div class="paper-card-top">
             <div class="paper-meta-row">
               <span class="paper-category-pill">Clinical Preventive Telemetry</span>
@@ -1266,14 +1273,14 @@
                 <span class="pm-lbl">Longitudinal Cohort</span>
               </div>
             </div>
-            <button class="btn btn-primary btn-block" onclick="openPaperModal('paper-telemetry')">
+            <button class="btn btn-primary btn-block" onclick="event.stopPropagation(); openPaperModal('paper-telemetry')">
               <span>Read Full Research Monograph 📖</span>
             </button>
           </div>
         </div>
 
         <!-- Paper 3 -->
-        <div class="paper-card">
+        <div class="paper-card" onclick="openPaperModal('paper-bioacoustics')" style="cursor: pointer;" title="Click to read full research monograph">
           <div class="paper-card-top">
             <div class="paper-meta-row">
               <span class="paper-category-pill">Bioacoustic NLP & Spectrograms</span>
@@ -1304,14 +1311,14 @@
                 <span class="pm-lbl">Purr Healing Band</span>
               </div>
             </div>
-            <button class="btn btn-primary btn-block" onclick="openPaperModal('paper-bioacoustics')">
+            <button class="btn btn-primary btn-block" onclick="event.stopPropagation(); openPaperModal('paper-bioacoustics')">
               <span>Read Full Research Monograph 📖</span>
             </button>
           </div>
         </div>
 
         <!-- Paper 4 -->
-        <div class="paper-card">
+        <div class="paper-card" onclick="openPaperModal('paper-ethics')" style="cursor: pointer;" title="Click to read full research monograph">
           <div class="paper-card-top">
             <div class="paper-meta-row">
               <span class="paper-category-pill">Neuro-Ethology & AI Ethics</span>
@@ -1342,7 +1349,7 @@
                 <span class="pm-lbl">Animal Agency Index</span>
               </div>
             </div>
-            <button class="btn btn-primary btn-block" onclick="openPaperModal('paper-ethics')">
+            <button class="btn btn-primary btn-block" onclick="event.stopPropagation(); openPaperModal('paper-ethics')">
               <span>Read Full Research Monograph 📖</span>
             </button>
           </div>
