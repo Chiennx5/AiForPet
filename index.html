@@ -106,6 +106,10 @@
           <span>Before & After</span>
           <span class="nav-pill-badge">Evidence</span>
         </a>
+        <a href="#spa-wellness" class="nav-link-item" data-for="all">
+          <span class="nav-item-icon">🛁</span>
+          <span>Spa & Grooming</span>
+        </a>
         <a href="#publications" class="nav-link-item" data-for="all">
           <span class="nav-item-icon">📜</span>
           <span>Research Papers</span>
@@ -175,6 +179,13 @@
             <small>Longitudinal recovery evidence & HUD data</small>
           </div>
           <span class="nav-pill-badge">Evidence</span>
+        </a>
+        <a href="#spa-wellness" onclick="closeMobileMenu()" class="drawer-link">
+          <div class="dl-icon">🛁</div>
+          <div class="dl-text">
+            <strong>Pet Spa & Hydrotherapy</strong>
+            <small>Therapeutic warm baths & medical grooming care</small>
+          </div>
         </a>
         <a href="#publications" onclick="closeMobileMenu()" class="drawer-link">
           <div class="dl-icon">📜</div>
@@ -351,14 +362,15 @@
             <div class="meta-field">
               <label>Animal Species</label>
               <select id="petType">
-                <option value="canine">Canine (Dog / Chó)</option>
-                <option value="feline">Feline (Cat / Mèo)</option>
+                <option value="canine">Canine (Dog)</option>
+                <option value="feline">Feline (Cat)</option>
               </select>
             </div>
             <div class="meta-field">
               <label>Ethological Target Domain</label>
               <select id="concernArea">
                 <option value="grimace-posture">Facial Grimace Scale & Postural Rigidity (FGS Pain Index)</option>
+                <option value="spa-grooming">Therapeutic Spa, Hydrotherapy & Coat Integument</option>
                 <option value="compulsive-grooming">Stereotypic Licking & Compulsive Grooming (Stress / Pruritus)</option>
                 <option value="acoustic-distress">Bioacoustic Vocalization & Respiratory Frequency</option>
                 <option value="cognitive-disha">Senior Cognitive Dysfunction (DISHA Disorientation)</option>
@@ -1027,6 +1039,155 @@
     </div>
   </section>
 
+  <!-- SECTION 3.6: PET SPA, HYDROTHERAPY & MEDICAL GROOMING -->
+  <section class="spa-section" id="spa-wellness">
+    <div class="container">
+      <div class="section-header text-center">
+        <div class="section-tag tag-wellness">Therapeutic Wellness & Hydro-Telemetry</div>
+        <h2 class="section-title">Pet Spa, Medicated Hydrotherapy & Fear-Free Grooming</h2>
+        <p class="section-desc">Clinical pet spa is far more than aesthetic washing—it is an evidence-based dermatological therapy, musculoskeletal hydro-recovery protocol, and parasympathetic sensory reset. Integrated with AI visual telemetry to monitor epidermal erythema, stress markers, and coat biomechanics.</p>
+      </div>
+
+      <div class="spa-grid">
+        <!-- Spa Card 1: Ozone Microbubble Hydrotherapy -->
+        <div class="spa-card">
+          <div class="spa-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=800&q=80" alt="Dog in warm bubbly hydrotherapy bath with shampoo foam" loading="lazy">
+            <span class="spa-badge-pill">Ozone Microbubble Therapy</span>
+          </div>
+          <div class="spa-card-content">
+            <div class="spa-header-row">
+              <h3 class="spa-card-title">Ozone Microbubble Deep Pore & Derm Cleansing</h3>
+              <span class="spa-tag-indicator">Dermatology & Allergy</span>
+            </div>
+            <p class="spa-card-desc">Microscopic gas bubbles (10–50 µm) penetrate deep follicular canals without harsh detergents, dislodging allergen debris, neutralizing Malassezia yeast spores, and alleviating atopic pruritus.</p>
+            <div class="spa-specs-row">
+              <div class="spa-spec-item">
+                <span class="ss-label">Erythema Relief</span>
+                <span class="ss-val text-green">-78% Acute Redness</span>
+              </div>
+              <div class="spa-spec-item">
+                <span class="ss-label">Water Temp</span>
+                <span class="ss-val">37.2°C Controlled</span>
+              </div>
+              <div class="spa-spec-item">
+                <span class="ss-label">Bubble Diameter</span>
+                <span class="ss-val">10–50 Microns</span>
+              </div>
+            </div>
+            <ul class="spa-feature-list">
+              <li>✓ Hypoallergenic lipid-barrier ceramide replenishment</li>
+              <li>✓ Dislodges trapped environmental pollens & dander</li>
+              <li>✓ Recommended for atopic dermatitis & hot spot flares</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Spa Card 2: Warm Hydrotherapy & Joint Decompression -->
+        <div class="spa-card">
+          <div class="spa-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1583512603805-3cc6b41f3edb?auto=format&fit=crop&w=800&q=80" alt="Dog receiving warm medicated hydrotherapy wash" loading="lazy">
+            <span class="spa-badge-pill">Musculoskeletal Hydro-Care</span>
+          </div>
+          <div class="spa-card-content">
+            <div class="spa-header-row">
+              <h3 class="spa-card-title">Medicated Warm Water Joint Decompression</h3>
+              <span class="spa-tag-indicator">Orthopedics & Geriatrics</span>
+            </div>
+            <p class="spa-card-desc">Warm buoyancy hydro-massage eliminates gravity loading on arthritic joints, encouraging gentle synovial fluid circulation, easing lumbar stiffness, and improving range of motion in senior canines.</p>
+            <div class="spa-specs-row">
+              <div class="spa-spec-item">
+                <span class="ss-label">Joint Load Relief</span>
+                <span class="ss-val text-green">Up to 60% Buoyancy</span>
+              </div>
+              <div class="spa-spec-item">
+                <span class="ss-label">Muscle Relax</span>
+                <span class="ss-val">Therapeutic Heat Soak</span>
+              </div>
+              <div class="spa-spec-item">
+                <span class="ss-label">Indication</span>
+                <span class="ss-val">Hip Dysplasia & OA</span>
+              </div>
+            </div>
+            <ul class="spa-feature-list">
+              <li>✓ Hydro-massage jet stimulation for lumbar back tension</li>
+              <li>✓ Non-weight-bearing limb movement for postoperative rehab</li>
+              <li>✓ AI postural alignment monitoring before & after therapy</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Spa Card 3: Post-Spa Parasympathetic Rest & Thermal Wrap -->
+        <div class="spa-card">
+          <div class="spa-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1541599540903-216a46ca1dc0?auto=format&fit=crop&w=800&q=80" alt="Dog wrapped comfortably in warm spa towel relaxing" loading="lazy">
+            <span class="spa-badge-pill">Thermal Calming & Rest</span>
+          </div>
+          <div class="spa-card-content">
+            <div class="spa-header-row">
+              <h3 class="spa-card-title">Parasympathetic Thermal Wrap & Recovery</h3>
+              <span class="spa-tag-indicator">Neuro-Calming & Stress Relief</span>
+            </div>
+            <p class="spa-card-desc">Following therapeutic bath, pets are gently wrapped in heated micro-fiber swaddles with gentle proprietary pressure therapy. Activates vagal nerve pathways and promotes deep, restorative delta-wave sleep.</p>
+            <div class="spa-specs-row">
+              <div class="spa-spec-item">
+                <span class="ss-label">Heart Rate Var.</span>
+                <span class="ss-val text-green">+42% Vagal Tone</span>
+              </div>
+              <div class="spa-spec-item">
+                <span class="ss-label">Resting Resp.</span>
+                <span class="ss-val">18 Br/Min Calm Baseline</span>
+              </div>
+              <div class="spa-spec-item">
+                <span class="ss-label">Thermal Reg.</span>
+                <span class="ss-val">Even Heat Dissipation</span>
+              </div>
+            </div>
+            <ul class="spa-feature-list">
+              <li>✓ Deep pressure wrap soothing situational & separation anxiety</li>
+              <li>✓ Rapid moisture absorption preventing post-bath chill</li>
+              <li>✓ Optical grimace scale (FGS) verification shows zero tension</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Spa Card 4: Low-Stress Feline Tactile Grooming & Desensitization -->
+        <div class="spa-card">
+          <div class="spa-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1535268647677-300dbf3d78d1?auto=format&fit=crop&w=800&q=80" alt="Gentle low stress cat brushing and tactile coat grooming" loading="lazy">
+            <span class="spa-badge-pill">Fear-Free Feline Spa</span>
+          </div>
+          <div class="spa-card-content">
+            <div class="spa-header-row">
+              <h3 class="spa-card-title">Low-Stress Fear-Free Feline Coat & Whisker Care</h3>
+              <span class="spa-tag-indicator">Feline Behavioral Wellness</span>
+            </div>
+            <p class="spa-card-desc">Cats possess hypersensitive sensory receptors on whiskers and hair follicles. Our low-stress tactile grooming uses synthetic feline facial pheromones (F3 analogue) and ultra-soft ergonomic de-matting bristles.</p>
+            <div class="spa-specs-row">
+              <div class="spa-spec-item">
+                <span class="ss-label">FAS Score</span>
+                <span class="ss-val text-green">Tier 0 (Zero Fear / Stress)</span>
+              </div>
+              <div class="spa-spec-item">
+                <span class="ss-label">Hairball Risk</span>
+                <span class="ss-val">-85% Trichobezoar</span>
+              </div>
+              <div class="spa-spec-item">
+                <span class="ss-label">Pheromone Diffuser</span>
+                <span class="ss-val">Continuous F3 Calming</span>
+              </div>
+            </div>
+            <ul class="spa-feature-list">
+              <li>✓ Gentle undercoat de-shedding without whisker stress</li>
+              <li>✓ Prevents painful pelt matting & friction skin tears</li>
+              <li>✓ Reinforces trust through non-coercive cooperative care</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- SECTION 3.7: INTERSPECIES COMMUNICATION & ETHOLOGY PAPERS -->
   <section class="papers-section" id="publications">
     <div class="container">
@@ -1283,11 +1444,11 @@
         <div class="form-row">
           <div class="form-group">
             <label>Researcher / Caregiver Name *</label>
-            <input type="text" id="custName" placeholder="Nguyen Van A" required>
+            <input type="text" id="custName" placeholder="Dr. Jane Doe / Alex Smith" required>
           </div>
           <div class="form-group">
             <label>Affiliation / Contact Phone *</label>
-            <input type="tel" id="custPhone" placeholder="+84 912 345 678" required>
+            <input type="tel" id="custPhone" placeholder="+1 (555) 019-2834 / +84 912 345 678" required>
           </div>
         </div>
 

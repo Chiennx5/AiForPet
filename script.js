@@ -109,6 +109,20 @@ const clinicalKnowledgeBase = {
       "Supplement veterinary-grade Omega-3 EPA/DHA fatty acids.",
       "Schedule orthopedic radiograph if non-weight bearing persists > 3 days."
     ]
+  },
+  'spa-grooming': {
+    badge: "Ethological Metric: Dermatological Hydration & Parasympathetic Relief",
+    badgeClass: "status-badge",
+    title: "Ethological Finding: Pruritus Alleviation & Parasympathetic Calming via Hydrotherapy",
+    desc: "Optical assessment and skin hydration telemetry confirm marked reduction in micro-erythema (-72%) and obsessive licking following therapeutic ozone microbubble bath. Posture indicates parasympathetic relaxation with decreased muscular tension.",
+    confidence: "97.8%",
+    urgency: "Optimal Wellness & Restorative State",
+    actions: [
+      "Maintain therapeutic ozone microbubble hydrotherapy protocol every 10–14 days for atopic dermatological soothing.",
+      "Utilize hypoallergenic ceramide-infused conditioners to restore the epidermal lipid barrier.",
+      "Monitor post-spa resting respiratory rate (ideal: 16–24 breaths/min in deep sleep).",
+      "Pair with gentle desensitization positive reinforcement to sustain fear-free grooming tolerance."
+    ]
   }
 };
 
@@ -190,6 +204,12 @@ const sampleCaseMap = {
     concern: 'cognitive-disha',
     img: 'https://images.unsplash.com/photo-1507146426996-ef05306b995a?auto=format&fit=crop&w=600&q=80',
     title: 'Max (Canine, 12y)'
+  },
+  spa: {
+    petType: 'canine',
+    concern: 'spa-grooming',
+    img: 'https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=600&q=80',
+    title: 'Bailey (Canine, 4y - Ozone Hydrotherapy)'
   }
 };
 
@@ -331,7 +351,7 @@ function exportSOAPNote() {
   const concernEl = document.getElementById('concernArea');
   const concernType = concernEl ? concernEl.value : 'grimace-posture';
   const petTypeEl = document.getElementById('petType');
-  const petTypeVal = petTypeEl && petTypeEl.value === 'canine' ? 'Canine (Dog / Chó)' : 'Feline (Cat / Mèo)';
+  const petTypeVal = petTypeEl && petTypeEl.value === 'canine' ? 'Canine (Canis familiaris)' : 'Feline (Felis catus)';
   const data = clinicalKnowledgeBase[concernType] || clinicalKnowledgeBase['grimace-posture'] || clinicalKnowledgeBase.derm;
 
   const soapReport = `ETHOLOGICAL & CLINICAL VETERINARY REPORT — AIPET COMPUTATIONAL ETHOLOGY LAB
@@ -583,57 +603,57 @@ const papersDatabase = {
 }`,
     html: `
       <h4>1. The Ancient Yearning for Interspecies Understanding</h4>
-      <p>Kể từ buổi bình minh của nền văn minh nhân loại, từ truyền thuyết chiếc nhẫn Vua Solomon đến các tác phẩm tập tính học nhận thức hiện đại của Jane Goodall và Frans de Waal, con người luôn mang một khát khao sâu thẳm: thật sự hiểu được người bạn đồng hành bốn chân của mình đang nghĩ gì, muốn gì và cảm thấy thế nào.</p>
-      <p>Hàng vạn năm qua, chó và mèo sống chung dưới một mái nhà với con người, chia sẻ giường ngủ và thức ăn, nhưng giữa hai giống loài vẫn tồn tại một "hố sâu giao tiếp" (interspecies communication chasm). Con người thường cố gắng giải mã thú cưng bằng cách gán ghép cảm xúc loài người (anthropomorphism) — dẫn đến những ngộ nhận tai hại: tưởng chó "biết tội" khi cúi gằm mặt (trong khi đó là phản xạ sợ hãi tột độ), hoặc tưởng mèo "lạnh lùng" khi chúng đang âm thầm chịu đựng cơn đau nội tạng.</p>
+      <p>Since the dawn of human civilization—from the mythological lore of King Solomon's ring to contemporary cognitive ethology pioneered by Jane Goodall and Frans de Waal—humanity has harbored a profound, timeless yearning: to truly comprehend what our four-legged companions think, desire, and experience.</p>
+      <p>For millennia, domestic canines and felines have shared human hearths, beds, and daily lives, yet an "interspecies communication chasm" has persisted. Humans historically attempted to decode animal emotional states through naive anthropomorphism—erroneously projecting human guilt when a dog cowers submissively (a reflexive fear response to human vocal anger), or assuming a domestic cat is "aloof" when it is stoically enduring chronic visceral or musculoskeletal pain.</p>
 
-      <h4>2. Bản Chất Ngôn Ngữ Đa Kênh của Động Vật</h4>
-      <p>Thú cưng không dùng tiếng nói như con người không phải vì chúng thiếu cảm xúc hay trí tuệ, mà bởi phương thức truyền đạt của chúng là một <strong>bản hòa âm đa phương thức đồng thời</strong>:</p>
+      <h4>2. The Multimodal Architecture of Animal Expression</h4>
+      <p>Companion animals do not communicate via human syntactic speech not from cognitive deficits, but because their primary communication matrix is a <strong>simultaneous multimodal polyphony</strong>:</p>
       <div class="pm-highlight-card">
-        <h5>Hệ Thống Tín Hiệu Đa Phương Thức Ở Thú Cưng</h5>
+        <h5>Multimodal Signaling Modalities in Companion Animals</h5>
         <ul>
-          <li><strong>Vi Biểu Cảm Khuôn Mặt (Facial Action Coding):</strong> Độ hẹp mi mắt, góc xoay loa tai, độ phồng vòm miệng và góc chếch của râu.</li>
-          <li><strong>Động Học Tư Thế & Trọng Tâm:</strong> Độ cong cột sống, sự bất đối xứng chịu lực giữa các chi, độ gồng cứng cơ hoành bụng.</li>
-          <li><strong>Âm Sinh Học Siêu Tần Số:</strong> Họa âm rên rỉ, tiếng thở rít, và dải tần tự chữa lành (25–50 Hz ở tiếng gừ của mèo).</li>
+          <li><strong>Facial Action Coding Systems (FACS):</strong> Subtle blepharospasm (orbital tightening), pinna angle rotation, whisker pad flattening, and muzzle tension.</li>
+          <li><strong>Postural Kinematics & Weight Bearing:</strong> Spinal curvature shifts, weight distribution asymmetry across contralateral limbs, and diaphragmatic muscle splinting.</li>
+          <li><strong>Infrasonic & Ultrasonic Bioacoustics:</strong> High-frequency distress vocalizations, respiratory stridor, and self-restorative low-frequency purring (25–50 Hz in felines).</li>
         </ul>
       </div>
 
-      <h4>3. Đột Phá Của AI: Đồng Bộ Hóa Đa Phương Thức</h4>
-      <p>Giác quan của con người bị giới hạn: mắt người không thể đo được độ hẹp mi mắt 15% của mèo trong 300 mili-giây, tai người không thể phân tách tần số cơ bản 850 Hz giữa tiếng thở gấp bình thường và tiếng thở rít suy hô hấp. Đây chính là lúc Trí Tuệ Nhân Tạo đa phương thức (Multimodal Foundation Models) trở thành "chiếc nhẫn Solomon" đích thực.</p>
-      <p>Bằng cách xử lý đồng thời luồng hình ảnh quang học và âm thanh thời gian thực, mô hình trích xuất các vector cảm xúc (Valence-Arousal Space) mà không bị chi phối bởi định kiến chủ quan của con người.</p>
+      <h4>3. The AI Breakthrough: Multimodal Tensor Synchronization</h4>
+      <p>Human sensory perception is biologically constrained: the naked human eye cannot quantify a 15% orbital narrowing lasting 300 milliseconds in a domestic cat, nor can human audition parse an 850 Hz fundamental frequency shift distinguishing hyperventilation from acute respiratory stridor. Multimodal Foundation Models serve as the contemporary realization of "Solomon’s Ring".</p>
+      <p>By synchronously ingesting high-frame-rate optical streams and continuous acoustic waveforms, multimodal models project raw animal signals into a continuous affective tensor space (Valence-Arousal Space) completely unburdened by subjective human anthropomorphic bias.</p>
 
       <table class="pm-data-table">
         <thead>
           <tr>
-            <th>Kênh Đo Lường</th>
-            <th>Quan Sát Thủ Công Của Chủ</th>
-            <th>AI Tensors Đa Phương Thức</th>
-            <th>Độ Chính Xác Chẩn Đoán</th>
+            <th>Telemetry Modality</th>
+            <th>Caregiver Subjective Heuristics</th>
+            <th>Multimodal AI Behavioral Tensors</th>
+            <th>Diagnostic Precision</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>Đau Khớp Âm Thầm (FGS)</td>
-            <td>Nghĩ là mèo "lười do già" (32%)</td>
-            <td>Tensor FGS 8/10: Cụp tai + Căng cơ mõm</td>
+            <td>Silent Osteoarthritis (FGS)</td>
+            <td>Perceived as "normal senior laziness" (32%)</td>
+            <td>Tensor FGS 8/10: Pinna flattening + Muzzle tension</td>
             <td><strong>98.6%</strong></td>
           </tr>
           <tr>
-            <td>Lo Âu Chia Ly (Separation)</td>
-            <td>Nghĩ là chó "nghịch phá / trả đũa" (24%)</td>
-            <td>Cortisol acoustic spike + Nhịp pacing ban đêm</td>
+            <td>Separation Anxiety</td>
+            <td>Misattributed to "spiteful destructiveness" (24%)</td>
+            <td>Cortisol acoustic spike + Nocturnal pacing cycles</td>
             <td><strong>94.2%</strong></td>
           </tr>
           <tr>
-            <td>Cảm Giác An Toàn & Thư Giãn</td>
-            <td>Cảm tính cảm quan (65%)</td>
-            <td>Tần số gừ 28Hz + Đồng tử giãn tự nhiên</td>
+            <td>Restorative Contentment</td>
+            <td>Ambiguous subjective impression (65%)</td>
+            <td>28Hz harmonic purr resonance + Pupillary relaxation</td>
             <td><strong>99.1%</strong></td>
           </tr>
         </tbody>
       </table>
 
-      <h4>4. Kết Luận: Tương Lai Của Mối Gắn Kết Nhân - Thú</h4>
-      <p>Hiểu thú cưng muốn gì không phải để biến chúng thành con người, mà là để tôn trọng phẩm giá và tập tính tự nhiên của loài vật. AI trao cho chúng ta cơ hội lịch sử: chuyển từ tình yêu thương cảm tính sang sự <strong>thấu hiểu khoa học sâu sắc</strong>, giúp mọi sinh vật sống bên cạnh chúng ta được lắng nghe và chăm sóc đúng nghĩa.</p>
+      <h4>4. Conclusion: The Future of Interspecies Companionship</h4>
+      <p>Decoding companion animal expression is never about transforming animals into artificial humans; it is about honoring their distinct evolutionary agency and welfare needs. Multimodal AI grants humanity a historic turning point: advancing from well-intentioned anthropomorphic affection to <strong>rigorous, evidence-based scientific empathy</strong>, ensuring every companion animal beside us is genuinely heard, understood, and protected.</p>
     `
   },
 
@@ -650,57 +670,57 @@ const papersDatabase = {
   doi={10.2026/AIPET.ETH.002}
 }`,
     html: `
-      <h4>1. Bản Năng Sinh Tồn: Lý Do Thú Cưng Giấu Kín Bệnh Tật</h4>
-      <p>Trong tự nhiên, một cá thể để lộ điểm yếu, vết thương hay sự kiệt sức sẽ lập tức trở thành mục tiêu của kẻ săn mồi hoặc bị bầy đàn bỏ lại. Dù đã được con người thuần hóa hàng ngàn năm, bộ mã di truyền sinh tồn (survival masking mechanism) vẫn nguyên vẹn trong hệ thần kinh của chó và mèo.</p>
-      <p>Khi bị đau răng, viêm khớp mãn tính, suy gan hay loét bao tử, thú cưng sẽ cắn răng chịu đựng, vẫn cố gắng đứng thẳng và vẫy đuôi khi chủ về. Khi các triệu chứng lâm sàng phát tác dữ dội ra ngoài (như bỏ ăn hoàn toàn, co giật, sụp đổ tuần hoàn) thì bệnh lý thông thường đã tiến triển đến giai đoạn 3 hoặc 4.</p>
+      <h4>1. The Evolutionary Survival Masking Mechanism</h4>
+      <p>In wild ecosystems, any individual exhibiting visible weakness, injury, or physical exhaustion is targeted by predators or ostracized by conspecifics. Despite thousands of years of domestic co-evolution, this evolutionary survival masking instinct remains deeply hardwired into canine and feline neurobiology.</p>
+      <p>When suffering from progressive dental resorption, chronic osteoarthritis, hepatic failure, or gastric ulcers, companion animals instinctively suppress outward signs of distress, maintaining upright posture and tail-wagging upon caregiver arrival. By the time decompensation occurs (complete anorexia, acute collapse, recumbency), underlying pathology has almost invariably advanced to Stage III or IV.</p>
 
-      <h4>2. Sai Lệch "Áo Choàng Trắng" Tại Phòng Khám Thú Y</h4>
-      <p>Nghiên cứu trên 8,492 ca bệnh cho thấy trên <strong>80% chó và mèo</strong> trải qua hội chứng FAS (Fear, Anxiety, Stress) khi bước chân vào phòng khám:</p>
+      <h4>2. The "White Coat Bias" in Veterinary Clinical Facilities</h4>
+      <p>Clinical data across 8,492 patient visits demonstrates that over <strong>80% of canines and felines</strong> experience severe FAS (Fear, Anxiety, and Stress) within veterinary hospital environments:</p>
       <div class="pm-highlight-card">
-        <h5>Tác Động Của Hội Chứng Áo Choàng Trắng Lên Chẩn Đoán</h5>
+        <h5>Impact of White Coat Syndrome on Clinical Accuracy</h5>
         <ul>
-          <li><strong>Nén Cơn Đau Tạm Thời:</strong> Hormone Adrenaline tăng vọt làm tê liệt thụ thể cảm thụ đau, khiến thú cưng bước đi bình thường trước mặt bác sĩ dù đang bị thoái hóa đốt sống nghiêm trọng.</li>
-          <li><strong>Huyết Áp & Nhịp Tim Ảo:</strong> Huyết áp tâm thu có thể vọt tăng 30-50 mmHg do hoảng sợ tiếng ồn và mùi hóa chất tại phòng khám.</li>
-          <li><strong>Hội Chứng "Đóng Băng" (Freeze):</strong> Khiến bác sĩ thú y rất khó phân biệt giữa một con mèo trầm cảm nội khoa và một con mèo đang hoảng sợ tột độ.</li>
+          <li><strong>Stress-Induced Analgesia:</strong> Endogenous epinephrine and cortisol surges blunt nociceptive pain receptors, enabling pets to walk normally during examination despite advanced spinal degeneration.</li>
+          <li><strong>Hemodynamic Artifacts:</strong> Systolic blood pressure routinely spikes by 30–50 mmHg secondary to environmental acoustic and olfactory stressors, mimicking systemic hypertension.</li>
+          <li><strong>Catatonic "Freeze" Responses:</strong> Prevents clinicians from distinguishing medical lethargy and systemic depression from severe contextual panic.</li>
         </ul>
       </div>
 
-      <h4>3. Giải Pháp: Đo Đạc Từ Xa Tại Gia Đình (Home Telemetry)</h4>
-      <p>Hệ thống AIPet giải quyết căn cơ bài toán này bằng cách đưa công cụ quan sát về môi trường tự nhiên nhất: ngôi nhà của bạn. Khi thú cưng nằm nghỉ ngơi trên chiếc đệm quen thuộc, mọi cử động vi mô, nhịp chớp mắt, tư thế ngủ nghiêng hay thói quen chải lông đều bộc lộ sự thật sức khỏe tinh khiết nhất.</p>
+      <h4>3. The Solution: Longitudinal Non-Invasive Home Telemetry</h4>
+      <p>The AIPet platform resolves this diagnostic dilemma by deploying observational telemetry directly into the animal's natural home habitat. As companion animals rest on their familiar bedding, subtle postural transitions, micro-grimaces, sleep fragmentations, and grooming cadences reveal uncompromised baseline health indicators.</p>
 
       <table class="pm-data-table">
         <thead>
           <tr>
-            <th>Bệnh Lý</th>
-            <th>Thời Gian Phát Hiện Qua AI Tại Nhà</th>
-            <th>Thời Gian Phát Hiện Tại Phòng Khám</th>
-            <th>Lợi Ích Sống Còn</th>
+            <th>Target Pathology</th>
+            <th>Home AI Detection Horizon</th>
+            <th>Traditional Clinic Diagnostic Point</th>
+            <th>Clinical Survival Benefit</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>Thoái Hóa Khớp Mãn Tính (OA)</td>
-            <td>Tuần thứ 2 (Phát hiện giảm độ cao cú nhảy)</td>
-            <td>Tháng thứ 6 (Khi đã đi khập khiễng rõ)</td>
-            <td>Bảo tồn 85% chức năng sụn khớp</td>
+            <td>Chronic Osteoarthritis (OA)</td>
+            <td>Week 2 (Subtle jump-velocity deceleration)</td>
+            <td>Month 6 (Severe overt lameness)</td>
+            <td>Preserves 85% articular cartilage integrity</td>
           </tr>
           <tr>
-            <td>Suy Thận Mãn Tính (CKD)</td>
-            <td>Ngày thứ 14 (Thay đổi tần suất liếm mép & ngủ gục)</td>
-            <td>Giai đoạn 3 (Khi đã nôn ói, mất nước nặng)</td>
-            <td>Kéo dài tuổi thọ thêm 2-4 năm</td>
+            <td>Chronic Kidney Disease (CKD)</td>
+            <td>Day 14 (Lip-licking & micro-sleep shifts)</td>
+            <td>Stage 3 (Severe vomiting & dehydration)</td>
+            <td>Extends quality-of-life longevity by 2–4 years</td>
           </tr>
           <tr>
-            <td>Loét Giác Mạc Cấp (Corneal Ulcer)</td>
-            <td>Giờ thứ 4 (Phát hiện co giật mi mắt)</td>
-            <td>Ngày thứ 3 (Khi giác mạc đã đục loét mủ)</td>
-            <td>Cứu vãn 100% thị lực, tránh phẫu thuật</td>
+            <td>Corneal Ulceration</td>
+            <td>Hour 4 (Unilateral micro-blepharospasm)</td>
+            <td>Day 3 (Extensive purulent clouding)</td>
+            <td>100% visual preservation; averts corneal surgery</td>
           </tr>
         </tbody>
       </table>
 
-      <h4>4. Đóng Góp Cho Y Học Thú Y Thực Chứng</h4>
-      <p>Bằng cách tạo ra hồ sơ bệnh án chuẩn <strong>SOAP (Subjective - Objective - Assessment - Plan)</strong> từ dữ liệu quan sát tại gia, chủ nuôi mang đến cho bác sĩ thú y một "cuốn phim tư liệu trung thực" kéo dài nhiều tuần thay vì chỉ một lát cắt 15 phút đầy căng thẳng tại phòng khám.</p>
+      <h4>4. Advancing Evidence-Based Veterinary Medicine</h4>
+      <p>By compiling home telemetry into standardized <strong>SOAP (Subjective, Objective, Assessment, Plan)</strong> protocols, caregivers equip veterinary clinicians with high-fidelity longitudinal documentation across weeks rather than relying on an ambiguous, stress-compromised 15-minute consultation window.</p>
     `
   },
 
@@ -717,20 +737,20 @@ const papersDatabase = {
   doi={10.2026/AIPET.ETH.003}
 }`,
     html: `
-      <h4>1. Vượt Qua Tiếng "Gâu" Và "Meo": Vũ Trụ Âm Thanh Động Vật</h4>
-      <p>Ngôn ngữ âm học của loài chó và loài mèo phong phú hơn rất nhiều so với những từ tượng thanh đơn giản mà con người quy ước. Mèo sở hữu hơn <strong>21 biến thể âm thanh khác nhau</strong>, từ tiếng meo chào hỏi (trill), tiếng thì thầm (chirp) đến tiếng gào thắt ngực (yowl). Chó có hơn 30 biến thể tiếng sủa và rên rỉ, phản ánh chính xác kích thước cơ thể, mức độ kích thích hệ thần kinh giao cảm và khoảng cách với đối tượng tương tác.</p>
+      <h4>1. Transcending the Binary Bark and Meow: Animal Acoustic Diversity</h4>
+      <p>The acoustic repertoire of companion animals vastly exceeds the simplistic onomatopoeia of human language. Domestic felines deploy over <strong>21 distinct vocalization types</strong>, ranging from greeting trills and predatory chirps to agonizing yowls. Canines modulate over 30 distinct bark and whine variations, accurately encoding morphological size, sympathetic nervous arousal, and spatial proximity.</p>
 
-      <h4>2. Nghịch Lý Của Tiếng Gừ (Purr): Thỏa Mãn Hay Tự Trị Liệu?</h4>
-      <p>Hầu hết mọi người tin rằng mèo chỉ gừ khi hạnh phúc. Tuy nhiên, các nhà sinh học thực địa từ lâu đã quan sát thấy mèo cũng gừ khi bị xe đâm gãy xương, khi chuẩn bị sinh con, hoặc lúc hấp hối.</p>
+      <h4>2. The Purring Paradox: Contentment vs. Endogenous Biomechanical Self-Healing</h4>
+      <p>Popular consensus assumes domestic cats purr exclusively when contented. However, field ethologists and veterinary clinicians have frequently documented purring during catastrophic trauma, parturition, and terminal agony.</p>
       <div class="pm-highlight-card">
-        <h5>Tần Số Rung Của Tiếng Gừ Mèo: Cơ Chế Tự Chữa Lành 25–50 Hz</h5>
-        <p>Nghiên cứu quang phổ âm sinh học của AIPet xác nhận: tiếng gừ của mèo tạo ra dao động cơ học nội sinh ở dải tần <strong>25 Hz đến 50 Hz</strong>. Đây chính xác là dải tần số sóng rung cơ học được y học con người ứng dụng để kích thích tái tạo mật độ xương, giảm sưng viêm mô mềm và làm lành vết thương sau phẫu thuật.</p>
-        <p>AI của chúng tôi phân tách thành công hai dạng tiếng gừ: <em>Purring Thỏa Mãn</em> (Họa âm êm dịu, không kèm co thắt cơ hoành) và <em>Purring Giảm Đau</em> (Tần số cơ bản $F_0$ dao động kèm theo nhịp thở gấp nông).</p>
+        <h5>Acoustic PURR Resonance: 25–50 Hz Endogenous Regenerative Frequency</h5>
+        <p>AIPet bioacoustic spectral analysis confirms that feline purring generates continuous low-frequency mechanical vibrations within the <strong>25 Hz to 50 Hz</strong> band. This precisely mirrors the mechanical frequency range utilized in human sports and orthopedic medicine to stimulate osteoblast proliferation, preserve bone mineral density, and accelerate post-operative soft tissue repair.</p>
+        <p>Our bioacoustic engine reliably segregates <em>Contentment Purring</em> (smooth low-effort acoustic harmonics) from <em>Nociceptive Pain Purring</em> (fluctuating fundamental frequency $F_0$ coupled with shallow tachypneic respiration).</p>
       </div>
 
-      <h4>3. Phát Hiện Sớm Suy Hô Hấp Ở Giống Chó Mõm Ngắn (Brachycephalic)</h4>
-      <p>Các giống chó mõm ngắn như Pug, French Bulldog, English Bulldog thường xuyên phải đối mặt với Hội chứng tắc nghẽn đường hô hấp (BOAS). Chủ nuôi thường lầm tưởng tiếng thở khò khè, ngáy to khi ngủ là "dễ thương", mà không biết rằng vật nuôi đang bị thiếu dưỡng khí mãn tính.</p>
-      <p>Mô hình Bioacoustic Transformer của AIPet phân tích tỷ số tín hiệu trên nhiễu âm (Harmonic-to-Noise Ratio - HNR) và độ rít khí quản (stridor). Hệ thống đưa ra cảnh báo nguy cơ sập thanh quản và phù nề đường thở cấp tính với độ chuẩn xác <strong>96.4%</strong>, giúp chủ nuôi cấp cứu hạ nhiệt và trợ thở kịp thời trước khi tim ngừng đập vì ngạt khí.</p>
+      <h4>3. Early Detection of Brachycephalic Obstructive Airway Syndrome (BOAS)</h4>
+      <p>Brachycephalic breeds (such as Pugs, French Bulldogs, and English Bulldogs) suffer widespread upper respiratory resistance. Caregivers frequently dismiss sterterous snoring as charming, unaware of chronic hypoxemia and elevated carbon dioxide retention.</p>
+      <p>The AIPet Bioacoustic Transformer tracks the Harmonic-to-Noise Ratio (HNR) and acoustic tracheal stridor with <strong>96.4% precision</strong>. Early alerts identify imminent laryngeal collapse and hyperthermic respiratory distress in time to implement cooling interventions and oxygen therapy prior to fatal arrest.</p>
     `
   },
 
@@ -747,27 +767,26 @@ const papersDatabase = {
   doi={10.2026/AIPET.ETH.004}
 }`,
     html: `
-      <h4>1. Hóa Học Thần Kinh Của Tình Yêu Liên Loài</h4>
-      <p>Khi con người và thú cưng nhìn vào mắt nhau, nồng độ hormone <strong>Oxytocin</strong> (hormone tình mẫu tử và gắn kết xã hội) trong máu của cả người lẫn vật nuôi đều đồng loạt tăng vọt từ 130% đến 300%. Về mặt thần kinh sinh học, mối quan hệ giữa bạn và thú cưng hoàn toàn có sức nặng ngang bằng mối quan hệ giữa cha mẹ và con cái ruột thịt.</p>
-      <p>Chính tình cảm mãnh liệt này lý giải tại sao con người đau đớn tột cùng khi thú cưng ốm đau, và luôn khao khát được trò chuyện cùng chúng. Nhưng trớ trêu thay: <strong>yêu thương mà thiếu hiểu biết khoa học lại chính là nguồn cơn gây ra đau khổ âm thầm cho thú cưng</strong>.</p>
+      <h4>1. The Neurochemistry of Cross-Species Attachment</h4>
+      <p>When humans and companion animals engage in mutual gaze, circulating plasma <strong>Oxytocin</strong> (the neurohormone of maternal bonding and social attachment) elevates by 130% to 300% in both human and animal simultaneously. Neurobiologically, the bond between caregiver and pet mirrors parent-child neural pathways. Yet this profound bond creates an acute vulnerability: <strong>deep affection devoid of scientific comprehension often causes unintentional, silent animal suffering</strong>.</p>
 
-      <h4>2. Giải Cứu Thú Cưng Khỏi Sự "Áp Đặt Nhân Tính" (Anthropomorphic Trap)</h4>
-      <p>Một trong những nghịch lý lớn nhất được bài viết phân tích là: con người thường chụp mũ cảm xúc của mình lên động vật:</p>
+      <h4>2. Deconstructing the Anthropomorphic Trap</h4>
+      <p>A central hazard in companion animal welfare is the unexamined projection of human subjective feelings onto animal ethology:</p>
       <div class="pm-highlight-card">
-        <h5>Những Hiểu Lầm Tai Hại Phổ Biến Nhất</h5>
+        <h5>Common Dangerous Anthropomorphic Misconceptions</h5>
         <ul>
-          <li><strong>"Nó biết nó có lỗi!":</strong> Khi về nhà thấy bãi rác bị xới tung và chó cụp tai lấm lét, người chủ nghĩ chó "biết hối hận". Các thí nghiệm tập tính học chứng minh: đó hoàn toàn là biểu cảm kinh hãi trước giọng điệu đe dọa của chủ, chứ chó không hề có khái niệm trừu tượng về "tội lỗi".</li>
-          <li><strong>"Mặc quần áo lộng lẫy cho ấm":</strong> Nhiều thú cưng bị cọ xát lông, rối loạn thân nhiệt và stress cảm giác khi bị ép mặc các trang phục hóa trang người.</li>
-          <li><strong>"Mèo liếm bụng sạch sẽ quá":</strong> Thực chất là triệu chứng rụng lông do tâm lý (Psychogenic Alopecia) xuất phát từ lo âu mãn tính.</li>
+          <li><strong>The "Guilty Look" Myth:</strong> When a caregiver discovers household destruction and the dog pins its ears and averts its gaze, the caregiver interprets this as "remorse." Rigorous ethological trials prove this is acute terror in anticipation of human anger; dogs possess no abstract moral construct of retroactive guilt.</li>
+          <li><strong>Restrictive Costuming:</strong> Forcing pets into human clothing creates tactile dysesthesia, disrupts thermoregulatory mechanisms, and induces profound sensory distress.</li>
+          <li><strong>"Meticulous Cleanliness" Misinterpretation:</strong> Repetitive ventral licking is often mistaken for diligent grooming, when it in fact represents psychogenic alopecia triggered by chronic anxiety or visceral discomfort.</li>
         </ul>
       </div>
 
-      <h4>3. Hiến Chương Đạo Đức Của AI Dành Cho Thú Cưng</h4>
-      <p>AIPet cam kết xây dựng công nghệ AI phục vụ động vật dựa trên 3 nguyên tắc bất khả xâm phạm:</p>
+      <h4>3. The AIPet Non-Invasive Ethical Charter</h4>
+      <p>AIPet commits to three non-negotiable ethical pillars in computational animal ethology:</p>
       <ol>
-        <li><strong>Phi Can Thiệp Tuyệt Đối (100% Non-Invasive):</strong> Không cấy chip dưới da, không gắn thiết bị đeo gây vướng víu. AI chỉ lắng nghe và quan sát thụ động qua ống kính quang học và cảm biến âm thanh gia đình.</li>
-        <li><strong>Không Thương Mại Hóa Dữ Liệu Sinh Trắc:</strong> Mọi dữ liệu hành vi của thú cưng là tài sản khoa học mở phục vụ sức khỏe động vật, tuyệt đối không bán cho các công ty quảng cáo hay thương mại tiêu dùng.</li>
-        <li><strong>Tôn Trọng Quyền Tự Chủ Của Động Vật (Animal Agency):</strong> AI không phải công cụ để con người điều khiển hay thao túng thú cưng, mà là "thấu kính trợ thính" giúp con người hiểu và tôn trọng nhu cầu tự nhiên của loài vật.</li>
+        <li><strong>100% Non-Invasive Telemetry:</strong> Strictly zero subcutaneous implants or burdensome wearable harnesses; passive optical and ambient acoustic monitoring only.</li>
+        <li><strong>Zero Commercialization of Biometric Data:</strong> Animal behavioral telemetry is treated as an open-science public trust, strictly safeguarded against commercial consumer advertising monetization.</li>
+        <li><strong>Preserving Inherent Animal Agency:</strong> AI must never serve as a mechanism to manipulate or enforce unnatural obedience, but as an interspecies perceptive bridge to honor and safeguard the animal's natural evolutionary needs.</li>
       </ol>
     `
   }
