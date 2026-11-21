@@ -145,10 +145,10 @@ function runAnalysis() {
   const concernArea = document.getElementById('concernArea').value;
 
   btn.disabled = true;
-  btnText.innerText = "Analyzing Multimodal Ethogram via GPT-4o...";
+  btnText.innerText = "Analyzing Multimodal Ethogram via Neural Vision...";
   spinner.style.display = "inline-block";
 
-  // Simulate OpenAI GPT-4o multimodal vision & ethological reasoning
+  // Simulate vendor-neutral multimodal vision & ethological reasoning
   setTimeout(() => {
     btn.disabled = false;
     btnText.innerText = "Analyze Ethological Telemetry";
@@ -337,7 +337,7 @@ function exportSOAPNote() {
   const soapReport = `ETHOLOGICAL & CLINICAL VETERINARY REPORT — AIPET COMPUTATIONAL ETHOLOGY LAB
 ========================================================================
 Platform: AIPet Computational Ethology & Animal Behavior Observatory
-Architecture: Multimodal Optical Vision & Ethological Reasoning (GPT-4o Engine)
+Architecture: Multimodal Optical Vision & Ethological Reasoning (Foundation Neural Engine)
 Subject Species: ${petTypeVal}
 Ethological Focus: ${concernType.toUpperCase()}
 Assessment Timestamp: ${new Date().toISOString()}

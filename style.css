@@ -15,8 +15,8 @@
   --accent-cyan: #22d3ee;
   --accent-blue: #3b82f6;
   --accent-indigo: #6366f1;
-  --accent-openai: #10a37f;
-  --accent-anthropic: #f59e0b;
+  --accent-science: #10a37f;
+  --accent-amber: #f59e0b;
   --accent-emerald: #10b981;
   --accent-rose: #f43f5e;
 
@@ -1698,9 +1698,9 @@ body {
 .extra-item { display: flex; justify-content: space-between; font-size: 0.9rem; }
 .extra-item span { color: var(--text-dim); }
 .highlight-green { color: #10b981; }
-.highlight-anthropic { color: #f59e0b; }
-.highlight-openai { color: var(--accent-openai); font-weight: 700; text-shadow: 0 0 12px rgba(16, 163, 127, 0.4); }
-.tag-openai { color: var(--accent-openai) !important; }
+.highlight-amber { color: #f59e0b; }
+.highlight-science { color: var(--accent-science); font-weight: 700; text-shadow: 0 0 12px rgba(16, 163, 127, 0.4); }
+.tag-science { color: var(--accent-science) !important; }
 
 /* RESEARCH & OPEN SCIENCE SECTION */
 .research-section {
@@ -2045,7 +2045,7 @@ body {
 }
 
 .quick-sample-chip.active {
-  border-color: var(--accent-openai);
+  border-color: var(--accent-science);
   background: rgba(16, 163, 127, 0.15);
 }
 
