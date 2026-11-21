@@ -165,6 +165,80 @@ function loadSample(type) {
   runAnalysis();
 }
 
+// Research Case Sample Library for Interactive Testing
+const sampleCaseMap = {
+  grimace: {
+    petType: 'feline',
+    concern: 'grimace-posture',
+    img: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=600&q=80',
+    title: 'Luna (Feline, 9y)'
+  },
+  derm: {
+    petType: 'canine',
+    concern: 'derm',
+    img: 'https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=600&q=80',
+    title: 'Mochi (Canine, 3y)'
+  },
+  eye: {
+    petType: 'feline',
+    concern: 'eye',
+    img: 'https://images.unsplash.com/photo-1518791841217-8f162f1e1131?auto=format&fit=crop&w=600&q=80',
+    title: 'Oliver (Feline, 4y)'
+  },
+  disha: {
+    petType: 'canine',
+    concern: 'cognitive-disha',
+    img: 'https://images.unsplash.com/photo-1507146426996-ef05306b995a?auto=format&fit=crop&w=600&q=80',
+    title: 'Max (Canine, 12y)'
+  }
+};
+
+function loadSampleCase(caseKey) {
+  const item = sampleCaseMap[caseKey];
+  if (!item) return;
+
+  const petTypeEl = document.getElementById('petType');
+  const concernEl = document.getElementById('concernArea');
+  const previewImg = document.getElementById('previewImage');
+  const previewContainer = document.getElementById('previewContainer');
+  const dropContent = document.getElementById('dropContent');
+
+  if (petTypeEl) petTypeEl.value = item.petType;
+  if (concernEl) concernEl.value = item.concern;
+
+  if (previewImg && previewContainer && dropContent) {
+    previewImg.src = item.img;
+    previewContainer.style.display = 'flex';
+    dropContent.style.display = 'none';
+  }
+
+  // Highlight active chip
+  const chips = document.querySelectorAll('.quick-sample-chip');
+  chips.forEach(c => c.classList.remove('active'));
+  if (typeof window !== 'undefined' && window.event && window.event.currentTarget) {
+    window.event.currentTarget.classList.add('active');
+  }
+
+  runAnalysis();
+}
+
+// Filter Before & After Case Studies
+function filterCases(category, btnElement) {
+  const cards = document.querySelectorAll('.case-card');
+  const tabBtns = document.querySelectorAll('.case-tab-btn');
+
+  tabBtns.forEach(btn => btn.classList.remove('active'));
+  if (btnElement) btnElement.classList.add('active');
+
+  cards.forEach(card => {
+    if (category === 'all' || card.dataset.category === category) {
+      card.style.display = 'block';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
 function displayResults(concernType) {
   const data = clinicalKnowledgeBase[concernType] || clinicalKnowledgeBase['grimace-posture'] || clinicalKnowledgeBase.derm;
 
