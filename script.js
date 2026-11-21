@@ -321,6 +321,25 @@ function closeMobileMenu() {
   }
 }
 
+// Auto-close mobile drawer on outside click or window resize
+if (typeof document !== 'undefined' && document.addEventListener) {
+  document.addEventListener('click', function(e) {
+    const navbar = document.getElementById('mainNavbar');
+    const drawer = document.getElementById('mobileDrawer');
+    if (drawer && drawer.classList && drawer.classList.contains('open') && navbar && navbar.contains && !navbar.contains(e.target)) {
+      closeMobileMenu();
+    }
+  });
+}
+
+if (typeof window !== 'undefined' && window.addEventListener) {
+  window.addEventListener('resize', function() {
+    if (window.innerWidth > 1160) {
+      closeMobileMenu();
+    }
+  });
+}
+
 function displayResults(concernType) {
   const data = clinicalKnowledgeBase[concernType] || clinicalKnowledgeBase['grimace-posture'] || clinicalKnowledgeBase.derm;
 
