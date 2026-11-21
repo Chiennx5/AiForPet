@@ -62,33 +62,168 @@
   <div class="glow-orb orb-2"></div>
   <div class="glow-orb orb-3"></div>
 
-  <!-- Navigation -->
-  <header class="navbar">
+  <!-- Navigation Header with Collaboration Ribbon -->
+  <header class="navbar-wrapper" id="mainNavbar">
+    <!-- Top Ribbon: Community & Scientist Alliance -->
+    <div class="top-research-ribbon">
+      <div class="container ribbon-container">
+        <div class="ribbon-live-pulse">
+          <span class="pulse-live-dot"></span>
+          <span class="ribbon-text">
+            <strong>COMMUNITY & SCIENCE ALLIANCE:</strong> 8,492+ Animals Monitored • 140+ Veterinary Collaborators
+          </span>
+        </div>
+        <div class="ribbon-actions">
+          <span class="ribbon-badge">100% Non-Invasive Open Telemetry</span>
+          <a href="#cohorts" class="ribbon-link">How Community & Science Connect ➔</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Navigation Bar -->
     <div class="nav-container">
       <a href="#" class="brand">
         <div class="brand-logo">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58 1.15 3.84-.45 5.54.43.76.66 1.6.66 2.46 0 4.42-4.03 8-9 8s-9-3.58-9-8c0-.86.23-1.7.66-2.46C1.69 6.84 1.44 3.58 2.84 3c1.39-.58 4.64.26 6.42 2.26.65-.17 1.33-.26 2-.26z"/>
             <path d="m9 13 2 2 4-4"/>
           </svg>
         </div>
-        <span class="brand-text">AIPet<span class="brand-accent">.click</span> <span class="v2-tag">Ethology Lab</span></span>
+        <div class="brand-info">
+          <span class="brand-text">AIPet<span class="brand-accent">.click</span></span>
+          <span class="brand-subtag">Ethology & Science Observatory</span>
+        </div>
       </a>
 
-      <nav class="nav-links">
-        <a href="#scanner">Ethology Lab</a>
-        <a href="#research">Research Pillars</a>
-        <a href="#ethology-science">Behavioral Science</a>
-        <a href="#cases">Before & After</a>
-        <a href="#cohorts">Research Cohorts</a>
-        <a href="#observatory">Citizen Observatory</a>
-        <a href="#clinics">Clinical Ethology</a>
-        <a href="#about">About Lab</a>
+      <!-- Interactive Perspective Switcher (Community Caregiver vs Scientist) -->
+      <div class="nav-role-switcher" title="Select your role to highlight relevant tools">
+        <button class="role-switch-btn active" id="roleCaregiverBtn" onclick="switchUserRole('caregiver')">
+          <span class="role-icon">🐾</span>
+          <span class="role-label">Pet Parent</span>
+        </button>
+        <button class="role-switch-btn" id="roleScientistBtn" onclick="switchUserRole('scientist')">
+          <span class="role-icon">🔬</span>
+          <span class="role-label">Scientist / Vet</span>
+        </button>
+      </div>
+
+      <!-- Core Navigation Links with Contextual Micro-Badges -->
+      <nav class="nav-links" id="navLinks">
+        <a href="#scanner" class="nav-link-item" data-for="all">
+          <span class="nav-item-icon">🐾</span>
+          <span>Behavior Lab</span>
+        </a>
+        <a href="#cases" class="nav-link-item nav-highlight" data-for="all">
+          <span class="nav-item-icon">📊</span>
+          <span>Before & After</span>
+          <span class="nav-pill-badge">Evidence</span>
+        </a>
+        <a href="#research" class="nav-link-item" data-for="scientist">
+          <span class="nav-item-icon">🔬</span>
+          <span>Pillars & FGS</span>
+        </a>
+        <a href="#cohorts" class="nav-link-item" data-for="all">
+          <span class="nav-item-icon">🤝</span>
+          <span>Alliance Cohorts</span>
+        </a>
+        <a href="#observatory" class="nav-link-item" data-for="caregiver">
+          <span class="nav-item-icon">🛰️</span>
+          <span>Observatory</span>
+        </a>
+        <a href="#clinics" class="nav-link-item" data-for="scientist">
+          <span class="nav-item-icon">🩺</span>
+          <span>Clinical SOAP</span>
+        </a>
       </nav>
 
+      <!-- Action Group -->
       <div class="nav-actions">
-        <a href="#scanner" class="btn btn-sm btn-glass">Open Lab Suite</a>
-        <a href="#observatory" class="btn btn-sm btn-primary" style="background: rgba(16, 163, 127, 0.2); border: 1px solid rgba(16, 163, 127, 0.4); color: #10a37f;">Join Observatory 🔬</a>
+        <!-- Interactive Telemetry Counter Button -->
+        <a href="#observatory" class="telemetry-counter-pill" title="Join the Citizen Observatory">
+          <span class="pulse-counter-dot"></span>
+          <span class="counter-text"><strong id="navLiveCohortCount">8,492</strong> Enrolled</span>
+        </a>
+
+        <!-- Primary Action CTA -->
+        <a href="#scanner" class="btn btn-sm btn-primary nav-cta-btn">
+          <span>Launch AI Lab ⚡</span>
+        </a>
+
+        <!-- Mobile Hamburger Toggle -->
+        <button class="mobile-toggle-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Toggle navigation">
+          <span class="bar bar-1"></span>
+          <span class="bar bar-2"></span>
+          <span class="bar bar-3"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Slide-out Menu Drawer -->
+    <div class="mobile-nav-drawer" id="mobileDrawer">
+      <div class="drawer-header">
+        <div class="drawer-role-banner">
+          <span>Choose View Mode:</span>
+          <div class="drawer-roles">
+            <button class="drawer-role-chip active" id="drawerCaregiverBtn" onclick="switchUserRole('caregiver')">🐾 Pet Parent</button>
+            <button class="drawer-role-chip" id="drawerScientistBtn" onclick="switchUserRole('scientist')">🔬 Scientist / Vet</button>
+          </div>
+        </div>
+      </div>
+      <div class="drawer-links">
+        <a href="#scanner" onclick="closeMobileMenu()" class="drawer-link">
+          <div class="dl-icon">🐾</div>
+          <div class="dl-text">
+            <strong>Behavioral Triage Lab</strong>
+            <small>Upload telemetry or try live sample scans</small>
+          </div>
+        </a>
+        <a href="#cases" onclick="closeMobileMenu()" class="drawer-link">
+          <div class="dl-icon">📊</div>
+          <div class="dl-text">
+            <strong>Before & After Cases</strong>
+            <small>Longitudinal recovery evidence & HUD data</small>
+          </div>
+          <span class="nav-pill-badge">Evidence</span>
+        </a>
+        <a href="#research" onclick="closeMobileMenu()" class="drawer-link">
+          <div class="dl-icon">🔬</div>
+          <div class="dl-text">
+            <strong>Ethology Research Pillars</strong>
+            <small>VetSafe-Bench & Facial Action Coding</small>
+          </div>
+        </a>
+        <a href="#cohorts" onclick="closeMobileMenu()" class="drawer-link">
+          <div class="dl-icon">🤝</div>
+          <div class="dl-text">
+            <strong>Community & Scientist Alliance</strong>
+            <small>Citizen, Shelter, & University Cohorts</small>
+          </div>
+        </a>
+        <a href="#observatory" onclick="closeMobileMenu()" class="drawer-link">
+          <div class="dl-icon">🛰️</div>
+          <div class="dl-text">
+            <strong>Citizen Observatory</strong>
+            <small>Enroll your pet into non-invasive study</small>
+          </div>
+        </a>
+        <a href="#clinics" onclick="closeMobileMenu()" class="drawer-link">
+          <div class="dl-icon">🩺</div>
+          <div class="dl-text">
+            <strong>Clinical Ethology & SOAP Note</strong>
+            <small>Exportable veterinary medical report</small>
+          </div>
+        </a>
+        <a href="#about" onclick="closeMobileMenu()" class="drawer-link">
+          <div class="dl-icon">ℹ️</div>
+          <div class="dl-text">
+            <strong>About AIPet Open Science</strong>
+            <small>Mission, Ethics, & Team</small>
+          </div>
+        </a>
+      </div>
+      <div class="drawer-footer">
+        <a href="#scanner" onclick="closeMobileMenu()" class="btn btn-primary btn-block">Launch AI Triage Lab ⚡</a>
+        <a href="#observatory" onclick="closeMobileMenu()" class="btn btn-glass btn-block" style="margin-top: 8px;">Contribute to Observatory 🔬</a>
       </div>
     </div>
   </header>

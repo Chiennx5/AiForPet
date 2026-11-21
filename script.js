@@ -239,6 +239,68 @@ function filterCases(category, btnElement) {
   });
 }
 
+// Perspective Switcher: Community Caregiver vs Veterinary Scientist
+function switchUserRole(role) {
+  const caregiverBtn = document.getElementById('roleCaregiverBtn');
+  const scientistBtn = document.getElementById('roleScientistBtn');
+  const drawerCaregiverBtn = document.getElementById('drawerCaregiverBtn');
+  const drawerScientistBtn = document.getElementById('drawerScientistBtn');
+  const navItems = document.querySelectorAll('.nav-link-item');
+
+  if (role === 'caregiver') {
+    if (caregiverBtn) caregiverBtn.classList.add('active');
+    if (scientistBtn) scientistBtn.classList.remove('active');
+    if (drawerCaregiverBtn) drawerCaregiverBtn.classList.add('active');
+    if (drawerScientistBtn) drawerScientistBtn.classList.remove('active');
+
+    navItems.forEach(item => {
+      const itemRole = item.dataset.for;
+      if (itemRole === 'caregiver' || itemRole === 'all') {
+        item.classList.add('active-role');
+      } else {
+        item.classList.remove('active-role');
+      }
+    });
+
+    showSoapToast("🐾 Pet Parent Mode: Highlighting home telemetry tools, Before & After recovery evidence, and Citizen Observatory.");
+  } else {
+    if (scientistBtn) scientistBtn.classList.add('active');
+    if (caregiverBtn) caregiverBtn.classList.remove('active');
+    if (drawerScientistBtn) drawerScientistBtn.classList.add('active');
+    if (drawerCaregiverBtn) drawerCaregiverBtn.classList.remove('active');
+
+    navItems.forEach(item => {
+      const itemRole = item.dataset.for;
+      if (itemRole === 'scientist' || itemRole === 'all') {
+        item.classList.add('active-role');
+      } else {
+        item.classList.remove('active-role');
+      }
+    });
+
+    showSoapToast("🔬 Scientist / Clinician Mode: Highlighting FGS/DISHA action units, VetSafe-Bench ontology, and Clinical SOAP export.");
+  }
+}
+
+// Mobile Menu Navigation Handlers
+function toggleMobileMenu() {
+  const btn = document.getElementById('mobileMenuBtn');
+  const drawer = document.getElementById('mobileDrawer');
+  if (btn && drawer) {
+    btn.classList.toggle('open');
+    drawer.classList.toggle('open');
+  }
+}
+
+function closeMobileMenu() {
+  const btn = document.getElementById('mobileMenuBtn');
+  const drawer = document.getElementById('mobileDrawer');
+  if (btn && drawer) {
+    btn.classList.remove('open');
+    drawer.classList.remove('open');
+  }
+}
+
 function displayResults(concernType) {
   const data = clinicalKnowledgeBase[concernType] || clinicalKnowledgeBase['grimace-posture'] || clinicalKnowledgeBase.derm;
 
