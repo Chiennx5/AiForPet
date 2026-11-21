@@ -861,3 +861,30 @@ function copyPaperBibtex() {
     prompt("Copy BibTeX Citation:", paper.bibtex);
   }
 }
+
+// BENCHMARK DATASET SCHEMA MODAL HANDLERS
+function openBenchmarkSchemaModal() {
+  const modal = document.getElementById('benchmarkModal');
+  if (modal) {
+    modal.classList.add('active');
+    if (typeof document !== 'undefined' && document.body) {
+      document.body.style.overflow = 'hidden';
+    }
+  }
+}
+
+function closeBenchmarkSchemaModal() {
+  const modal = document.getElementById('benchmarkModal');
+  if (modal) {
+    modal.classList.remove('active');
+    if (typeof document !== 'undefined' && document.body) {
+      document.body.style.overflow = '';
+    }
+  }
+}
+
+function closeBenchmarkSchemaModalOnOutsideClick(event) {
+  if (event && event.target && event.target.id === 'benchmarkModal') {
+    closeBenchmarkSchemaModal();
+  }
+}

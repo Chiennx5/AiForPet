@@ -3197,5 +3197,128 @@ body {
   }
 }
 
+/* ==========================================================================
+   ACADEMIC CREDENTIALS & BENCHMARK SCHEMA MODAL ENHANCEMENTS
+   ========================================================================== */
+
+.open-science-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.doi-pill {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 0.76rem;
+  background: rgba(14, 165, 233, 0.12);
+  color: #38bdf8;
+  border: 1px solid rgba(14, 165, 233, 0.3);
+  padding: 5px 10px;
+  border-radius: 6px;
+  letter-spacing: 0.3px;
+}
+
+.founder-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.founder-badge-row h4 {
+  margin-bottom: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.orcid-pill {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(166, 206, 57, 0.12);
+  color: #a6ce39;
+  border: 1px solid rgba(166, 206, 57, 0.35);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.orcid-pill:hover {
+  background: rgba(166, 206, 57, 0.22);
+  border-color: #a6ce39;
+  transform: translateY(-1px);
+}
+
+.affiliation-text {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  margin: 4px 0 8px;
+}
+
+.affiliation-text strong {
+  color: #38bdf8;
+}
+
+.founder-credentials-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 14px;
+}
+
+.cred-pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.05);
+  color: #cbd5e1;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.founder-links .orcid-link {
+  color: #a6ce39;
+  font-weight: 600;
+}
+
+.founder-links .gh-link {
+  color: #38bdf8;
+  font-weight: 600;
+}
+
+.benchmark-modal-card {
+  max-width: 900px;
+}
+
+.code-block-viewer {
+  background: #050811;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 8px;
+  padding: 16px;
+  margin: 12px 0 16px;
+  overflow-x: auto;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.code-block-viewer pre {
+  margin: 0;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: #7dd3fc;
+}
+
+.code-block-viewer code {
+  font-family: inherit;
+  color: inherit;
+}
+
+
 
 
