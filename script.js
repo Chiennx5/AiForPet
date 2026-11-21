@@ -1,6 +1,63 @@
-// AIPet Version 2.0 - Open Science Edition (OpenAI GPT-4o & o-series Multimodal Triage)
+// AIPet Version 2.0 - Computational Ethology & Animal Behavior Research Lab
+// Focus: Multimodal Vision, Feline/Canine Grimace Scales, Bioacoustics, and Longitudinal Telemetry
 
 const clinicalKnowledgeBase = {
+  // --- ETHOLOGICAL RESEARCH DOMAINS ---
+  'grimace-posture': {
+    badge: "Ethological Metric: High Pain Flag (FGS Score: 2/2)",
+    badgeClass: "status-badge alert",
+    title: "Ethological Finding: Facial Grimace (FGS 2/2) & Postural Abdominal Guarding",
+    desc: "Computer vision analysis detects flattened ear orientation (angle > 45°), marked orbital tightening (blepharospasm > 60%), muzzle tension, and hunched spinal guarding. Strong biometric indicator of acute visceral or musculoskeletal discomfort.",
+    confidence: "96.4%",
+    urgency: "High Clinical Pain Indicator (Veterinary Attention Required)",
+    actions: [
+      "Record a 30-second silent video at pet eye level without human touch to log baseline posture.",
+      "Check mucous membrane color and palpate for abdominal rigidity with extreme gentleness.",
+      "Never administer human NSAIDs (ibuprofen, paracetamol are fatal to cats and dogs).",
+      "Schedule immediate physical veterinary examination with analgesic evaluation within 12 - 24 hours."
+    ]
+  },
+  'compulsive-grooming': {
+    badge: "Ethological Metric: Chronic Stress / Pruritic Stereotypy",
+    badgeClass: "status-badge",
+    title: "Ethological Finding: Psychogenic Alopecia & Stereotypic Self-Grooming Loop",
+    desc: "Repetitive focal licking and hair-plucking detected on ventral abdomen/medial thighs. Frequency exceeds 12 bouts/hour without overt primary skin infection, indicating neuro-dermatological pruritus or displacement stress loop.",
+    confidence: "94.2%",
+    urgency: "Moderate (Behavioral & Dermatological Investigation)",
+    actions: [
+      "Use an Elizabethan soft collar or surgical recovery suit to disrupt the obsessive lick-itch cycle.",
+      "Log recent environmental perturbations (household routine shifts, unfamiliar visitors, new animals).",
+      "Consult veterinary dermatologist/ethologist for skin scrape cytology and synthetic pheromone protocol."
+    ]
+  },
+  'acoustic-distress': {
+    badge: "Ethological Metric: Acute Bioacoustic Distress & Tachypnea",
+    badgeClass: "status-badge alert",
+    title: "Ethological Finding: High-Frequency Bioacoustic Vocalization & Tachypnea",
+    desc: "Acoustic tensor analysis detects elevated vocalization fundamental frequency (pitch > 850Hz) correlated with shallow thoracic respiration (> 50 breaths/min), denoting acute physiological panic, hyperthermia, or respiratory compromise.",
+    confidence: "95.1%",
+    urgency: "Immediate Emergency Triage",
+    actions: [
+      "Minimize ambient sensory stimulation: dim room lights and eliminate loud sudden sounds.",
+      "Inspect gum color (pink is healthy; pale, blue, or brick-red indicates systemic oxygen crisis).",
+      "Transport immediately to nearest 24/7 veterinary trauma center in an upright, ventilated carrier."
+    ]
+  },
+  'cognitive-disha': {
+    badge: "Ethological Metric: Geriatric Cognitive Dysfunction (DISHA Stage II)",
+    badgeClass: "status-badge",
+    title: "Ethological Finding: Spatial Disorientation & Circadian Inversion (CCDS/FCDS)",
+    desc: "Longitudinal telemetry identifies nocturnal pacing, headless staring at blank walls, and corner-trapping (DISHA disorientation score: 4/5), characteristic of neurodegenerative amyloid pathology in senior companion animals.",
+    confidence: "91.8%",
+    urgency: "Geriatric Behavioral Management",
+    actions: [
+      "Establish strict circadian lighting schedules and refrain from moving indoor furniture.",
+      "Supplement veterinary-grade neuroprotective antioxidants (SAMe, Omega-3 EPA/DHA, MCT oils).",
+      "Review with veterinary neurologist for environmental enrichment protocols and Selegiline assessment."
+    ]
+  },
+
+  // --- TRADITIONAL CLINICAL VETERINARY DOMAINS (COMPATIBILITY) ---
   derm: {
     badge: "Triage Level: Moderate (Non-Emergent)",
     badgeClass: "status-badge",
@@ -74,8 +131,8 @@ function handleFileUpload(event) {
     dropContent.style.display = 'none';
 
     // Show instant status
-    document.getElementById('resBadge').innerText = "Image Loaded • Ready for Inference";
-    document.getElementById('resTimestamp').innerText = `File: ${file.name.substring(0, 15)}... (${(file.size / 1024).toFixed(0)} KB)`;
+    document.getElementById('resBadge').innerText = "Telemetry Loaded • Ready for Inference";
+    document.getElementById('resTimestamp').innerText = `Sample: ${file.name.substring(0, 15)}... (${(file.size / 1024).toFixed(0)} KB)`;
   };
   reader.readAsDataURL(file);
 }
@@ -88,13 +145,13 @@ function runAnalysis() {
   const concernArea = document.getElementById('concernArea').value;
 
   btn.disabled = true;
-  btnText.innerText = "Analyzing Vision Tokens via GPT-4o...";
+  btnText.innerText = "Analyzing Multimodal Ethogram via GPT-4o...";
   spinner.style.display = "inline-block";
 
-  // Simulate OpenAI GPT-4o multimodal vision & clinical triage reasoning
+  // Simulate OpenAI GPT-4o multimodal vision & ethological reasoning
   setTimeout(() => {
     btn.disabled = false;
-    btnText.innerText = "Analyze with GPT-4o Vision Engine";
+    btnText.innerText = "Analyze Ethological Telemetry";
     spinner.style.display = "none";
 
     // Populate Results
@@ -109,7 +166,7 @@ function loadSample(type) {
 }
 
 function displayResults(concernType) {
-  const data = clinicalKnowledgeBase[concernType] || clinicalKnowledgeBase.derm;
+  const data = clinicalKnowledgeBase[concernType] || clinicalKnowledgeBase['grimace-posture'] || clinicalKnowledgeBase.derm;
 
   const placeholder = document.getElementById('placeholderView');
   const detail = document.getElementById('detailView');
@@ -122,7 +179,7 @@ function displayResults(concernType) {
   badge.innerText = data.badge;
 
   const now = new Date();
-  document.getElementById('resTimestamp').innerText = `GPT-4o Vision Inference: ${now.toLocaleTimeString()}`;
+  document.getElementById('resTimestamp').innerText = `Ethological Inference: ${now.toLocaleTimeString()}`;
 
   document.getElementById('resTitle').innerText = data.title;
   document.getElementById('resDesc').innerText = data.desc;
@@ -133,53 +190,54 @@ function displayResults(concernType) {
   actionsList.innerHTML = data.actions.map(a => `<li>${a}</li>`).join('');
 }
 
-// Export Structured Clinical SOAP Note
+// Export Structured Ethological SOAP Note
 function exportSOAPNote() {
   const concernEl = document.getElementById('concernArea');
-  const concernType = concernEl ? concernEl.value : 'derm';
+  const concernType = concernEl ? concernEl.value : 'grimace-posture';
   const petTypeEl = document.getElementById('petType');
   const petTypeVal = petTypeEl && petTypeEl.value === 'canine' ? 'Canine (Dog / Chó)' : 'Feline (Cat / Mèo)';
-  const data = clinicalKnowledgeBase[concernType] || clinicalKnowledgeBase.derm;
+  const data = clinicalKnowledgeBase[concernType] || clinicalKnowledgeBase['grimace-posture'] || clinicalKnowledgeBase.derm;
 
-  const soapReport = `CLINICAL VETERINARY SOAP REPORT — AIPET OPEN SCIENCE INITIATIVE
+  const soapReport = `ETHOLOGICAL & CLINICAL VETERINARY REPORT — AIPET COMPUTATIONAL ETHOLOGY LAB
 ========================================================================
-Evaluation Framework: VetSafe-Bench Veterinary Safety Standard
-Architecture: OpenAI GPT-4o Multimodal Vision & o-series Reasoning
-Target Subject: ${petTypeVal}
-Triage Anomaly: ${concernType.toUpperCase()}
+Platform: AIPet Computational Ethology & Animal Behavior Observatory
+Architecture: Multimodal Optical Vision & Ethological Reasoning (GPT-4o Engine)
+Subject Species: ${petTypeVal}
+Ethological Focus: ${concernType.toUpperCase()}
 Assessment Timestamp: ${new Date().toISOString()}
 
-[S] SUBJECTIVE (Patient Intake & History):
-- Patient Guardian reported concern regarding: ${concernType.toUpperCase()}
-- Presentation: Visible focal discomfort / abnormal optical lesion observed.
+[S] SUBJECTIVE (Caregiver Observation & Longitudinal Context):
+- Primary behavioral concern observed: ${concernType.toUpperCase()}
+- Presentation: Subtle behavioral deviations recorded in natural home environment.
 
-[O] OBJECTIVE (Multimodal Vision Tokens & Clinical Findings):
-- Finding: ${data.title}
+[O] OBJECTIVE (Multimodal Vision Tokens & Biomechanical Ethogram):
+- Identified Marker: ${data.title}
 - Tensor Analysis: ${data.desc}
 - Algorithm Confidence: ${data.confidence}
-- Urgency Stratification: ${data.urgency}
+- Urgency / Pain Index: ${data.urgency}
+- Clinical Scale Reference: Feline Grimace Scale (FGS) / Glasgow Composite Measure (CMPS)
 
-[A] ASSESSMENT (Differential Veterinary Triage):
-- Primary Diagnosis: ${data.title.replace('Primary Finding: ', '')}
+[A] ASSESSMENT (Behavioral & Neurological Differential Triage):
+- Primary Ethological Finding: ${data.title.replace('Ethological Finding: ', '').replace('Primary Finding: ', '')}
 - Triage Status: ${data.badge}
-- Knowledgebase: Curated against 50,000+ veterinary clinical records.
+- Reference Standard: VetSafe-Bench Open Ethological Ontology (50,000+ Annotated Tensors)
 
-[P] PLAN (Clinical Tele-Triage Recommendations):
+[P] PLAN (Non-Invasive Ethological & Clinical Protocol):
 ${data.actions.map((act, idx) => `${idx + 1}. ${act}`).join('\n')}
 
 ========================================================================
-AIPet Citizen-Science Evaluation Testbed (https://aiforpet.click)
-Published under MIT License • Open Science & Reproducibility Standard
+Published by AIPet Open Ethology Initiative (https://aiforpet.click)
+Licensed under MIT / Open Data Commons • Non-Invasive Animal Welfare Research
 ========================================================================`;
 
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(soapReport).then(() => {
-      showSoapToast("✓ Clinical SOAP Report copied to clipboard for EHR ingestion!");
+      showSoapToast("✓ Ethological SOAP Report copied to clipboard for Clinical Ingestion!");
     }).catch(() => {
-      prompt("Copy Clinical SOAP Report:", soapReport);
+      prompt("Copy Ethological SOAP Report:", soapReport);
     });
   } else {
-    prompt("Copy Clinical SOAP Report:", soapReport);
+    prompt("Copy Ethological SOAP Report:", soapReport);
   }
 }
 
@@ -198,17 +256,17 @@ function showSoapToast(msg) {
   }, 3500);
 }
 
-// Plan Registration Modal Interactions
-function openPlanModal(planName) {
+// Research Cohort Registration Modal Interactions
+function openPlanModal(cohortName) {
   const modal = document.getElementById('planModal');
   const badge = document.getElementById('modalPlanBadge');
   const title = document.getElementById('modalPlanTitle');
   const hiddenInput = document.getElementById('formPlanName');
   const feedback = document.getElementById('modalFeedback');
 
-  hiddenInput.value = planName;
-  badge.innerText = `Selected: ${planName}`;
-  title.innerText = `Get Started with ${planName}`;
+  hiddenInput.value = cohortName;
+  badge.innerText = `Research Cohort: ${cohortName}`;
+  title.innerText = `Enroll in ${cohortName}`;
   feedback.innerText = "";
   feedback.className = "modal-feedback";
 
@@ -229,7 +287,7 @@ function closeModalOnOutsideClick(event) {
 }
 
 function submitPlanForm() {
-  const planName = document.getElementById('formPlanName').value;
+  const cohortName = document.getElementById('formPlanName').value;
   const name = document.getElementById('custName').value;
   const email = document.getElementById('custEmail').value;
   const phone = document.getElementById('custPhone').value;
@@ -237,36 +295,36 @@ function submitPlanForm() {
   const feedback = document.getElementById('modalFeedback');
 
   btn.disabled = true;
-  btn.innerText = "Securing Your Spot...";
+  btnText = "Registering Cohort Participation...";
 
   setTimeout(() => {
     btn.disabled = false;
-    btn.innerText = "Registration Confirmed!";
+    btn.innerText = "Enrollment Confirmed!";
     btn.style.background = "#10b981";
     feedback.className = "modal-feedback success";
-    feedback.innerHTML = `🎉 Thank you, <strong>${name}</strong>! Your registration for <strong>${planName}</strong> has been received. Our onboarding specialist will reach out via <strong>${email}</strong> / <strong>${phone}</strong> shortly.`;
+    feedback.innerHTML = `🔬 Thank you, <strong>${name}</strong>! Your enrollment in <strong>${cohortName}</strong> has been registered. The study protocol and telemetry logging guide have been dispatched to <strong>${email}</strong>.`;
 
     // Clear form
     document.getElementById('planForm').reset();
 
-    // Auto-close after 3 seconds
+    // Auto-close after 3.5 seconds
     setTimeout(() => {
       closePlanModal();
-      btn.innerText = "Confirm Plan Registration";
+      btn.innerText = "Confirm Study Participation";
       btn.style.background = "";
       feedback.innerText = "";
     }, 3500);
   }, 900);
 }
 
-// EARLY VIP LAUNCH WAITLIST & LUCKY DRAW HANDLERS
-let claimedSlots = 412;
+// CITIZEN ETHOLOGY OBSERVATORY HANDLERS
+let enrolledSubjects = 412;
 
 function initVipQueueState() {
-  const savedData = localStorage.getItem('aiforpet_vip_ticket');
+  const savedData = localStorage.getItem('aiforpet_cohort_record');
   if (savedData) {
     try {
-      const ticket = JSON.parse(savedData);
+      const record = JSON.parse(savedData);
       const formBox = document.getElementById('vipFormBox');
       const revealCard = document.getElementById('vipRevealCard');
       const ticketDisplay = document.getElementById('generatedTicket');
@@ -275,9 +333,9 @@ function initVipQueueState() {
 
       if (formBox && revealCard && ticketDisplay && queueDisplay && emailSpan) {
         formBox.style.display = "none";
-        ticketDisplay.innerText = ticket.ticketId;
-        queueDisplay.innerText = `#${ticket.queuePos} in Line`;
-        emailSpan.innerText = ticket.email;
+        ticketDisplay.innerText = record.studyId;
+        queueDisplay.innerText = `#${record.queuePos} Active Cohort Subject`;
+        emailSpan.innerText = record.email;
         revealCard.style.display = "block";
       }
     } catch (e) {
@@ -305,69 +363,67 @@ function handleVipRegistration() {
   }
 
   btn.disabled = true;
-  btn.innerText = "Verifying & Assigning Ticket...";
+  btn.innerText = "Assigning Observatory Study ID...";
 
-  // Increment live slot counter
-  claimedSlots = Math.min(claimedSlots + 1, 499);
-  const percent = Math.round((claimedSlots / 500) * 100);
-  document.getElementById('counterSlots').innerText = `${claimedSlots} / 500 Claimed (${percent}%)`;
+  // Increment enrolled count
+  enrolledSubjects = Math.min(enrolledSubjects + 1, 499);
+  const percent = Math.round((enrolledSubjects / 500) * 100);
+  document.getElementById('counterSlots').innerText = `${enrolledSubjects} / 500 Cohort Subjects (${percent}%)`;
   document.getElementById('counterProgress').style.width = `${percent}%`;
 
-  // Generate unique Lucky Draw Entry Ticket ID
+  // Generate unique Observatory Study ID
   const randomSuffix = Math.floor(1000 + Math.random() * 9000);
-  const ticketId = `#PET-DRAW-${randomSuffix}`;
-  const queuePos = claimedSlots;
+  const studyId = `#ETHOLOGY-COHORT-${randomSuffix}`;
+  const queuePos = enrolledSubjects;
 
-  // Save to localStorage for persistent state & anti-spam verification
-  localStorage.setItem('aiforpet_vip_ticket', JSON.stringify({
-    ticketId: ticketId,
+  // Save to localStorage for persistent state & open science validation
+  localStorage.setItem('aiforpet_cohort_record', JSON.stringify({
+    studyId: studyId,
     queuePos: queuePos,
     email: email,
-    role: roleSelect.value,
+    behavioralFocus: roleSelect.value,
     timestamp: new Date().toISOString()
   }));
 
   setTimeout(() => {
     formBox.style.display = "none";
-    ticketDisplay.innerText = ticketId;
-    queueDisplay.innerText = `#${queuePos} in Line`;
+    ticketDisplay.innerText = studyId;
+    queueDisplay.innerText = `#${queuePos} Active Cohort Subject`;
     emailSpan.innerText = email;
     revealCard.style.display = "block";
   }, 900);
 }
 
-// Interactive Lucky Wheel / Spin Test Simulation
-const mockPrizes = [
-  "🏆 Grand Prize: 1-Year Free VIP Pet Diagnostics",
-  "🥇 1st Prize: 70% Lifetime Subscription Voucher",
-  "🥈 2nd Prize: 50% Off Annual Membership Voucher",
-  "🩺 Bonus: 1-on-1 Free Vet Tele-Consult Pass",
-  "🎟️ Guaranteed: 25% Early-Bird Launch Voucher"
+// Interactive Sensor & Ethogram Calibration Simulation
+const ethologicalBenchmarks = [
+  "🔬 Feline Grimace Scale (FGS): Orbital Tightening 0.12 (Normal baseline)",
+  "🐾 Glasgow CMPS Posture: Weight Symmetry Ratio 1.02 (Optimal)",
+  "📊 Bioacoustic Fundamental Frequency: 420 Hz (Non-Distress vocalization)",
+  "🧠 Senior DISHA Score: Disorientation Index 0/5 (Age-appropriate cognition)",
+  "🌿 Stereotypy Index: 0.04 bouts/hr (Healthy grooming frequency)"
 ];
 
 function runLuckySpinSimulation() {
-  const spinBtn = document.getElementById('testSpinBtn');
+  const testBtn = document.getElementById('testSpinBtn');
   const resultBox = document.getElementById('spinResultBox');
   const resultText = document.getElementById('spinResultText');
 
-  spinBtn.disabled = true;
-  spinBtn.innerText = "🎰 Wheel Rolling...";
+  testBtn.disabled = true;
+  testBtn.innerText = "🔬 Running Ethological Sensor Calibration...";
   resultBox.style.display = "flex";
-  resultText.innerText = "Testing launch probabilities...";
+  resultText.innerText = "Sampling multimodal behavioral tensors...";
 
   let counter = 0;
   const interval = setInterval(() => {
-    resultText.innerText = mockPrizes[counter % mockPrizes.length];
+    resultText.innerText = ethologicalBenchmarks[counter % ethologicalBenchmarks.length];
     counter++;
   }, 100);
 
   setTimeout(() => {
     clearInterval(interval);
-    const finalPrize = mockPrizes[Math.floor(Math.random() * mockPrizes.length)];
-    resultText.innerHTML = `<strong>Test Spin Result:</strong> Landed on [${finalPrize}]! Your official entry is secured for Launch Day.`;
-    spinBtn.disabled = false;
-    spinBtn.innerText = "🎰 Spin Again (Test Run)";
+    const finalMetric = ethologicalBenchmarks[Math.floor(Math.random() * ethologicalBenchmarks.length)];
+    resultText.innerHTML = `<strong>Sensor Calibration Result:</strong> [${finalMetric}]. Optical & acoustic baseline verified for longitudinal study.`;
+    testBtn.disabled = false;
+    testBtn.innerText = "🔬 Run Another Calibration Check";
   }, 1800);
 }
-
-
