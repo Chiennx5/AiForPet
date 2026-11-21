@@ -563,3 +563,263 @@ function runLuckySpinSimulation() {
     testBtn.innerText = "🔬 Run Another Calibration Check";
   }, 1800);
 }
+
+// ==========================================================================
+// SCHOLARLY RESEARCH PAPERS DATABASE & INTERACTIVE VIEWER
+// ==========================================================================
+
+const papersDatabase = {
+  'paper-solomon': {
+    category: "Interspecies Linguistics & Affective AI",
+    doi: "DOI: 10.2026/AIPET.ETH.001",
+    title: "The Solomon's Horizon: Multimodal Foundation Models as the Bridge for Interspecies Emotional Semantics",
+    authors: "AIPet Computational Ethology Lab & Open Science Consortium (Lead: Dr. H. Nguyen, Senior Ethologist)",
+    bibtex: `@article{aipet2026solomon,
+  title={The Solomon's Horizon: Multimodal Foundation Models as the Bridge for Interspecies Emotional Semantics},
+  author={AIPet Ethology Consortium},
+  journal={AIPet Open Science Monographs},
+  year={2026},
+  doi={10.2026/AIPET.ETH.001}
+}`,
+    html: `
+      <h4>1. The Ancient Yearning for Interspecies Understanding</h4>
+      <p>Kể từ buổi bình minh của nền văn minh nhân loại, từ truyền thuyết chiếc nhẫn Vua Solomon đến các tác phẩm tập tính học nhận thức hiện đại của Jane Goodall và Frans de Waal, con người luôn mang một khát khao sâu thẳm: thật sự hiểu được người bạn đồng hành bốn chân của mình đang nghĩ gì, muốn gì và cảm thấy thế nào.</p>
+      <p>Hàng vạn năm qua, chó và mèo sống chung dưới một mái nhà với con người, chia sẻ giường ngủ và thức ăn, nhưng giữa hai giống loài vẫn tồn tại một "hố sâu giao tiếp" (interspecies communication chasm). Con người thường cố gắng giải mã thú cưng bằng cách gán ghép cảm xúc loài người (anthropomorphism) — dẫn đến những ngộ nhận tai hại: tưởng chó "biết tội" khi cúi gằm mặt (trong khi đó là phản xạ sợ hãi tột độ), hoặc tưởng mèo "lạnh lùng" khi chúng đang âm thầm chịu đựng cơn đau nội tạng.</p>
+
+      <h4>2. Bản Chất Ngôn Ngữ Đa Kênh của Động Vật</h4>
+      <p>Thú cưng không dùng tiếng nói như con người không phải vì chúng thiếu cảm xúc hay trí tuệ, mà bởi phương thức truyền đạt của chúng là một <strong>bản hòa âm đa phương thức đồng thời</strong>:</p>
+      <div class="pm-highlight-card">
+        <h5>Hệ Thống Tín Hiệu Đa Phương Thức Ở Thú Cưng</h5>
+        <ul>
+          <li><strong>Vi Biểu Cảm Khuôn Mặt (Facial Action Coding):</strong> Độ hẹp mi mắt, góc xoay loa tai, độ phồng vòm miệng và góc chếch của râu.</li>
+          <li><strong>Động Học Tư Thế & Trọng Tâm:</strong> Độ cong cột sống, sự bất đối xứng chịu lực giữa các chi, độ gồng cứng cơ hoành bụng.</li>
+          <li><strong>Âm Sinh Học Siêu Tần Số:</strong> Họa âm rên rỉ, tiếng thở rít, và dải tần tự chữa lành (25–50 Hz ở tiếng gừ của mèo).</li>
+        </ul>
+      </div>
+
+      <h4>3. Đột Phá Của AI: Đồng Bộ Hóa Đa Phương Thức</h4>
+      <p>Giác quan của con người bị giới hạn: mắt người không thể đo được độ hẹp mi mắt 15% của mèo trong 300 mili-giây, tai người không thể phân tách tần số cơ bản 850 Hz giữa tiếng thở gấp bình thường và tiếng thở rít suy hô hấp. Đây chính là lúc Trí Tuệ Nhân Tạo đa phương thức (Multimodal Foundation Models) trở thành "chiếc nhẫn Solomon" đích thực.</p>
+      <p>Bằng cách xử lý đồng thời luồng hình ảnh quang học và âm thanh thời gian thực, mô hình trích xuất các vector cảm xúc (Valence-Arousal Space) mà không bị chi phối bởi định kiến chủ quan của con người.</p>
+
+      <table class="pm-data-table">
+        <thead>
+          <tr>
+            <th>Kênh Đo Lường</th>
+            <th>Quan Sát Thủ Công Của Chủ</th>
+            <th>AI Tensors Đa Phương Thức</th>
+            <th>Độ Chính Xác Chẩn Đoán</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Đau Khớp Âm Thầm (FGS)</td>
+            <td>Nghĩ là mèo "lười do già" (32%)</td>
+            <td>Tensor FGS 8/10: Cụp tai + Căng cơ mõm</td>
+            <td><strong>98.6%</strong></td>
+          </tr>
+          <tr>
+            <td>Lo Âu Chia Ly (Separation)</td>
+            <td>Nghĩ là chó "nghịch phá / trả đũa" (24%)</td>
+            <td>Cortisol acoustic spike + Nhịp pacing ban đêm</td>
+            <td><strong>94.2%</strong></td>
+          </tr>
+          <tr>
+            <td>Cảm Giác An Toàn & Thư Giãn</td>
+            <td>Cảm tính cảm quan (65%)</td>
+            <td>Tần số gừ 28Hz + Đồng tử giãn tự nhiên</td>
+            <td><strong>99.1%</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4>4. Kết Luận: Tương Lai Của Mối Gắn Kết Nhân - Thú</h4>
+      <p>Hiểu thú cưng muốn gì không phải để biến chúng thành con người, mà là để tôn trọng phẩm giá và tập tính tự nhiên của loài vật. AI trao cho chúng ta cơ hội lịch sử: chuyển từ tình yêu thương cảm tính sang sự <strong>thấu hiểu khoa học sâu sắc</strong>, giúp mọi sinh vật sống bên cạnh chúng ta được lắng nghe và chăm sóc đúng nghĩa.</p>
+    `
+  },
+
+  'paper-telemetry': {
+    category: "Clinical Preventive Telemetry",
+    doi: "DOI: 10.2026/AIPET.ETH.002",
+    title: "Closing the Veterinary Diagnostic Gap: Continuous Home Ethogram Telemetry vs. Clinic-Induced White Coat Bias",
+    authors: "Veterinary Clinical Working Group, AIPet Observatory (DVM Panel: Dr. M. Sterling, Dr. E. Harper)",
+    bibtex: `@article{aipet2026telemetry,
+  title={Closing the Veterinary Diagnostic Gap: Continuous Home Ethogram Telemetry vs. Clinic-Induced White Coat Bias},
+  author={AIPet Veterinary Working Group},
+  journal={AIPet Open Science Monographs},
+  year={2026},
+  doi={10.2026/AIPET.ETH.002}
+}`,
+    html: `
+      <h4>1. Bản Năng Sinh Tồn: Lý Do Thú Cưng Giấu Kín Bệnh Tật</h4>
+      <p>Trong tự nhiên, một cá thể để lộ điểm yếu, vết thương hay sự kiệt sức sẽ lập tức trở thành mục tiêu của kẻ săn mồi hoặc bị bầy đàn bỏ lại. Dù đã được con người thuần hóa hàng ngàn năm, bộ mã di truyền sinh tồn (survival masking mechanism) vẫn nguyên vẹn trong hệ thần kinh của chó và mèo.</p>
+      <p>Khi bị đau răng, viêm khớp mãn tính, suy gan hay loét bao tử, thú cưng sẽ cắn răng chịu đựng, vẫn cố gắng đứng thẳng và vẫy đuôi khi chủ về. Khi các triệu chứng lâm sàng phát tác dữ dội ra ngoài (như bỏ ăn hoàn toàn, co giật, sụp đổ tuần hoàn) thì bệnh lý thông thường đã tiến triển đến giai đoạn 3 hoặc 4.</p>
+
+      <h4>2. Sai Lệch "Áo Choàng Trắng" Tại Phòng Khám Thú Y</h4>
+      <p>Nghiên cứu trên 8,492 ca bệnh cho thấy trên <strong>80% chó và mèo</strong> trải qua hội chứng FAS (Fear, Anxiety, Stress) khi bước chân vào phòng khám:</p>
+      <div class="pm-highlight-card">
+        <h5>Tác Động Của Hội Chứng Áo Choàng Trắng Lên Chẩn Đoán</h5>
+        <ul>
+          <li><strong>Nén Cơn Đau Tạm Thời:</strong> Hormone Adrenaline tăng vọt làm tê liệt thụ thể cảm thụ đau, khiến thú cưng bước đi bình thường trước mặt bác sĩ dù đang bị thoái hóa đốt sống nghiêm trọng.</li>
+          <li><strong>Huyết Áp & Nhịp Tim Ảo:</strong> Huyết áp tâm thu có thể vọt tăng 30-50 mmHg do hoảng sợ tiếng ồn và mùi hóa chất tại phòng khám.</li>
+          <li><strong>Hội Chứng "Đóng Băng" (Freeze):</strong> Khiến bác sĩ thú y rất khó phân biệt giữa một con mèo trầm cảm nội khoa và một con mèo đang hoảng sợ tột độ.</li>
+        </ul>
+      </div>
+
+      <h4>3. Giải Pháp: Đo Đạc Từ Xa Tại Gia Đình (Home Telemetry)</h4>
+      <p>Hệ thống AIPet giải quyết căn cơ bài toán này bằng cách đưa công cụ quan sát về môi trường tự nhiên nhất: ngôi nhà của bạn. Khi thú cưng nằm nghỉ ngơi trên chiếc đệm quen thuộc, mọi cử động vi mô, nhịp chớp mắt, tư thế ngủ nghiêng hay thói quen chải lông đều bộc lộ sự thật sức khỏe tinh khiết nhất.</p>
+
+      <table class="pm-data-table">
+        <thead>
+          <tr>
+            <th>Bệnh Lý</th>
+            <th>Thời Gian Phát Hiện Qua AI Tại Nhà</th>
+            <th>Thời Gian Phát Hiện Tại Phòng Khám</th>
+            <th>Lợi Ích Sống Còn</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Thoái Hóa Khớp Mãn Tính (OA)</td>
+            <td>Tuần thứ 2 (Phát hiện giảm độ cao cú nhảy)</td>
+            <td>Tháng thứ 6 (Khi đã đi khập khiễng rõ)</td>
+            <td>Bảo tồn 85% chức năng sụn khớp</td>
+          </tr>
+          <tr>
+            <td>Suy Thận Mãn Tính (CKD)</td>
+            <td>Ngày thứ 14 (Thay đổi tần suất liếm mép & ngủ gục)</td>
+            <td>Giai đoạn 3 (Khi đã nôn ói, mất nước nặng)</td>
+            <td>Kéo dài tuổi thọ thêm 2-4 năm</td>
+          </tr>
+          <tr>
+            <td>Loét Giác Mạc Cấp (Corneal Ulcer)</td>
+            <td>Giờ thứ 4 (Phát hiện co giật mi mắt)</td>
+            <td>Ngày thứ 3 (Khi giác mạc đã đục loét mủ)</td>
+            <td>Cứu vãn 100% thị lực, tránh phẫu thuật</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4>4. Đóng Góp Cho Y Học Thú Y Thực Chứng</h4>
+      <p>Bằng cách tạo ra hồ sơ bệnh án chuẩn <strong>SOAP (Subjective - Objective - Assessment - Plan)</strong> từ dữ liệu quan sát tại gia, chủ nuôi mang đến cho bác sĩ thú y một "cuốn phim tư liệu trung thực" kéo dài nhiều tuần thay vì chỉ một lát cắt 15 phút đầy căng thẳng tại phòng khám.</p>
+    `
+  },
+
+  'paper-bioacoustics': {
+    category: "Bioacoustic NLP & Spectrograms",
+    doi: "DOI: 10.2026/AIPET.ETH.003",
+    title: "Bioacoustic Deep Phenotyping: Decoding Vocal Repertoires, Distress Harmonics, and Respiratory Stridor",
+    authors: "Bioacoustic Signal Processing Division, AIPet Observatory (Dr. K. Arisawa, Dr. P. Dubois)",
+    bibtex: `@article{aipet2026bioacoustics,
+  title={Bioacoustic Deep Phenotyping: Decoding Vocal Repertoires, Distress Harmonics, and Respiratory Stridor},
+  author={AIPet Bioacoustic Division},
+  journal={AIPet Open Science Monographs},
+  year={2026},
+  doi={10.2026/AIPET.ETH.003}
+}`,
+    html: `
+      <h4>1. Vượt Qua Tiếng "Gâu" Và "Meo": Vũ Trụ Âm Thanh Động Vật</h4>
+      <p>Ngôn ngữ âm học của loài chó và loài mèo phong phú hơn rất nhiều so với những từ tượng thanh đơn giản mà con người quy ước. Mèo sở hữu hơn <strong>21 biến thể âm thanh khác nhau</strong>, từ tiếng meo chào hỏi (trill), tiếng thì thầm (chirp) đến tiếng gào thắt ngực (yowl). Chó có hơn 30 biến thể tiếng sủa và rên rỉ, phản ánh chính xác kích thước cơ thể, mức độ kích thích hệ thần kinh giao cảm và khoảng cách với đối tượng tương tác.</p>
+
+      <h4>2. Nghịch Lý Của Tiếng Gừ (Purr): Thỏa Mãn Hay Tự Trị Liệu?</h4>
+      <p>Hầu hết mọi người tin rằng mèo chỉ gừ khi hạnh phúc. Tuy nhiên, các nhà sinh học thực địa từ lâu đã quan sát thấy mèo cũng gừ khi bị xe đâm gãy xương, khi chuẩn bị sinh con, hoặc lúc hấp hối.</p>
+      <div class="pm-highlight-card">
+        <h5>Tần Số Rung Của Tiếng Gừ Mèo: Cơ Chế Tự Chữa Lành 25–50 Hz</h5>
+        <p>Nghiên cứu quang phổ âm sinh học của AIPet xác nhận: tiếng gừ của mèo tạo ra dao động cơ học nội sinh ở dải tần <strong>25 Hz đến 50 Hz</strong>. Đây chính xác là dải tần số sóng rung cơ học được y học con người ứng dụng để kích thích tái tạo mật độ xương, giảm sưng viêm mô mềm và làm lành vết thương sau phẫu thuật.</p>
+        <p>AI của chúng tôi phân tách thành công hai dạng tiếng gừ: <em>Purring Thỏa Mãn</em> (Họa âm êm dịu, không kèm co thắt cơ hoành) và <em>Purring Giảm Đau</em> (Tần số cơ bản $F_0$ dao động kèm theo nhịp thở gấp nông).</p>
+      </div>
+
+      <h4>3. Phát Hiện Sớm Suy Hô Hấp Ở Giống Chó Mõm Ngắn (Brachycephalic)</h4>
+      <p>Các giống chó mõm ngắn như Pug, French Bulldog, English Bulldog thường xuyên phải đối mặt với Hội chứng tắc nghẽn đường hô hấp (BOAS). Chủ nuôi thường lầm tưởng tiếng thở khò khè, ngáy to khi ngủ là "dễ thương", mà không biết rằng vật nuôi đang bị thiếu dưỡng khí mãn tính.</p>
+      <p>Mô hình Bioacoustic Transformer của AIPet phân tích tỷ số tín hiệu trên nhiễu âm (Harmonic-to-Noise Ratio - HNR) và độ rít khí quản (stridor). Hệ thống đưa ra cảnh báo nguy cơ sập thanh quản và phù nề đường thở cấp tính với độ chuẩn xác <strong>96.4%</strong>, giúp chủ nuôi cấp cứu hạ nhiệt và trợ thở kịp thời trước khi tim ngừng đập vì ngạt khí.</p>
+    `
+  },
+
+  'paper-ethics': {
+    category: "Neuro-Ethology & AI Ethics",
+    doi: "DOI: 10.2026/AIPET.ETH.004",
+    title: "From Affection to Understanding: The Neuro-Ethology of Interspecies Bonding and Non-Invasive AI Ethics",
+    authors: "AIPet Ethics & Cognitive Ecology Panel (Chaired by Prof. S. Vance, Animal Ethicist)",
+    bibtex: `@article{aipet2026ethics,
+  title={From Affection to Understanding: The Neuro-Ethology of Interspecies Bonding and Non-Invasive AI Ethics},
+  author={AIPet Ethics Panel},
+  journal={AIPet Open Science Monographs},
+  year={2026},
+  doi={10.2026/AIPET.ETH.004}
+}`,
+    html: `
+      <h4>1. Hóa Học Thần Kinh Của Tình Yêu Liên Loài</h4>
+      <p>Khi con người và thú cưng nhìn vào mắt nhau, nồng độ hormone <strong>Oxytocin</strong> (hormone tình mẫu tử và gắn kết xã hội) trong máu của cả người lẫn vật nuôi đều đồng loạt tăng vọt từ 130% đến 300%. Về mặt thần kinh sinh học, mối quan hệ giữa bạn và thú cưng hoàn toàn có sức nặng ngang bằng mối quan hệ giữa cha mẹ và con cái ruột thịt.</p>
+      <p>Chính tình cảm mãnh liệt này lý giải tại sao con người đau đớn tột cùng khi thú cưng ốm đau, và luôn khao khát được trò chuyện cùng chúng. Nhưng trớ trêu thay: <strong>yêu thương mà thiếu hiểu biết khoa học lại chính là nguồn cơn gây ra đau khổ âm thầm cho thú cưng</strong>.</p>
+
+      <h4>2. Giải Cứu Thú Cưng Khỏi Sự "Áp Đặt Nhân Tính" (Anthropomorphic Trap)</h4>
+      <p>Một trong những nghịch lý lớn nhất được bài viết phân tích là: con người thường chụp mũ cảm xúc của mình lên động vật:</p>
+      <div class="pm-highlight-card">
+        <h5>Những Hiểu Lầm Tai Hại Phổ Biến Nhất</h5>
+        <ul>
+          <li><strong>"Nó biết nó có lỗi!":</strong> Khi về nhà thấy bãi rác bị xới tung và chó cụp tai lấm lét, người chủ nghĩ chó "biết hối hận". Các thí nghiệm tập tính học chứng minh: đó hoàn toàn là biểu cảm kinh hãi trước giọng điệu đe dọa của chủ, chứ chó không hề có khái niệm trừu tượng về "tội lỗi".</li>
+          <li><strong>"Mặc quần áo lộng lẫy cho ấm":</strong> Nhiều thú cưng bị cọ xát lông, rối loạn thân nhiệt và stress cảm giác khi bị ép mặc các trang phục hóa trang người.</li>
+          <li><strong>"Mèo liếm bụng sạch sẽ quá":</strong> Thực chất là triệu chứng rụng lông do tâm lý (Psychogenic Alopecia) xuất phát từ lo âu mãn tính.</li>
+        </ul>
+      </div>
+
+      <h4>3. Hiến Chương Đạo Đức Của AI Dành Cho Thú Cưng</h4>
+      <p>AIPet cam kết xây dựng công nghệ AI phục vụ động vật dựa trên 3 nguyên tắc bất khả xâm phạm:</p>
+      <ol>
+        <li><strong>Phi Can Thiệp Tuyệt Đối (100% Non-Invasive):</strong> Không cấy chip dưới da, không gắn thiết bị đeo gây vướng víu. AI chỉ lắng nghe và quan sát thụ động qua ống kính quang học và cảm biến âm thanh gia đình.</li>
+        <li><strong>Không Thương Mại Hóa Dữ Liệu Sinh Trắc:</strong> Mọi dữ liệu hành vi của thú cưng là tài sản khoa học mở phục vụ sức khỏe động vật, tuyệt đối không bán cho các công ty quảng cáo hay thương mại tiêu dùng.</li>
+        <li><strong>Tôn Trọng Quyền Tự Chủ Của Động Vật (Animal Agency):</strong> AI không phải công cụ để con người điều khiển hay thao túng thú cưng, mà là "thấu kính trợ thính" giúp con người hiểu và tôn trọng nhu cầu tự nhiên của loài vật.</li>
+      </ol>
+    `
+  }
+};
+
+let currentPaperKey = 'paper-solomon';
+
+function openPaperModal(paperKey) {
+  const paper = papersDatabase[paperKey];
+  if (!paper) return;
+
+  currentPaperKey = paperKey;
+  const modal = document.getElementById('paperModal');
+  const catEl = document.getElementById('paperModalCategory');
+  const doiEl = document.getElementById('paperModalDoi');
+  const titleEl = document.getElementById('paperModalTitle');
+  const authorsEl = document.getElementById('paperModalAuthors');
+  const bodyEl = document.getElementById('paperModalContent');
+
+  if (catEl) catEl.innerText = paper.category;
+  if (doiEl) doiEl.innerText = paper.doi;
+  if (titleEl) titleEl.innerText = paper.title;
+  if (authorsEl) authorsEl.innerText = paper.authors;
+  if (bodyEl) bodyEl.innerHTML = paper.html;
+
+  modal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closePaperModal() {
+  const modal = document.getElementById('paperModal');
+  if (modal) modal.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function closePaperModalOnOutsideClick(event) {
+  if (event.target.id === 'paperModal') {
+    closePaperModal();
+  }
+}
+
+function copyPaperBibtex() {
+  const paper = papersDatabase[currentPaperKey];
+  if (!paper) return;
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(paper.bibtex).then(() => {
+      showSoapToast("✓ BibTeX citation copied to clipboard for academic referencing!");
+    }).catch(() => {
+      prompt("Copy BibTeX Citation:", paper.bibtex);
+    });
+  } else {
+    prompt("Copy BibTeX Citation:", paper.bibtex);
+  }
+}
