@@ -746,7 +746,7 @@
       body { background: white; color: black; }
       .app-header, .status-container, .visualizer-wrapper, .timer-display,
       .controls-area, .divider, .upload-box, .result-actions, .modal-overlay,
-      .post-record-card, .lock-overlay { display: none !important; }
+      .post-record-card, .lock-overlay, #auditAudioContainer, #momSavedNotice { display: none !important; }
       .mom-card { background: transparent !important; border: none !important; color: black !important; padding: 0 !important; }
       .markdown-body h1, .markdown-body h2, .markdown-body h3 { color: black !important; border-color: #ccc !important; }
     }
@@ -837,7 +837,7 @@
         </div>
       </div>
       <div style="display: flex; gap: 8px; align-items: center;">
-        <button id="btnLockApp" class="icon-btn" title="Khóa màn hình ngay" onclick="lockScreenNow()">
+        <button id="btnLockApp" class="icon-btn" title="Khóa màn hình ngay" onclick="lockScreenNow()" style="display: none;">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
             <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
@@ -902,6 +902,12 @@
           </div>
         </div>
 
+        <!-- Thông báo tự động lưu file local -->
+        <div id="recordSavedNotice" style="display: none; align-items: center; gap: 8px; font-size: 0.78rem; color: #10b981; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 8px; padding: 7px 12px; margin-bottom: 12px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          <span><b>Đã tự động lưu &amp; tải về máy local:</b> <i id="savedAudioNameHint"></i></span>
+        </div>
+
         <audio id="audioPlayback" controls class="audio-player"></audio>
 
         <div class="post-record-actions">
@@ -911,13 +917,23 @@
             </svg>
             <span>Xuất Biên Bản MOM Cuộc Họp</span>
           </button>
-          <button class="btn-secondary btn-sm" onclick="cancelAndRerecord()">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
-              <path d="M3 3v5h5"/>
-            </svg>
-            <span>Ghi âm lại</span>
-          </button>
+          <div style="display: flex; gap: 8px; width: 100%;">
+            <button class="btn-secondary btn-sm" style="flex: 1;" onclick="downloadCurrentAudio()" title="Tải file âm thanh về máy ngay để đối soát">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" x2="12" y1="15" y2="3"/>
+              </svg>
+              <span>Lưu file âm thanh</span>
+            </button>
+            <button class="btn-secondary btn-sm" style="flex: 1;" onclick="cancelAndRerecord()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                <path d="M3 3v5h5"/>
+              </svg>
+              <span>Ghi âm lại</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -927,15 +943,15 @@
       </div>
 
       <div class="upload-box">
-        <input type="file" id="audioFileInput" accept="audio/*,video/*" style="display: none;">
-        <button id="btnUpload" class="btn-secondary" onclick="document.getElementById('audioFileInput').click()">
+        <input type="file" id="audioFileInput" accept="audio/*,video/*,.m4a,.mp3,.wav,.aac,.ogg,.flac,.mp4,.mov,.m4v,audio/x-m4a,audio/m4a,audio/mp4" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; z-index: -1;">
+        <label for="audioFileInput" id="btnUpload" class="btn-secondary" style="cursor: pointer;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
             <polyline points="17 8 12 3 7 8"/>
             <line x1="12" x2="12" y1="3" y2="15"/>
           </svg>
-          <span>Chọn file Ghi âm / Video Teams sẵn có</span>
-        </button>
+          <span>Chọn file Ghi âm (.m4a, .mp3, .wav...) / Video Teams</span>
+        </label>
         <span id="selectedFileName" class="file-name-hint"></span>
       </div>
 
@@ -975,6 +991,14 @@
               </svg>
               <span>Tải .md</span>
             </button>
+            <button id="btnDownloadAudio" class="btn-action" title="Tải file âm thanh cuộc họp để đối soát" onclick="downloadCurrentAudio()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 18V5l12-2v13"/>
+                <circle cx="6" cy="18" r="3"/>
+                <circle cx="18" cy="16" r="3"/>
+              </svg>
+              <span>Tải âm thanh</span>
+            </button>
             <button id="btnPrint" class="btn-action" title="Xuất PDF / In ấn" onclick="printMOM()">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <polyline points="6 9 6 2 18 2 18 9"/>
@@ -995,6 +1019,21 @@
           </div>
         </div>
         <div id="momSavedNotice" style="display: none;"></div>
+        <!-- Audit Audio Player Container for Cross-Checking -->
+        <div id="auditAudioContainer" style="display: none; background: rgba(56, 189, 248, 0.05); border: 1px solid rgba(56, 189, 248, 0.22); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 6px;">
+            <span style="font-size: 0.82rem; font-weight: 600; color: #38bdf8; display: flex; align-items: center; gap: 6px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              <span>File âm thanh đối soát:</span>
+              <span id="auditAudioLabel" style="font-weight: 400; color: #94a3b8; font-size: 0.76rem;"></span>
+            </span>
+            <button type="button" class="btn-action" style="padding: 4px 10px; font-size: 0.76rem;" onclick="downloadCurrentAudio()">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+              <span>Tải file ghi âm</span>
+            </button>
+          </div>
+          <audio id="auditAudioPlayer" controls class="audio-player" style="margin-bottom: 0;"></audio>
+        </div>
         <div id="momOutput" class="mom-card markdown-body"></div>
       </section>
     </main>
@@ -1070,6 +1109,140 @@
 
     let pendingAudioBlob = null;
     let pendingMimeType = 'audio/webm';
+    let isDirectRecording = false;
+    let isAudioAutoSaved = false;
+
+    // IndexedDB Persistent Storage for Direct Recording Audit
+    const DB_NAME = 'MeetMOM_Storage';
+    const DB_VERSION = 1;
+    const STORE_NAME = 'audit_audio';
+
+    function openMomDB() {
+      return new Promise((resolve) => {
+        if (!window.indexedDB) return resolve(null);
+        try {
+          const req = indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+              db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        } catch (e) {
+          resolve(null);
+        }
+      });
+    }
+
+    async function saveAudioForAudit(blob, meta) {
+      try {
+        const db = await openMomDB();
+        if (!db) return false;
+        return new Promise((resolve) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          const store = tx.objectStore(STORE_NAME);
+          store.put({
+            id: 'last_meeting_audio',
+            blob: blob,
+            name: meta.filename,
+            displayDate: meta.displayDate,
+            mimeType: blob.type || 'audio/webm',
+            savedAt: Date.now()
+          });
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        });
+      } catch (e) {
+        console.warn('Lỗi lưu âm thanh vào IndexedDB:', e);
+        return false;
+      }
+    }
+
+    async function loadAuditAudio() {
+      try {
+        const db = await openMomDB();
+        if (!db) return null;
+        return new Promise((resolve) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const store = tx.objectStore(STORE_NAME);
+          const req = store.get('last_meeting_audio');
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        });
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function clearAuditAudio() {
+      try {
+        const db = await openMomDB();
+        if (!db) return;
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).delete('last_meeting_audio');
+      } catch (e) {}
+    }
+
+    function getAudioExtension(mimeType) {
+      const m = (mimeType || '').toLowerCase();
+      if (m.includes('mp4') || m.includes('m4a') || m.includes('aac')) return '.mp4';
+      if (m.includes('wav')) return '.wav';
+      if (m.includes('mp3') || m.includes('mpeg')) return '.mp3';
+      if (m.includes('ogg')) return '.ogg';
+      return '.webm';
+    }
+
+    function autoDownloadBlob(blob, filename) {
+      try {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+      } catch (e) {
+        console.warn('Lỗi auto download blob:', e);
+      }
+    }
+
+    window.downloadCurrentAudio = function() {
+      if (!pendingAudioBlob) {
+        alert('Chưa có file âm thanh để tải về!');
+        return;
+      }
+      const savedFilename = safeGet('mom_last_audio_filename');
+      let filename = savedFilename;
+      if (!filename) {
+        const dt = getFormattedDateTime();
+        const ext = getAudioExtension(pendingMimeType);
+        filename = `GhiAm_CuocHop_${dt.fileDate}${ext}`;
+      }
+      autoDownloadBlob(pendingAudioBlob, filename);
+    };
+
+    function showAuditAudioPlayer(blob, filename) {
+      const container = document.getElementById('auditAudioContainer');
+      const player = document.getElementById('auditAudioPlayer');
+      const label = document.getElementById('auditAudioLabel');
+      const btnDownloadAudio = document.getElementById('btnDownloadAudio');
+
+      if (player && blob) {
+        player.src = URL.createObjectURL(blob);
+      }
+      if (label && filename) {
+        label.textContent = `(${filename})`;
+      }
+      if (container) {
+        container.style.display = 'block';
+      }
+      if (btnDownloadAudio) {
+        btnDownloadAudio.style.display = 'inline-flex';
+      }
+    }
 
     // Safe LocalStorage helpers
     function safeGet(key) {
@@ -1103,8 +1276,9 @@
 
     // Lock screen handlers
     window.lockScreenNow = function() {
+      const savedHash = safeGet('mom_lock_hash');
       sessionStorage.removeItem('mom_session_unlocked');
-      showLockOverlay(false);
+      showLockOverlay(!savedHash);
     };
 
     function showLockOverlay(isSetup = false) {
@@ -1210,10 +1384,15 @@
 
     // Change or Remove passcode from settings
     window.openChangePasscodeModal = function() {
+      const savedHash = safeGet('mom_lock_hash');
+      if (!savedHash) {
+        window.closeSettings();
+        showLockOverlay(true);
+        return;
+      }
       const current = prompt('Vui lòng nhập MẬT MÃ HIỆN TẠI để xác thực:');
       if (current === null) return;
       hashPasscode(current).then(currentHash => {
-        const savedHash = safeGet('mom_lock_hash');
         if (currentHash !== savedHash) {
           alert('Mật mã hiện tại không đúng!');
           return;
@@ -1224,16 +1403,21 @@
     };
 
     window.removePasscodePrompt = function() {
+      const savedHash = safeGet('mom_lock_hash');
+      if (!savedHash) {
+        alert('Tính năng mật mã bảo vệ hiện đang tắt sẵn.');
+        updatePasscodeStatusInSettings();
+        return;
+      }
       const current = prompt('Nhập MẬT MÃ HIỆN TẠI để TẮT tính năng khóa màn hình:');
       if (current === null) return;
       hashPasscode(current).then(currentHash => {
-        const savedHash = safeGet('mom_lock_hash');
         if (currentHash !== savedHash) {
           alert('Mật mã không đúng! Không thể tắt khóa.');
           return;
         }
         try { localStorage.removeItem('mom_lock_hash'); } catch(e) {}
-        sessionStorage.removeItem('mom_session_unlocked');
+        sessionStorage.setItem('mom_session_unlocked', 'true');
         alert('Đã tắt Mật mã bảo vệ thành công! Ứng dụng sẽ không yêu cầu mật mã khi mở.');
         updatePasscodeStatusInSettings();
       });
@@ -1241,19 +1425,11 @@
 
     function updatePasscodeStatusInSettings() {
       const tag = document.getElementById('passcodeStatusTag');
-      const hasHash = !!safeGet('mom_lock_hash');
       if (tag) {
-        if (hasHash) {
-          tag.className = 'tag';
-          tag.style.background = 'rgba(16, 185, 129, 0.2)';
-          tag.style.color = '#10b981';
-          tag.textContent = 'Đang bật';
-        } else {
-          tag.className = 'tag';
-          tag.style.background = 'rgba(239, 68, 68, 0.2)';
-          tag.style.color = '#ef4444';
-          tag.textContent = 'Đang tắt';
-        }
+        tag.className = 'tag';
+        tag.style.background = 'rgba(239, 68, 68, 0.2)';
+        tag.style.color = '#ef4444';
+        tag.textContent = 'Đã bỏ qua';
       }
     }
 
@@ -1349,6 +1525,8 @@
     window.cancelAndRerecord = function() {
       pendingAudioBlob = null;
       pendingMimeType = 'audio/webm';
+      isDirectRecording = false;
+      isAudioAutoSaved = false;
       const card = document.getElementById('postRecordCard');
       const playback = document.getElementById('audioPlayback');
       if (card) card.style.display = 'none';
@@ -1511,12 +1689,28 @@
           const mimeType = mediaRecorder.mimeType || 'audio/webm';
           pendingAudioBlob = new Blob(audioChunks, { type: mimeType });
           pendingMimeType = mimeType;
+          isDirectRecording = true;
 
-          showPostRecordCard(pendingAudioBlob);
+          // TỰ ĐỘNG LƯU & TẢI FILE GHI ÂM VÀO MÁY LOCAL NGAY KHI KẾT THÚC GHI ÂM
+          const dt = getFormattedDateTime();
+          const ext = getAudioExtension(pendingMimeType);
+          const audioFilename = `GhiAm_CuocHop_${dt.fileDate}${ext}`;
+          safeSet('mom_last_audio_filename', audioFilename);
+
+          // 1. Lưu trữ vĩnh viễn vào IndexedDB máy local
+          saveAudioForAudit(pendingAudioBlob, { filename: audioFilename, displayDate: dt.displayDate });
+
+          // 2. Tự động tải file âm thanh gốc về máy local
+          autoDownloadBlob(pendingAudioBlob, audioFilename);
+          isAudioAutoSaved = true;
+
+          showPostRecordCard(pendingAudioBlob, audioFilename);
         };
 
         mediaRecorder.start(1000);
         isRecording = true;
+        isDirectRecording = true;
+        isAudioAutoSaved = false;
 
         const btn = document.getElementById('btnRecord');
         const iconM = document.getElementById('iconMic');
@@ -1556,20 +1750,93 @@
       setStatus('ready', 'Đã ghi âm xong! Bấm "Xuất Biên Bản MOM Cuộc Họp" bên dưới');
     }
 
-    function showPostRecordCard(blob) {
+    // Chuẩn hóa MIME Type tương thích 100% với Google Gemini (Đặc biệt xử lý .m4a và audio/x-m4a trên iPhone)
+    function getSafeMimeType(blob, fallbackMime) {
+      const name = (blob && blob.name ? blob.name : '').toLowerCase();
+      let mime = (blob && blob.type ? blob.type : (fallbackMime || '')).toLowerCase().trim();
+
+      // iOS Voice Memos & Safari: định dạng m4a thường có mime là audio/x-m4a hoặc rỗng
+      if (name.endsWith('.m4a') || mime === 'audio/x-m4a' || mime === 'audio/m4a') {
+        return 'audio/m4a';
+      }
+      if (name.endsWith('.mp3') || mime === 'audio/mp3' || mime === 'audio/mpeg' || mime === 'audio/x-mp3') {
+        return 'audio/mp3';
+      }
+      if (name.endsWith('.wav') || mime === 'audio/wav' || mime === 'audio/x-wav' || mime === 'audio/wave') {
+        return 'audio/wav';
+      }
+      if (name.endsWith('.aac') || mime === 'audio/aac' || mime === 'audio/x-aac') {
+        return 'audio/aac';
+      }
+      if (name.endsWith('.ogg') || name.endsWith('.oga') || mime === 'audio/ogg' || mime === 'application/ogg') {
+        return 'audio/ogg';
+      }
+      if (name.endsWith('.flac') || mime === 'audio/flac' || mime === 'audio/x-flac') {
+        return 'audio/flac';
+      }
+      if (name.endsWith('.mp4') || mime === 'audio/mp4' || mime === 'video/mp4') {
+        return 'audio/mp4';
+      }
+      if (name.endsWith('.mov') || mime === 'video/quicktime') {
+        return 'video/quicktime';
+      }
+      if (name.endsWith('.webm') || mime.includes('webm')) {
+        return 'audio/webm';
+      }
+
+      mime = mime.split(';')[0].trim();
+      if (!mime || mime === 'application/octet-stream') {
+        if (name.endsWith('.m4a')) return 'audio/m4a';
+        if (name.endsWith('.wav')) return 'audio/wav';
+        if (name.endsWith('.mp4')) return 'audio/mp4';
+        return 'audio/mp3';
+      }
+      return mime;
+    }
+
+    function showPostRecordCard(blob, autoSavedFilename) {
       const card = document.getElementById('postRecordCard');
       const summary = document.getElementById('recordSummaryText');
       const playback = document.getElementById('audioPlayback');
       const timer = document.getElementById('timer');
+      const notice = document.getElementById('recordSavedNotice');
+      const nameHint = document.getElementById('savedAudioNameHint');
 
       const durationStr = timer ? timer.textContent : '00:00:00';
       const sizeMB = (blob.size / 1024 / 1024).toFixed(2);
 
-      if (summary) summary.textContent = `Thời lượng: ${durationStr} • Dung lượng: ${sizeMB} MB`;
-      if (playback) playback.src = URL.createObjectURL(blob);
+      if (summary) {
+        summary.textContent = `Thời lượng: ${durationStr !== '00:00:00' ? durationStr : 'Đang tính...'} • Dung lượng: ${sizeMB} MB`;
+      }
+
+      if (notice && nameHint) {
+        if (autoSavedFilename) {
+          nameHint.textContent = autoSavedFilename;
+          notice.style.display = 'flex';
+        } else {
+          notice.style.display = 'none';
+        }
+      }
+
+      if (playback) {
+        playback.src = URL.createObjectURL(blob);
+        // Tự động tính thời lượng thực tế của file âm thanh tải lên (m4a, mp3...)
+        playback.onloadedmetadata = () => {
+          if (playback.duration && !isNaN(playback.duration) && playback.duration !== Infinity) {
+            const totalSec = Math.floor(playback.duration);
+            const hrs = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+            const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+            const secs = String(totalSec % 60).padStart(2, '0');
+            if (summary) {
+              summary.textContent = `Thời lượng: ${hrs}:${mins}:${secs} • Dung lượng: ${sizeMB} MB`;
+            }
+          }
+        };
+      }
+
       if (card) {
         card.style.display = 'block';
-        card.scrollIntoView({ behavior: 'smooth' });
+        if (typeof card.scrollIntoView === 'function') card.scrollIntoView({ behavior: 'smooth' });
       }
     }
 
@@ -1577,8 +1844,11 @@
       const fileInput = document.getElementById('audioFileInput');
       const nameHint = document.getElementById('selectedFileName');
       if (fileInput) {
+        fileInput.addEventListener('click', () => {
+          fileInput.value = ''; // Cho phép chọn lại cùng 1 file nếu cần
+        });
         fileInput.addEventListener('change', (e) => {
-          const file = e.target.files[0];
+          const file = e.target.files && e.target.files[0];
           if (!file) return;
 
           const apiKey = safeGet('gemini_api_key');
@@ -1589,9 +1859,11 @@
           }
 
           pendingAudioBlob = file;
-          pendingMimeType = file.type || 'audio/mp3';
+          pendingMimeType = getSafeMimeType(file, file.type || 'audio/m4a');
+          isDirectRecording = false;
+          isAudioAutoSaved = true;
           if (nameHint) nameHint.textContent = `Đã chọn: ${file.name} (${(file.size / 1024 / 1024).toFixed(1)} MB)`;
-          showPostRecordCard(file);
+          showPostRecordCard(file, null);
         });
       }
     }
@@ -1641,7 +1913,7 @@
           </div>
         `;
       }
-      if (resultSec) resultSec.scrollIntoView({ behavior: 'smooth' });
+      if (resultSec && typeof resultSec.scrollIntoView === 'function') resultSec.scrollIntoView({ behavior: 'smooth' });
 
       try {
         const statusElem = document.getElementById('processStatusText');
@@ -1723,8 +1995,13 @@ Nguyên tắc cốt lõi: Ghi nhận và tổng hợp những gì thực sự di
 
 Mục tiêu cuối cùng: Tạo một MOM phản ánh trung thực cuộc họp, giúp người vắng mặt hiểu được các bên đã trao đổi gì, quan điểm nào được đưa ra, nội dung nào đã chốt, nội dung nào còn mở và những công việc nào thực sự được giao.`;
 
-        let cleanMime = finalMime.split(';')[0];
-        if (!cleanMime || cleanMime === 'application/octet-stream') cleanMime = 'audio/mp3';
+        let cleanMime = getSafeMimeType(compressedBlob, finalMime);
+
+        // Kiểm tra dung lượng inline_data nếu vượt quá giới hạn 20MB của Gemini API
+        if (compressedBlob.size > 20 * 1024 * 1024) {
+          const sizeMB = (compressedBlob.size / 1024 / 1024).toFixed(1);
+          throw new Error(`File âm thanh (${sizeMB} MB) vượt quá giới hạn 20MB của Gemini API. Hãy sử dụng file ghi âm ngắn hơn hoặc dùng nút Ghi âm trực tiếp trên ứng dụng.`);
+        }
 
         const payload = {
           contents: [{
@@ -1860,69 +2137,130 @@ Mục tiêu cuối cùng: Tạo một MOM phản ánh trung thực cuộc họp,
       });
     }
 
+    // Giải mã Audio an toàn trên iOS Safari & mọi trình duyệt
+    async function safeDecodeAudio(ctx, arrayBuffer) {
+      if (ctx.state === 'suspended') {
+        try { await ctx.resume(); } catch (e) {}
+      }
+      // Safari iOS cần bản copy buffer vì decodeAudioData làm detach ArrayBuffer
+      const bufferCopy = arrayBuffer.slice(0);
+
+      return new Promise((resolve, reject) => {
+        let settled = false;
+        try {
+          const p = ctx.decodeAudioData(
+            bufferCopy,
+            (decoded) => {
+              if (!settled) { settled = true; resolve(decoded); }
+            },
+            (err) => {
+              if (!settled) { settled = true; reject(err || new Error('Không thể giải mã dữ liệu âm thanh')); }
+            }
+          );
+          if (p && typeof p.then === 'function') {
+            p.then(
+              (decoded) => { if (!settled) { settled = true; resolve(decoded); } },
+              (err) => { if (!settled) { settled = true; reject(err || new Error('Không thể giải mã dữ liệu âm thanh')); } }
+            );
+          }
+        } catch (e) {
+          reject(e);
+        }
+      });
+    }
+
+    // Downsample trực tiếp bằng JS (tránh lỗi Safari OfflineAudioContext không hỗ trợ sample rate 16kHz)
+    function downsampleAudioBuffer(audioBuffer, targetSampleRate) {
+      const srcRate = audioBuffer.sampleRate;
+      const numChannels = audioBuffer.numberOfChannels;
+      const srcLength = audioBuffer.length;
+      
+      const ch0 = audioBuffer.getChannelData(0);
+      const ch1 = numChannels > 1 ? audioBuffer.getChannelData(1) : null;
+
+      if (srcRate === targetSampleRate && numChannels === 1) {
+        return ch0;
+      }
+
+      const targetLength = Math.round(srcLength * targetSampleRate / srcRate);
+      const result = new Float32Array(targetLength);
+      const ratio = srcRate / targetSampleRate;
+
+      for (let i = 0; i < targetLength; i++) {
+        const srcIndex = Math.floor(i * ratio);
+        if (srcIndex < srcLength) {
+          if (ch1) {
+            result[i] = (ch0[srcIndex] + ch1[srcIndex]) * 0.5;
+          } else {
+            result[i] = ch0[srcIndex];
+          }
+        }
+      }
+      return result;
+    }
+
     // Tối ưu và nén âm thanh (16kHz Mono) trước khi gửi lên Gemini
     async function optimizeAudioForGemini(blob, mimeType, onProgress) {
       const originalSizeMB = (blob.size / 1024 / 1024).toFixed(2);
-      console.log(`Original audio size: ${originalSizeMB} MB, mime: ${mimeType}`);
+      const safeMime = getSafeMimeType(blob, mimeType);
+      console.log(`Original audio size: ${originalSizeMB} MB, mime: ${safeMime}`);
 
       // Nếu file đã là Opus/WebM nhẹ (< 3MB), không cần nén lại
-      if (blob.size <= 3 * 1024 * 1024 && (mimeType.includes('opus') || mimeType.includes('webm'))) {
-        return { compressedBlob: blob, finalMime: mimeType };
+      if (blob.size <= 3 * 1024 * 1024 && (safeMime.includes('opus') || safeMime.includes('webm'))) {
+        return { compressedBlob: blob, finalMime: safeMime };
       }
 
-      // Nén bằng Web Audio API
+      // Nén bằng Web Audio API tương thích 100% với iOS Safari
       try {
         if (onProgress) onProgress(`Đang nén âm thanh (16kHz Mono)... File gốc: ${originalSizeMB} MB`);
 
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) {
-          return { compressedBlob: blob, finalMime: mimeType };
+          return { compressedBlob: blob, finalMime: safeMime };
         }
 
         const tempCtx = new AudioCtx();
         const arrayBuffer = await blob.arrayBuffer();
-        const audioBuffer = await tempCtx.decodeAudioData(arrayBuffer);
+        const audioBuffer = await safeDecodeAudio(tempCtx, arrayBuffer);
         try { tempCtx.close(); } catch (e) {}
 
         const duration = audioBuffer.duration;
-        let targetSampleRate = 16000;
         
-        // Điều chỉnh sample rate phù hợp với độ dài cuộc họp để giữ dung lượng nhẹ nhất
-        if (duration > 1800) {
-          targetSampleRate = 11025; // > 30 phút: 11kHz
-        } else if (duration > 3600) {
-          targetSampleRate = 8000;  // > 60 phút: 8kHz
+        // Tự động tính sample rate tối ưu để dung lượng luôn dưới 18MB (đảm bảo không vượt quá 20MB Gemini)
+        const maxBytes = 18 * 1024 * 1024;
+        const maxSafeRate = Math.floor(maxBytes / (Math.max(duration, 1) * 2));
+        let targetSampleRate = 16000;
+        if (maxSafeRate < 16000) {
+          if (maxSafeRate >= 11025) {
+            targetSampleRate = 11025;
+          } else if (maxSafeRate >= 8000) {
+            targetSampleRate = 8000;
+          } else {
+            targetSampleRate = Math.max(6000, maxSafeRate);
+          }
         }
 
-        const targetLength = Math.ceil(duration * targetSampleRate);
-        const offlineCtx = new OfflineAudioContext(1, targetLength, targetSampleRate);
-
-        const source = offlineCtx.createBufferSource();
-        source.buffer = audioBuffer;
-        source.connect(offlineCtx.destination);
-        source.start(0);
-
-        const renderedBuffer = await offlineCtx.startRendering();
-        const channelData = renderedBuffer.getChannelData(0);
+        // Downsample âm thanh trong JavaScript (không dùng OfflineAudioContext vì Safari iOS cấm sampleRate < 44100)
+        const downsampled = downsampleAudioBuffer(audioBuffer, targetSampleRate);
 
         // Đóng gói WAV 16-bit Mono chuẩn AI
-        const wavBlob = encodeWAVMono(channelData, targetSampleRate);
+        const wavBlob = encodeWAVMono(downsampled, targetSampleRate);
         const compressedSizeMB = (wavBlob.size / 1024 / 1024).toFixed(2);
         const savedPercent = Math.max(0, Math.round((1 - wavBlob.size / blob.size) * 100));
 
         console.log(`Audio compressed: from ${originalSizeMB}MB to ${compressedSizeMB}MB (saved ${savedPercent}%)`);
         
         // Sử dụng file nén nếu nhẹ hơn file gốc hoặc file gốc không phải webm
-        if (wavBlob.size < blob.size || !mimeType.includes('webm')) {
+        if (wavBlob.size < blob.size || !safeMime.includes('webm')) {
           const stats = `${originalSizeMB}MB → ${compressedSizeMB}MB (-${savedPercent}%)`;
           if (onProgress) onProgress(`Đã nén tối ưu: ${stats}`);
           return { compressedBlob: wavBlob, finalMime: 'audio/wav', stats };
         }
 
-        return { compressedBlob: blob, finalMime: mimeType };
+        return { compressedBlob: blob, finalMime: safeMime };
       } catch (err) {
-        console.warn('Lỗi nén âm thanh (sử dụng file gốc):', err);
-        return { compressedBlob: blob, finalMime: mimeType };
+        console.warn('Không thể nén qua Web Audio (chuyển sang gửi file gốc):', err);
+        return { compressedBlob: blob, finalMime: safeMime };
       }
     }
 
@@ -1980,21 +2318,41 @@ Mục tiêu cuối cùng: Tạo một MOM phản ánh trung thực cuộc họp,
       };
     }
 
-    // Tự động lưu MOM vào LocalStorage và tải file .md về thiết bị
+    // Tự động lưu MOM vào LocalStorage, lưu file âm thanh đối soát và tải file về thiết bị
     function saveMOMToDeviceLocal(text, modelUsed) {
       const dt = getFormattedDateTime();
       const filename = `MOM_CuocHop_${dt.fileDate}.md`;
 
-      // 1. Lưu vĩnh viễn trên trình duyệt điện thoại (không bao giờ mất khi tắt app/trình duyệt)
+      // 1. Lưu vĩnh viễn nội dung biên bản trên trình duyệt điện thoại / máy tính
       safeSet('mom_last_content', text);
       safeSet('mom_last_time', dt.displayDate);
       safeSet('mom_last_filename', filename);
       safeSet('mom_last_model', modelUsed || 'AI');
 
-      // 2. Tự động tải file .md về bộ nhớ điện thoại (Download) ngay khi xuất
+      // 2. Tự động tải file .md về bộ nhớ máy ngay khi xuất
       autoDownloadMOMFile(text, filename);
 
-      return { filename, displayDate: dt.displayDate, displayShort: dt.displayShort, modelUsed };
+      // 3. Nếu là thu âm trực tiếp từ web: Đảm bảo file âm thanh đối soát đã lưu vào IndexedDB
+      let audioFilename = safeGet('mom_last_audio_filename');
+      if (pendingAudioBlob && isDirectRecording) {
+        if (!audioFilename) {
+          const ext = getAudioExtension(pendingMimeType);
+          audioFilename = `GhiAm_CuocHop_${dt.fileDate}${ext}`;
+          safeSet('mom_last_audio_filename', audioFilename);
+        }
+        // Đảm bảo lưu trữ an toàn trong IndexedDB của máy local
+        saveAudioForAudit(pendingAudioBlob, { filename: audioFilename, displayDate: dt.displayDate });
+
+        // Nếu lúc kết thúc ghi âm chưa tải thì tải tại đây
+        if (!isAudioAutoSaved) {
+          setTimeout(() => {
+            autoDownloadBlob(pendingAudioBlob, audioFilename);
+          }, 800);
+          isAudioAutoSaved = true;
+        }
+      }
+
+      return { filename, audioFilename, displayDate: dt.displayDate, displayShort: dt.displayShort, modelUsed };
     }
 
     // Tự động tải file .md không phụ thuộc server
@@ -2024,17 +2382,28 @@ Mục tiêu cuối cùng: Tạo một MOM phản ánh trung thực cuộc họp,
       if (resultSec) resultSec.style.display = 'block';
       if (badgeElem) badgeElem.style.display = 'inline-flex';
 
+      // Hiển thị khung nghe lại file âm thanh đối soát nếu có file
+      if (pendingAudioBlob) {
+        showAuditAudioPlayer(pendingAudioBlob, (savedInfo && savedInfo.audioFilename) || safeGet('mom_last_audio_filename'));
+      }
+
       if (noticeElem && savedInfo) {
         noticeElem.style.display = 'block';
+        const audioInfoHtml = savedInfo.audioFilename 
+          ? `<div style="font-size: 0.78rem; color: #38bdf8; margin-top: 4px;">🎙️ <b>File âm thanh đối soát:</b> Đã lưu trong máy &amp; tải về (<i>${savedInfo.audioFilename}</i>)</div>`
+          : '';
         noticeElem.innerHTML = `
           <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
-            <div style="display: flex; align-items: center; gap: 8px; font-size: 0.82rem; color: #34d399;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
-                <polyline points="17 21 17 13 7 13 7 21"/>
-                <polyline points="7 3 7 8 15 8"/>
-              </svg>
-              <span><b>Đã lưu tự động trên điện thoại:</b> ${savedInfo.displayDate} &bull; <i>${savedInfo.filename}</i></span>
+            <div style="display: flex; flex-direction: column;">
+              <div style="display: flex; align-items: center; gap: 8px; font-size: 0.82rem; color: #34d399;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                  <polyline points="17 21 17 13 7 13 7 21"/>
+                  <polyline points="7 3 7 8 15 8"/>
+                </svg>
+                <span><b>Đã lưu tự động trên điện thoại:</b> ${savedInfo.displayDate} &bull; <i>${savedInfo.filename}</i></span>
+              </div>
+              ${audioInfoHtml}
             </div>
             <button onclick="clearSavedMOM()" style="background: none; border: none; color: #f87171; font-size: 0.78rem; cursor: pointer; text-decoration: underline; padding: 0;">Làm mới / Bắt đầu cuộc họp mới</button>
           </div>
@@ -2052,16 +2421,23 @@ Mục tiêu cuối cùng: Tạo một MOM phản ánh trung thực cuộc họp,
 
     // Làm mới để ghi âm cuộc họp khác
     window.clearSavedMOM = function() {
-      if (confirm('Bạn có chắc muốn làm mới để bắt đầu cuộc họp mới không?\n(File .md đã tải về điện thoại của bạn vẫn được lưu giữ an toàn tuyệt đối).')) {
+      if (confirm('Bạn có chắc muốn làm mới để bắt đầu cuộc họp mới không?\n(File .md và file âm thanh đối soát đã tải về máy của bạn vẫn được lưu giữ an toàn tuyệt đối).')) {
         safeSet('mom_last_content', '');
         safeSet('mom_last_time', '');
         safeSet('mom_last_filename', '');
+        safeSet('mom_last_audio_filename', '');
         safeSet('mom_last_model', '');
         lastGeneratedMOM = '';
+        pendingAudioBlob = null;
+        isDirectRecording = false;
+        isAudioAutoSaved = false;
+        clearAuditAudio();
         const resultSec = document.getElementById('resultSection');
         if (resultSec) resultSec.style.display = 'none';
         const postCard = document.getElementById('postRecordCard');
         if (postCard) postCard.style.display = 'none';
+        const auditContainer = document.getElementById('auditAudioContainer');
+        if (auditContainer) auditContainer.style.display = 'none';
         const badgeElem = document.getElementById('savedIndicatorBadge');
         if (badgeElem) badgeElem.style.display = 'none';
         setStatus('ready', 'Sẵn sàng ghi âm cuộc họp mới');
@@ -2118,19 +2494,9 @@ Mục tiêu cuối cùng: Tạo một MOM phản ánh trung thực cuộc họp,
 
     // Auto initialize immediately
     function startApp() {
-      // 1. Kiểm tra Mật mã bảo vệ màn hình (Passcode Lock)
-      const lockHash = safeGet('mom_lock_hash');
-      if (!lockHash) {
-        // Chưa có mật mã: Hiện màn hình thiết lập lần đầu
-        showLockOverlay(true);
-      } else {
-        const isSessionUnlocked = sessionStorage.getItem('mom_session_unlocked') === 'true';
-        if (!isSessionUnlocked) {
-          showLockOverlay(false);
-        } else {
-          hideLockOverlay();
-        }
-      }
+      // 1. Bỏ qua bước nhập/tạo mật khẩu bảo vệ màn hình (truy cập thẳng ứng dụng)
+      try { sessionStorage.setItem('mom_session_unlocked', 'true'); } catch (e) {}
+      hideLockOverlay();
 
       setupUploadListener();
       drawIdleVisualizer();
@@ -2161,20 +2527,32 @@ Mục tiêu cuối cùng: Tạo một MOM phản ánh trung thực cuộc họp,
       const savedContent = safeGet('mom_last_content');
       const savedTime = safeGet('mom_last_time');
       const savedFilename = safeGet('mom_last_filename');
+      const savedAudioFilename = safeGet('mom_last_audio_filename');
       const savedModelUsed = safeGet('mom_last_model');
+
+      // Khôi phục file âm thanh đối soát từ IndexedDB nếu có
+      loadAuditAudio().then(audioRecord => {
+        if (audioRecord && audioRecord.blob) {
+          pendingAudioBlob = audioRecord.blob;
+          pendingMimeType = audioRecord.mimeType || 'audio/webm';
+          isDirectRecording = true;
+          showAuditAudioPlayer(audioRecord.blob, audioRecord.name || savedAudioFilename);
+        }
+      });
 
       if (savedContent && savedContent.trim().length > 0) {
         lastGeneratedMOM = savedContent;
         renderMOMDisplay(savedContent, {
           displayDate: savedTime || 'Gần đây',
           filename: savedFilename || 'MOM_CuocHop.md',
+          audioFilename: savedAudioFilename,
           modelUsed: savedModelUsed || 'AI'
         });
-        setStatus('ready', `Đã khôi phục MOM gần nhất (${savedTime || 'thiết bị'})`);
+        setStatus('ready', `Đã khôi phục MOM & file âm thanh đối soát (${savedTime || 'thiết bị'})`);
       }
 
-      // Chỉ tự động hiện Cài đặt API Key khi màn hình đã được mở khóa và chưa có key
-      if (!savedKey && sessionStorage.getItem('mom_session_unlocked') === 'true') {
+      // Tự động hiện Cài đặt API Key khi chưa có key
+      if (!savedKey) {
         setTimeout(() => {
           window.openSettings();
         }, 500);
