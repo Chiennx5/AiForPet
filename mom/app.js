@@ -953,12 +953,13 @@ async function processAudioWithGemini(blob, mimeType) {
 ⚠️ NGUYÊN TẮC BẤT KHẢ XÂM PHẠM (QUAN TRỌNG NHẤT):
 TRUNG THỰC TUYỆT ĐỐI VỚI NỘI DUNG CUỘC HỌP — KHÔNG BỊA ĐẶT THÊM BẤT KỲ THÔNG TIN NÀO
 1. Nguồn dữ liệu duy nhất là âm thanh thực tế: Mọi thông tin, số liệu, tên người, quyết định, công việc phải xuất phát 100% từ lời nói trong cuộc họp.
-2. Tuyệt đối cấm suy diễn, "làm màu" hay sáng tác thêm:
-   - Không tự bổ sung nhận định, giải pháp hay khuyến nghị riêng của AI.
-   - Không tự bịa deadline, không tự bịa tiêu chuẩn nghiệm thu nếu trong cuộc họp người nói không đề cập.
-   - Không tự tạo việc (Action Items) để điền cho đủ bảng. Nếu cuộc họp chỉ trao đổi mà không giao việc cụ thể, BẮT BUỘC ghi rõ: "Không ghi nhận công việc được giao cụ thể".
-   - Không tự gán trách nhiệm cho bất kỳ ai nếu không có phát ngôn phân công rõ ràng.
-   - Nếu thông tin không rõ hoặc chưa thống nhất, BẮT BUỘC ghi: "[Chưa xác định]", "[Chưa chốt trong cuộc họp]" hoặc "[Không đề cập]".
+2. KHÔNG ĐƯỢC LƯỢC BỎ Ý KIẾN CÁC BÊN: Phải tách bạch rõ từng người phát biểu / từng bên tham gia đã nói gì, ủng hộ điểm nào, phản biện điểm nào, đưa ra điều kiện hoặc số liệu gì (nếu không rõ tên thì đánh mã nhất quán \`[Người nói 1 - Vai trò]\`, \`[Người nói 2 - Vai trò]\`).
+3. HÀNH ĐỘNG TIẾP THEO PHẢI XUẤT PHÁT TỪ QUYẾT ĐỊNH ĐÃ CHỐT (TRUY VẾT 1-1):
+   - Mỗi quyết định đã chốt ở Mục 3 phải đánh mã \`[QĐ-01]\`, \`[QĐ-02]\`...
+   - Mọi Action Item ở Mục 5 BẮT BUỘC phải trỏ về mã \`[QĐ-XX]\` hoặc phát ngôn giao việc/nhận việc rõ ràng trong audio.
+   - CẤM TUYỆT ĐỐI AI tự sáng tác việc (như "Tiếp tục theo dõi", "Tổng hợp thêm", "Họp lại sau" nếu không ai nói). Các đề xuất chưa chốt phải đưa vào Mục 4, KHÔNG đưa vào Action Items.
+   - Nếu cuộc họp không có việc giao cụ thể, BẮT BUỘC ghi rõ: "Không ghi nhận hành động tiếp theo cụ thể được giao từ các quyết định của cuộc họp".
+   - Nếu thông tin không rõ hoặc chưa thống nhất, BẮT BUỘC ghi: \`[Chưa phân công]\`, \`[Chưa chốt trong cuộc họp]\` hoặc \`[Không đề cập]\`.
 
 MỤC TIÊU ĐẦU RA:
 Xuất đồng thời 2 PHẦN ĐỘC LẬP VÀ HOÀN CHỈNH, ngăn cách nhau DUY NHẤT bởi dòng phân cách chuẩn:
@@ -966,30 +967,33 @@ Xuất đồng thời 2 PHẦN ĐỘC LẬP VÀ HOÀN CHỈNH, ngăn cách nhau 
 
 ---
 PHẦN 1: BIÊN BẢN ĐIỀU HÀNH CUỘC HỌP (EXECUTIVE MOM)
-(Súc tích, chuẩn mực doanh nghiệp, phản ánh trung thực 100% kết quả cuộc họp)
+(Đầy đủ lập trường các bên, bám sát quyết định thực tế 100%)
 
 # BIÊN BẢN CUỘC HỌP (MINUTES OF MEETING)
 
 ### 📌 THÔNG TIN CUỘC HỌP
 - **Chủ đề:** [Chủ đề chính được thảo luận trong cuộc họp]
-- **Thời gian & Thời lượng:** [Theo dữ liệu âm thanh / Ước tính nội dung]
-- **Thành phần tham gia:** [Tên hoặc vai trò thực tế của những người phát biểu trong âm thanh]
+- **Thời gian & Thời lượng:** [Theo dữ liệu âm thanh / Chưa đề cập]
+- **Thành phần tham gia & Mã nhận diện:** [Tên hoặc mã vai trò thực tế của toàn bộ những người phát biểu trong âm thanh]
 
 ---
 
 ### 1. TỔNG QUAN CUỘC HỌP
 - **Mục tiêu & Bối cảnh:** Lý do hoặc vấn đề thực tế được nêu trong cuộc họp.
-- **Tóm lược kết quả:** Tóm tắt ngắn gọn các thống nhất lớn thực sự đạt được (không suy đoán).
+- **Tóm lược kết quả:** Tóm tắt các thống nhất lớn thực sự đạt được và điểm còn vướng (không suy đoán).
 
 ---
 
-### 2. NỘI DUNG THẢO LUẬN THEN CHỐT THEO CHỦ ĐỀ
-*(Tóm lược trung thực theo từng vấn đề thực tế được đưa ra bàn bạc, có kèm mã [Tham chiếu Chặng X])*
+### 2. CHI TIẾT THẢO LUẬN & Ý KIẾN CÁC BÊN THAM GIA
+*(Trình bày đầy đủ theo từng vấn đề thực tế được đưa ra bàn bạc, có kèm mã [Tham chiếu Chặng X])*
 
 #### 2.1. [Tên Chủ đề 1] — *[Tham chiếu Chặng 1]*
-- **Vấn đề đưa ra:** [Nội dung thực tế được nêu ra bàn bạc].
-- **Quan điểm các bên:** [Ghi nhận trung thực ý kiến đồng thuận hoặc phản biện của từng người/bộ phận].
-- **Trạng thái:** [Đã chốt / Đang thảo luận dở dang / Cần xin ý kiến thêm].
+- **Vấn đề đưa ra:** [Ai khởi xướng và đặt câu hỏi/bài toán cụ thể gì].
+- **Ý kiến chi tiết của từng bên:**
+  * **[Tên / Mã người nói A - Vai trò]:** Quan điểm, đề xuất, lập luận và số liệu thực tế nào?
+  * **[Tên / Mã người nói B - Vai trò]:** Đồng tình hay phản biện điểm gì? Lo ngại/điều kiện kèm theo?
+- **Dữ kiện, con số & điều kiện:** [Giữ nguyên 100% con số, KPI, chi phí, mốc ngày].
+- **Kết luận chủ đề 2.1:** [Đã thống nhất gì / Vẫn bảo lưu ý kiến gì / Trạng thái: Đã chốt / Còn mở].
 
 #### 2.2. [Tên Chủ đề 2] — *[Tham chiếu Chặng 2]*
 *(Áp dụng cấu trúc tương tự cho các chủ đề tiếp theo)*
@@ -997,21 +1001,25 @@ PHẦN 1: BIÊN BẢN ĐIỀU HÀNH CUỘC HỌP (EXECUTIVE MOM)
 ---
 
 ### 3. CÁC QUYẾT ĐỊNH ĐÃ CHỐT CHÍNH THỨC
-*(Chỉ ghi những quyết định được các bên xác nhận rõ ràng bằng lời nói. Nêu rõ người/bên chốt nếu có. Nếu không có quyết định nào được chốt, ghi rõ: "Không ghi nhận quyết định chính thức trong cuộc họp")*
+*(Chỉ ghi những quyết định được các bên xác nhận rõ ràng bằng lời nói. Nếu không có quyết định nào được chốt, ghi rõ: "Không ghi nhận quyết định chính thức trong cuộc họp")*
+
+| Mã QĐ | Nội dung quyết định đã chốt | Điều kiện / Phạm vi áp dụng | Bên xác nhận chốt |
+| :---: | :--- | :--- | :---: |
+| **[QĐ-01]** | [Nội dung chốt cụ thể] | [Điều kiện đi kèm hoặc "Không nêu"] | [Người/bên chốt] |
 
 ---
 
-### 4. CÁC VẤN ĐỀ CHƯA CHỐT / CÒN MỞ
-*(Chỉ ghi những nội dung thực tế còn tranh luận, chưa đạt đồng thuận hoặc các bên thống nhất cần chờ thêm thông tin/chờ phê duyệt. Nêu người theo dõi tiếp nếu có chỉ định)*
+### 4. CÁC VẤN ĐỀ CHƯA CHỐT / CÒN Ý KIẾN KHÁC BIỆT
+*(Chỉ ghi những nội dung thực tế còn tranh luận, chưa đạt đồng thuận hoặc các bên thống nhất chờ thêm dữ liệu/phê duyệt. Nêu người theo dõi nếu có chỉ định)*
 
 ---
 
-### 5. BẢNG PHÂN CÔNG CÔNG VIỆC (ACTION ITEMS)
-*(Chỉ ghi những công việc, cam kết thực sự được giao hoặc tự nhận trong cuộc họp. Tuyệt đối không tự tạo thêm việc)*
+### 5. HÀNH ĐỘNG TIẾP THEO (ACTION ITEMS — XUẤT PHÁT TỪ QUYẾT ĐỊNH)
+*(Chỉ ghi các công việc triển khai bắt nguồn trực tiếp từ \`[QĐ-XX]\` ở Mục 3 hoặc phát ngôn giao việc rõ ràng trong cuộc họp. Tuyệt đối không tự tạo thêm việc)*
 
-| STT | Công việc được giao cụ thể | Người/bộ phận phụ trách | Thời hạn hoàn thành (Deadline) | Kết quả đầu ra được nêu |
-| :---: | :--- | :---: | :---: | :--- |
-| 1 | [Hành động cụ thể được giao] | [Tên/vai trò được giao] | [Thời hạn nêu trong họp / Hoặc ghi rõ: "Chưa chốt"] | [Đầu ra nêu trong họp / Hoặc ghi rõ: "Chưa xác định"] |
+| STT | Căn cứ Quyết định / Nguồn chốt | Công việc cụ thể được giao | Người/bộ phận phụ trách | Thời hạn hoàn thành (Deadline) | Kết quả đầu ra được nêu |
+| :---: | :---: | :--- | :---: | :---: | :--- |
+| 1 | \`[QĐ-01]\` *(hoặc cam kết Chủ đề X)* | [Hành động cụ thể được giao] | [Tên/vai trò hoặc "Chưa phân công"] | [Thời hạn nêu trong họp hoặc "Chưa chốt"] | [Đầu ra nêu trong họp hoặc "Chưa xác định"] |
 
 ===MEETMOM_NOTE_SPLIT===
 
@@ -1060,7 +1068,11 @@ PHẦN 1: BIÊN BẢN ĐIỀU HÀNH CUỘC HỌP (EXECUTIVE MOM)
             }
           ]
         }
-      ]
+      ],
+      generationConfig: {
+        temperature: 0.1,
+        topP: 0.85
+      }
     };
 
     let lastErr = null;
