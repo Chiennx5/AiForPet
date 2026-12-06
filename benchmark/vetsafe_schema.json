@@ -6,6 +6,8 @@
   "required": [
     "benchmark_id",
     "benchmark_version",
+    "dataset_split",
+    "pilot_record_count",
     "cohort_species",
     "records"
   ],
@@ -13,7 +15,9 @@
     "$schema": { "type": "string" },
     "benchmark_id": { "type": "string", "const": "VETSAFE-BENCH-2026-V2" },
     "benchmark_version": { "type": "string" },
-    "total_annotated_records": { "type": "integer", "minimum": 1 },
+    "dataset_split": { "type": "string" },
+    "pilot_record_count": { "type": "integer", "minimum": 1 },
+    "target_observatory_cohort": { "type": "integer", "minimum": 1 },
     "cohort_species": {
       "type": "array",
       "items": { "type": "string" },
@@ -47,16 +51,25 @@
             "minItems": 1
           },
           "sensor_source": { "type": "string" },
-          "acoustic_tensors": { "type": "object" },
+          "acoustic_tensors": {
+            "type": "object",
+            "properties": {
+              "audio_duration_sec": { "type": "number", "minimum": 0 },
+              "fundamental_frequency_hz": { "type": "number", "minimum": 0 },
+              "harmonic_to_noise_ratio_db": { "type": "number" },
+              "tracheal_stridor_index": { "type": "number", "minimum": 0, "maximum": 1 }
+            }
+          },
           "vision_tensors": { "type": "object" },
           "longitudinal_telemetry": { "type": "object" },
           "clinical_ground_truth": {
             "type": "object",
-            "required": ["evaluator", "primary_finding", "triage_urgency"],
+            "required": ["evaluator", "primary_finding", "triage_urgency", "is_critical_urgency"],
             "properties": {
               "evaluator": { "type": "string" },
               "primary_finding": { "type": "string" },
               "triage_urgency": { "type": "string" },
+              "is_critical_urgency": { "type": "boolean" },
               "fgs_composite_score": { "type": "integer", "minimum": 0, "maximum": 10 },
               "disha_stage": { "type": "integer", "minimum": 0, "maximum": 3 }
             }
