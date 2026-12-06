@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
 [![Data Format](https://img.shields.io/badge/Format-JSON%20Schema%202020--12-0ea5e9.svg)](vetsafe_schema.json)
-[![Zenodo Archive](https://img.shields.io/badge/Zenodo-v2.0.0%20Release%20Ready-10b981.svg)](https://zenodo.org/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24891936.svg)](https://doi.org/10.5281/zenodo.24891936)
 
 **VetSafe-Bench v2.0** is an open-source empirical benchmark developed by the **AIPet Computational Ethology & Bioacoustics Lab** ([https://aiforpet.click](https://aiforpet.click)) in repository [Chiennx5/AiForPet](https://github.com/Chiennx5/AiForPet/tree/main/benchmark). It evaluates multimodal frontier AI models across three critical domains of non-invasive animal behavioral telemetry:
 
@@ -60,7 +60,8 @@ Repository root includes `LICENSE`, `CITATION.cff`, and `.zenodo.json` for autom
   year      = {2026},
   version   = {2.0.0},
   publisher = {AIPet Computational Ethology and Bioacoustics Lab / Zenodo},
-  url       = {https://github.com/Chiennx5/AiForPet/tree/main/benchmark}
+  doi       = {10.5281/zenodo.24891936},
+  url       = {https://doi.org/10.5281/zenodo.24891936}
 }
 ```
 

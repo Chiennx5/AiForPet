@@ -4,6 +4,7 @@ type: software
 title: "VetSafe-Bench v2.0: Multimodal Evaluation Benchmark for Interspecies Ethology & Clinical Safety"
 version: 2.0.0
 date-released: 2026-12-06
+doi: 10.5281/zenodo.24891936
 license: MIT
 repository-code: "https://github.com/Chiennx5/AiForPet"
 url: "https://aiforpet.click"
@@ -11,6 +12,7 @@ authors:
   - family-names: "Nguyen"
     given-names: "Xuan Chien"
     email: "founder@aiforpet.click"
+    orcid: "https://orcid.org/0009-0003-9507-5186"
     affiliation: "AIPet Computational Ethology & Bioacoustics Lab"
 keywords:
   - "computational ethology"
