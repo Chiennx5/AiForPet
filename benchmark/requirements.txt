@@ -1,0 +1,3 @@
+# Pure Python 3.9+ standard library is used for core VetSafe-Bench validation & evaluation.
+# Optional: install jsonschema for extended Draft 2020-12 schema inspection.
+jsonschema>=4.20.0

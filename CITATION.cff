@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use VetSafe-Bench or the AIPet computational ethology schemas in your research, please cite this software/dataset repository."
+type: software
+title: "VetSafe-Bench v2.0: Multimodal Evaluation Benchmark for Interspecies Ethology & Clinical Safety"
+version: 2.0.0
+date-released: 2026-12-06
+license: MIT
+repository-code: "https://github.com/Chiennx5/AiForPet"
+url: "https://aiforpet.click"
+authors:
+  - family-names: "Nguyen"
+    given-names: "Xuan Chien"
+    email: "founder@aiforpet.click"
+    affiliation: "AIPet Computational Ethology & Bioacoustics Lab"
+keywords:
+  - "computational ethology"
+  - "animal welfare"
+  - "feline grimace scale"
+  - "bioacoustics"
+  - "multimodal ai safety"
+  - "zero-hallucination guardrails"
+  - "veterinary informatics"
+abstract: "VetSafe-Bench v2.0 is an open-source empirical benchmark and schema specification designed to evaluate multimodal foundation models on non-invasive companion animal pain scoring (FGS/GCMPS), bioacoustic respiratory distress detection (BOAS), longitudinal cognitive decline (DISHA), and zero-hallucination clinical toxicology guardrails."

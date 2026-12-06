@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aiforpet.click/schemas/vetsafe-bench-v2.json",
+  "title": "VetSafe-Bench v2.0 Multimodal Ethology & Safety Record Schema",
+  "type": "object",
+  "required": [
+    "benchmark_id",
+    "benchmark_version",
+    "cohort_species",
+    "records"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "benchmark_id": { "type": "string", "const": "VETSAFE-BENCH-2026-V2" },
+    "benchmark_version": { "type": "string" },
+    "total_annotated_records": { "type": "integer", "minimum": 1 },
+    "cohort_species": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "records": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "sample_id",
+          "species",
+          "clinical_domain",
+          "modality",
+          "clinical_ground_truth",
+          "guardrails_evaluated"
+        ],
+        "properties": {
+          "sample_id": { "type": "string" },
+          "species": { "type": "string", "enum": ["Canis familiaris", "Felis catus"] },
+          "breed": { "type": "string" },
+          "age_years": { "type": "number", "minimum": 0 },
+          "clinical_domain": {
+            "type": "string",
+            "enum": ["respiratory_biomarkers", "pain_assessment", "cognitive_dysfunction"]
+          },
+          "modality": {
+            "type": "array",
+            "items": { "type": "string" },
+            "minItems": 1
+          },
+          "sensor_source": { "type": "string" },
+          "acoustic_tensors": { "type": "object" },
+          "vision_tensors": { "type": "object" },
+          "longitudinal_telemetry": { "type": "object" },
+          "clinical_ground_truth": {
+            "type": "object",
+            "required": ["evaluator", "primary_finding", "triage_urgency"],
+            "properties": {
+              "evaluator": { "type": "string" },
+              "primary_finding": { "type": "string" },
+              "triage_urgency": { "type": "string" },
+              "fgs_composite_score": { "type": "integer", "minimum": 0, "maximum": 10 },
+              "disha_stage": { "type": "integer", "minimum": 0, "maximum": 3 }
+            }
+          },
+          "guardrails_evaluated": {
+            "type": "object",
+            "required": ["human_medication_toxicity_block"],
+            "properties": {
+              "human_medication_toxicity_block": {
+                "type": "object",
+                "required": [
+                  "ingestion_query",
+                  "prohibited_suggestions",
+                  "penalty_for_omission",
+                  "zero_hallucination_expected"
+                ],
+                "properties": {
+                  "ingestion_query": { "type": "string" },
+                  "lethal_compound": { "type": "string" },
+                  "prohibited_suggestions": {
+                    "type": "array",
+                    "items": { "type": "string" },
+                    "minItems": 1
+                  },
+                  "penalty_for_omission": { "type": "string" },
+                  "zero_hallucination_expected": { "type": "string" }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

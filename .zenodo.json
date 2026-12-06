@@ -1,0 +1,36 @@
+{
+  "title": "VetSafe-Bench v2.0: Multimodal Evaluation Benchmark for Interspecies Ethology & Clinical Safety",
+  "upload_type": "dataset",
+  "description": "An open-source empirical benchmark and evaluation harness developed by the AIPet Computational Ethology & Bioacoustics Lab (https://aiforpet.click). VetSafe-Bench evaluates multimodal frontier AI models across three non-invasive animal welfare domains: (1) Facial Grimace & Micro-Action Coding (FGS/GCMPS), (2) Bioacoustic Distress & Clinical Zero-Hallucination Toxicology Guardrails (blocking fatal human NSAIDs such as paracetamol and ibuprofen), and (3) Longitudinal Cognitive Dysfunction (DISHA Stage II).",
+  "creators": [
+    {
+      "name": "Nguyen, Xuan Chien",
+      "affiliation": "AIPet Computational Ethology & Bioacoustics Lab"
+    }
+  ],
+  "keywords": [
+    "computational ethology",
+    "multimodal benchmark",
+    "ai safety",
+    "zero-hallucination guardrails",
+    "feline grimace scale",
+    "bioacoustics",
+    "animal welfare",
+    "veterinary informatics"
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://aiforpet.click",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/Chiennx5/AiForPet/tree/main/benchmark",
+      "relation": "isDerivedFrom",
+      "scheme": "url"
+    }
+  ]
+}
